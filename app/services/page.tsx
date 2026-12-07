@@ -6,6 +6,7 @@ import {
   BUSINESS_DIVISIONS,
   FUTURE_SERVICE_RECORDS,
 } from '@/lib/ecosystem-catalog';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
@@ -13,14 +14,12 @@ import ContactBriefForm from '@/components/ContactBriefForm';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/services',
   title: 'Services & Business Divisions',
   description:
     'Explore UWebBox across five strategic technology divisions: AI & Business Automation, Software & Web Engineering, Commerce Intelligence, Digital Products, and Developer Resources.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/services',
-  },
-};
+});
 
 export default async function ServicesOverviewPage() {
   const [services, settings] = await Promise.all([

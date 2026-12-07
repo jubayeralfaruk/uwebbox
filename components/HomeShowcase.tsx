@@ -16,7 +16,10 @@ import {
 } from 'lucide-react';
 import type { UWebBoxService } from '@/lib/catalog-seed';
 import type { ServiceCategory } from '@/lib/security';
-import { sanitizeSiteUrl, type SiteSettings } from '@/lib/site-settings';
+import {
+  normalizeOptionalExternalUrl,
+  type SiteSettings,
+} from '@/lib/site-settings';
 import {
   BUSINESS_DIVISIONS,
   ENGINEERING_PRINCIPLES,
@@ -46,6 +49,7 @@ export default function HomeShowcase({
   settings,
 }: HomeShowcaseProps) {
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
+  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
 
   const filteredServices = useMemo(() => {
     if (categoryFilter === 'all') return initialServices;
@@ -325,7 +329,7 @@ export default function HomeShowcase({
                   <div className="uwb-surface-inset rounded-2xl p-6 space-y-3">
                     <div className="flex items-center justify-between text-[11px] font-mono text-[#38bdf8]">
                       <span>VIEWPORT · 16:9 / 9:16</span>
-                      <span>WEBM EXPORT</span>
+                      <span>PNG &amp; JSON EXPORT</span>
                     </div>
                     <div className="grid grid-cols-3 gap-3 pt-1">
                       <div className="rounded-xl border border-slate-400/15 bg-slate-900/65 p-3 text-center">
@@ -354,10 +358,10 @@ export default function HomeShowcase({
                       {settings.openSource3dLabel}
                     </h3>
                     <p className="text-sm text-[#94a3b8] leading-relaxed">
-                      Browser-native 3D turntable and promotional clip workspace
+                      Browser-native 3D turntable and promotional scene studio
                       maintained as an open-source UWebBox community tool,
-                      previewable directly on this site or on its standalone
-                      subdomain.
+                      with live canvas orbit preview plus PNG frame and JSON
+                      scene export directly on this site.
                     </p>
                   </div>
                 </div>
@@ -370,15 +374,17 @@ export default function HomeShowcase({
                     <span>Open Browser Preview</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <a
-                    href={sanitizeSiteUrl(settings.openSource3dUrl)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#cbd5e1] hover:text-[#38bdf8] transition-colors whitespace-nowrap"
-                  >
-                    <span>Visit Subdomain</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                  {subdomainUrl && (
+                    <a
+                      href={subdomainUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#cbd5e1] hover:text-[#38bdf8] transition-colors whitespace-nowrap"
+                    >
+                      <span>Visit Subdomain</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

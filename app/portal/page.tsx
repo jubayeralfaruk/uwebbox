@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
 import { getSiteSettings } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import ClientPortalView from '@/components/ClientPortalView';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/portal',
   title: 'Client Portal',
   description:
     'Sign in or create a UWebBox client account to access engineering tools, commerce integrations, and project support.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/portal',
-  },
-};
+  noIndex: true,
+});
 
 export default async function ClientPortalPage() {
   const settings = await getSiteSettings();

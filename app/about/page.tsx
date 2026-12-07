@@ -6,20 +6,19 @@ import {
   BUSINESS_DIVISIONS,
   ENGINEERING_PRINCIPLES,
 } from '@/lib/ecosystem-catalog';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/about',
   title: 'About UWebBox',
   description:
     'Learn about UWebBox — a modular software engineering, AI business automation, commerce intelligence, and digital products company.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/about',
-  },
-};
+});
 
 export default async function AboutPage() {
   const settings = await getSiteSettings();

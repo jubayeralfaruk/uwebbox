@@ -3,20 +3,20 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import { DRAFT_CASE_STUDY_SLOTS } from '@/lib/ecosystem-catalog';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/work',
   title: 'Portfolio & Case Studies',
   description:
     'UWebBox portfolio and engineering case study structure. Verified client case studies will be published here as publication permissions are confirmed.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/work',
-  },
-};
+  noIndex: true,
+});
 
 export default async function WorkPortfolioPage() {
   const settings = await getSiteSettings();

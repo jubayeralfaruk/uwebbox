@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, FlaskConical } from 'lucide-react';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import MetaAutomationSimulator from '@/components/MetaAutomationSimulator';
@@ -10,14 +11,12 @@ import ContactBriefForm from '@/components/ContactBriefForm';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/services/ai-automation',
   title: 'AI & Business Automation',
   description:
     'Division 01: Structured workflow automation, interactive Meta comment-to-inbox preview, and provider-agnostic AI architecture by UWebBox.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/services/ai-automation',
-  },
-};
+});
 
 export default async function AiAutomationPage() {
   const [allServices, settings] = await Promise.all([

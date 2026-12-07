@@ -1,4 +1,16 @@
+import type { Metadata } from 'next';
 import { z } from 'zod';
+
+export const PRIMARY_SITE_URL = 'https://uwebbox.com';
+export const PRIMARY_SUPPORT_EMAIL = 'support@uwebbox.com';
+export const ALTERNATE_CONTACT_EMAIL = 'uwebboxx@gmail.com';
+export const UWEBBOX_LOGO_PATH = '/assets/aistudio/uwebbox_logo_bf0c87de.png';
+
+const LEGACY_UNCONFIGURED_DOMAINS = new Set([
+  'uwebboxx.com',
+  'www.uwebboxx.com',
+  '3d.uwebboxx.com',
+]);
 
 export interface SiteOutcome {
   metric: string;
@@ -49,20 +61,20 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     'UWebBox develops full-stack web platforms, structured business automation workflows, commerce intelligence tools, standalone software products, and open-source developer resources.',
   heroPrimaryCta: 'Start a Technical Brief',
   heroSecondaryCta: 'Explore Divisions',
-  supportEmail: 'support@uwebboxx.com',
-  secondaryEmail: 'uwebboxx@gmail.com',
+  supportEmail: PRIMARY_SUPPORT_EMAIL,
+  secondaryEmail: ALTERNATE_CONTACT_EMAIL,
   phoneDisplay: 'Direct Engineering Desk · Remote & International',
   locationLine: 'Dhaka, Bangladesh · Serving Worldwide',
-  openSource3dUrl: 'https://3d.uwebboxx.com',
+  openSource3dUrl: '',
   openSource3dLabel: 'Open Source 3D Studio',
   socials: {
-    facebook: 'https://facebook.com/uwebboxx',
-    instagram: 'https://instagram.com/uwebboxx',
-    youtube: 'https://youtube.com/@uwebboxx',
-    telegram: 'https://t.me/uwebboxx',
+    facebook: '',
+    instagram: '',
+    youtube: '',
+    telegram: '',
   },
   seo: {
-    canonicalUrl: 'https://uwebboxx.com',
+    canonicalUrl: PRIMARY_SITE_URL,
     metaTitle: 'UWebBox — Software Engineering, AI Automation & Digital Products',
     metaDescription:
       'UWebBox (Web Box / UWebBoxx) is a software engineering and technology company building full-stack web platforms, AI business automation, commerce intelligence tools, digital products, and open-source software.',
@@ -126,7 +138,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
  */
 export function sanitizeSiteUrl(
   rawUrl: string,
-  fallback = 'https://uwebboxx.com'
+  fallback = PRIMARY_SITE_URL
 ): string {
   const trimmed = rawUrl.trim();
   if (!trimmed) return fallback;
@@ -139,6 +151,139 @@ export function sanitizeSiteUrl(
   } catch {
     return fallback;
   }
+}
+
+/**
+ * Normalizes legacy uwebboxx.com defaults to the confirmed primary domain.
+ */
+export function normalizePrimaryCanonicalUrl(
+  rawUrl?: string,
+  fallback = PRIMARY_SITE_URL
+): string {
+  const sanitized = sanitizeSiteUrl(rawUrl ?? '', fallback);
+  if (!sanitized) return fallback;
+  try {
+    const parsed = new URL(sanitized);
+    if (LEGACY_UNCONFIGURED_DOMAINS.has(parsed.hostname.toLowerCase())) {
+      return fallback;
+    }
+    return sanitized;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Normalizes optional external URLs (such as social links or unconfigured subdomains),
+ * stripping legacy unverified uwebboxx.com defaults while preserving valid custom URLs.
+ */
+export function normalizeOptionalExternalUrl(rawUrl?: string): string {
+  const trimmed = (rawUrl ?? '').trim();
+  if (!trimmed) return '';
+  const sanitized = sanitizeSiteUrl(trimmed, '');
+  if (!sanitized) return '';
+  try {
+    const parsed = new URL(sanitized);
+    if (LEGACY_UNCONFIGURED_DOMAINS.has(parsed.hostname.toLowerCase())) {
+      return '';
+    }
+    if (
+      parsed.hostname.toLowerCase().includes('facebook.com') &&
+      parsed.pathname.toLowerCase() === '/uwebboxx'
+    ) {
+      return '';
+    }
+    if (
+      parsed.hostname.toLowerCase().includes('instagram.com') &&
+      parsed.pathname.toLowerCase() === '/uwebboxx'
+    ) {
+      return '';
+    }
+    if (
+      parsed.hostname.toLowerCase().includes('youtube.com') &&
+      parsed.pathname.toLowerCase() === '/@uwebboxx'
+    ) {
+      return '';
+    }
+    if (
+      parsed.hostname.toLowerCase() === 't.me' &&
+      parsed.pathname.toLowerCase() === '/uwebboxx'
+    ) {
+      return '';
+    }
+    return sanitized;
+  } catch {
+    return '';
+  }
+}
+
+export function normalizePrimarySupportEmail(rawEmail?: string): string {
+  const trimmed = (rawEmail ?? '').trim();
+  if (!trimmed || trimmed.toLowerCase() === 'support@uwebboxx.com') {
+    return PRIMARY_SUPPORT_EMAIL;
+  }
+  return trimmed;
+}
+
+export function buildCanonicalUrl(
+  path = '/',
+  baseUrl = PRIMARY_SITE_URL
+): string {
+  const origin = normalizePrimaryCanonicalUrl(baseUrl, PRIMARY_SITE_URL);
+  if (!path || path === '/') return origin;
+  return `${origin}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function buildPageMetadata(params: {
+  path: string;
+  title: string;
+  description: string;
+  noIndex?: boolean;
+}): Metadata {
+  const canonical = buildCanonicalUrl(params.path);
+  const logoUrl = `${PRIMARY_SITE_URL}${UWEBBOX_LOGO_PATH}`;
+  const fullTitle = `${params.title} | UWebBox`;
+
+  return {
+    title: params.title,
+    description: params.description,
+    alternates: {
+      canonical,
+    },
+    openGraph: {
+      type: 'website',
+      url: canonical,
+      siteName: 'UWebBox',
+      title: fullTitle,
+      description: params.description,
+      images: [
+        {
+          url: logoUrl,
+          width: 512,
+          height: 512,
+          alt: 'UWebBox Official Brand Emblem',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary',
+      title: fullTitle,
+      description: params.description,
+      images: [logoUrl],
+    },
+    ...(params.noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: {
+              index: false,
+              follow: true,
+            },
+          },
+        }
+      : {}),
+  };
 }
 
 const safeHttpUrlSchema = z
@@ -158,6 +303,8 @@ const safeHttpUrlSchema = z
     { message: 'URL must start with https:// or http://' }
   );
 
+const optionalHttpUrlSchema = z.union([z.literal(''), safeHttpUrlSchema]);
+
 export const SiteSettingsUpdateSchema = z.object({
   brandName: z.string().trim().min(2).max(50).optional(),
   legalBrandName: z.string().trim().min(2).max(60).optional(),
@@ -171,14 +318,14 @@ export const SiteSettingsUpdateSchema = z.object({
   secondaryEmail: z.string().trim().email().max(140).optional(),
   phoneDisplay: z.string().trim().min(4).max(120).optional(),
   locationLine: z.string().trim().min(3).max(120).optional(),
-  openSource3dUrl: safeHttpUrlSchema.optional(),
+  openSource3dUrl: optionalHttpUrlSchema.optional(),
   openSource3dLabel: z.string().trim().min(3).max(80).optional(),
   socials: z
     .object({
-      facebook: safeHttpUrlSchema,
-      instagram: safeHttpUrlSchema,
-      youtube: safeHttpUrlSchema,
-      telegram: safeHttpUrlSchema,
+      facebook: optionalHttpUrlSchema,
+      instagram: optionalHttpUrlSchema,
+      youtube: optionalHttpUrlSchema,
+      telegram: optionalHttpUrlSchema,
     })
     .optional(),
   seo: z
@@ -195,16 +342,24 @@ export const SiteSettingsUpdateSchema = z.object({
 export type SiteSettingsUpdateInput = z.infer<typeof SiteSettingsUpdateSchema>;
 
 /**
- * Generates Schema.org JSON-LD Graph for UWebBox / Web Box IT so Google
- * unambiguously classifies the brand as a Software & IT Engineering company
- * (distinct from unrelated pet-food results) and displays the crisp WebP icon.
+ * Generates Schema.org Organization + WebSite JSON-LD Graph for UWebBox.
+ * Excludes FAQPage from global layout so FAQ schema is only emitted where visible FAQs exist.
  */
 export function buildSiteJsonLd(settings: SiteSettings) {
-  const baseUrl = sanitizeSiteUrl(
+  const baseUrl = normalizePrimaryCanonicalUrl(
     settings.seo.canonicalUrl,
-    'https://uwebboxx.com'
+    PRIMARY_SITE_URL
   );
-  const logoUrl = `${baseUrl}/assets/aistudio/uwebbox_logo_bf0c87de.png`;
+  const logoUrl = `${baseUrl}${UWEBBOX_LOGO_PATH}`;
+  const supportEmail = normalizePrimarySupportEmail(settings.supportEmail);
+  const sameAs = [
+    settings.socials.facebook,
+    settings.socials.instagram,
+    settings.socials.youtube,
+    settings.socials.telegram,
+  ]
+    .map((url) => normalizeOptionalExternalUrl(url))
+    .filter(Boolean);
 
   return {
     '@context': 'https://schema.org',
@@ -217,7 +372,7 @@ export function buildSiteJsonLd(settings: SiteSettings) {
         alternateName: settings.seo.alternateBrandNames,
         url: baseUrl,
         description: settings.seo.metaDescription,
-        email: settings.supportEmail,
+        email: supportEmail,
         logo: {
           '@type': 'ImageObject',
           '@id': `${baseUrl}/#logo`,
@@ -228,12 +383,7 @@ export function buildSiteJsonLd(settings: SiteSettings) {
           caption: `${settings.brandName} Official Logo`,
         },
         image: logoUrl,
-        sameAs: [
-          sanitizeSiteUrl(settings.socials.facebook),
-          sanitizeSiteUrl(settings.socials.instagram),
-          sanitizeSiteUrl(settings.socials.youtube),
-          sanitizeSiteUrl(settings.socials.telegram),
-        ],
+        ...(sameAs.length > 0 ? { sameAs } : {}),
         knowsAbout: [
           'Software Engineering',
           'Next.js and React Web Development',
@@ -246,15 +396,19 @@ export function buildSiteJsonLd(settings: SiteSettings) {
           {
             '@type': 'ContactPoint',
             contactType: 'customer support',
-            email: settings.supportEmail,
+            email: supportEmail,
             availableLanguage: ['English', 'Bengali'],
           },
-          {
-            '@type': 'ContactPoint',
-            contactType: 'sales',
-            email: settings.secondaryEmail,
-            availableLanguage: ['English', 'Bengali'],
-          },
+          ...(settings.secondaryEmail
+            ? [
+                {
+                  '@type': 'ContactPoint',
+                  contactType: 'customer support',
+                  email: settings.secondaryEmail,
+                  availableLanguage: ['English', 'Bengali'],
+                },
+              ]
+            : []),
         ],
       },
       {
@@ -264,37 +418,7 @@ export function buildSiteJsonLd(settings: SiteSettings) {
         name: `${settings.brandName} — Software Engineering & AI Ecosystem`,
         alternateName: settings.seo.alternateBrandNames,
         publisher: { '@id': `${baseUrl}/#organization` },
-        inLanguage: ['en', 'bn'],
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${baseUrl}/#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What is UWebBox (Web Box / UWebBoxx)?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'UWebBox (also searched as Web Box, UWebBoxx, or ওয়েব বক্স) is a software engineering and technology company organized across five divisions: AI & Business Automation, Software & Web Engineering, Commerce Intelligence, Digital Products, and Developer Resources & Open Source.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Does the public Fraud Checker use live customer or courier data?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'No. The public UWebBox Fraud Checker is strictly a demonstration using predefined fictional sample phone numbers and illustrative delivery records, with an isolated integration boundary reserved for future authorized merchant connections.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What standalone digital products does UWebBox build?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'UWebBox builds browser-native software products including the UWebBox Clinical Digital Eye Chart and the Open Source 3D Studio.',
-            },
-          },
-        ],
+        inLanguage: 'en',
       },
     ],
   };

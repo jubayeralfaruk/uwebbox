@@ -2,21 +2,20 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Code2, Database, Layers, ShieldCheck } from 'lucide-react';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 import ContactBriefForm from '@/components/ContactBriefForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/services/software-engineering',
   title: 'Software & Web Engineering',
   description:
     'Division 02: Full-stack Next.js, React, TypeScript, Node.js APIs, role-separated client portals, and scalable database systems built by UWebBox.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/services/software-engineering',
-  },
-};
+});
 
 const CAPABILITY_TRACKS = [
   {

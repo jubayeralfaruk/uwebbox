@@ -2,32 +2,52 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Code2, Globe } from 'lucide-react';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
-import { sanitizeSiteUrl } from '@/lib/site-settings';
+import {
+  PRIMARY_SITE_URL,
+  buildPageMetadata,
+  normalizeOptionalExternalUrl,
+  serializeSafeJsonLd,
+} from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import VideoStudioTool from '@/components/VideoStudioTool';
 import ContactBriefForm from '@/components/ContactBriefForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: 'Open Source 3D Model & Video Studio',
+export const metadata: Metadata = buildPageMetadata({
+  path: '/products/3d-studio',
+  title: 'Open Source 3D Model & Scene Studio',
   description:
-    'UWebBox Open Source 3D model and promotional video studio. Free browser-based 3D camera orbit, lighting presets, and WebM export hosted on a dedicated subdomain.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/products/3d-studio',
-  },
-};
+    'UWebBox Open Source 3D model and promotional scene studio. Free browser-based 3D camera orbit presets, 16:9 and 9:16 framing, PNG frame snapshot, and JSON scene export.',
+});
 
 export default async function ThreeDStudioPage() {
   const [allServices, settings] = await Promise.all([
     listServices(),
     getSiteSettings(),
   ]);
-  const subdomainUrl = sanitizeSiteUrl(settings.openSource3dUrl);
+  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
+  const softwareJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: settings.openSource3dLabel,
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Web Browser',
+    url: `${PRIMARY_SITE_URL}/products/3d-studio`,
+    description:
+      'Browser-based 3D turntable and promotional scene studio supporting 16:9 and 9:16 presets, PNG frame snapshots, and JSON scene specification export.',
+    publisher: { '@id': `${PRIMARY_SITE_URL}/#organization` },
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeSafeJsonLd(softwareJsonLd),
+        }}
+      />
       <Navbar />
 
       <main className="flex-1">
@@ -50,26 +70,28 @@ export default async function ThreeDStudioPage() {
                   {settings.openSource3dLabel}
                 </h1>
                 <p className="text-base text-[#94a3b8] leading-relaxed">
-                  An open-source browser-native 3D showcase and promotional clip
-                  tool maintained by UWebBox—previewable directly below or on
-                  its dedicated standalone subdomain.
+                  An open-source browser-native 3D showcase and promotional scene
+                  tool maintained by UWebBox—previewable directly below with
+                  PNG frame and JSON scene export.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2.5 shrink-0">
-                <a
-                  href={subdomainUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm whitespace-nowrap"
-                >
-                  <span>Open Dedicated Subdomain</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-                <span className="font-mono text-xs text-[#94a3b8]">
-                  {subdomainUrl.replace(/^https?:\/\//, '')}
-                </span>
-              </div>
+              {subdomainUrl && (
+                <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2.5 shrink-0">
+                  <a
+                    href={subdomainUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm whitespace-nowrap"
+                  >
+                    <span>Open Dedicated Subdomain</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <span className="font-mono text-xs text-[#94a3b8]">
+                    {subdomainUrl.replace(/^https?:\/\//, '')}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="pt-6 border-t border-slate-400/15 flex flex-wrap items-center gap-8 text-xs text-[#94a3b8]">
@@ -79,7 +101,7 @@ export default async function ThreeDStudioPage() {
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#38bdf8]" />
-                <span>Zero-install browser rendering · WebM clip export</span>
+                <span>Zero-install browser rendering · PNG &amp; JSON export</span>
               </div>
             </div>
           </div>

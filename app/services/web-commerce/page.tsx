@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import CourierCheckerTool from '@/components/CourierCheckerTool';
 import ContactBriefForm from '@/components/ContactBriefForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/services/web-commerce',
   title: 'Web Engineering & Commerce Intelligence Demo',
   description:
     'Explore UWebBox Next.js web engineering alongside the clearly labelled Commerce Intelligence Fraud Checker demonstration using fictional sample data.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/services/web-commerce',
-  },
-};
+  noIndex: true,
+});
 
 export default async function WebCommercePage() {
   const [allServices, settings] = await Promise.all([

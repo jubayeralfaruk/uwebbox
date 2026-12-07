@@ -8,7 +8,10 @@ import {
 import type { ServiceCategory } from '../security';
 import {
   DEFAULT_SITE_SETTINGS,
-  sanitizeSiteUrl,
+  PRIMARY_SITE_URL,
+  normalizeOptionalExternalUrl,
+  normalizePrimaryCanonicalUrl,
+  normalizePrimarySupportEmail,
   type SiteSettings,
   type SiteSettingsUpdateInput,
 } from '../site-settings';
@@ -193,13 +196,13 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
             secondaryEmail: { type: String, required: true },
             phoneDisplay: { type: String, required: true },
             locationLine: { type: String, required: true },
-            openSource3dUrl: { type: String, required: true },
+            openSource3dUrl: { type: String, default: '' },
             openSource3dLabel: { type: String, required: true },
             socials: {
-              facebook: { type: String, required: true },
-              instagram: { type: String, required: true },
-              youtube: { type: String, required: true },
-              telegram: { type: String, required: true },
+              facebook: { type: String, default: '' },
+              instagram: { type: String, default: '' },
+              youtube: { type: String, default: '' },
+              telegram: { type: String, default: '' },
             },
             seo: {
               canonicalUrl: { type: String, required: true },
@@ -657,24 +660,24 @@ function mergeSiteSettings(
       ? { locationLine: patch.locationLine }
       : {}),
     ...(patch.openSource3dUrl !== undefined
-      ? { openSource3dUrl: sanitizeSiteUrl(patch.openSource3dUrl, base.openSource3dUrl) }
+      ? { openSource3dUrl: normalizeOptionalExternalUrl(patch.openSource3dUrl) }
       : {}),
     ...(patch.openSource3dLabel !== undefined
       ? { openSource3dLabel: patch.openSource3dLabel }
       : {}),
     socials: patch.socials
       ? {
-          facebook: sanitizeSiteUrl(patch.socials.facebook, base.socials.facebook),
-          instagram: sanitizeSiteUrl(patch.socials.instagram, base.socials.instagram),
-          youtube: sanitizeSiteUrl(patch.socials.youtube, base.socials.youtube),
-          telegram: sanitizeSiteUrl(patch.socials.telegram, base.socials.telegram),
+          facebook: normalizeOptionalExternalUrl(patch.socials.facebook),
+          instagram: normalizeOptionalExternalUrl(patch.socials.instagram),
+          youtube: normalizeOptionalExternalUrl(patch.socials.youtube),
+          telegram: normalizeOptionalExternalUrl(patch.socials.telegram),
         }
       : base.socials,
     seo: patch.seo
       ? {
-          canonicalUrl: sanitizeSiteUrl(
+          canonicalUrl: normalizePrimaryCanonicalUrl(
             patch.seo.canonicalUrl,
-            base.seo.canonicalUrl
+            PRIMARY_SITE_URL
           ),
           metaTitle: patch.seo.metaTitle,
           metaDescription: patch.seo.metaDescription,
@@ -706,36 +709,21 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       heroSubheadline: doc.heroSubheadline || defaults.heroSubheadline,
       heroPrimaryCta: doc.heroPrimaryCta || defaults.heroPrimaryCta,
       heroSecondaryCta: doc.heroSecondaryCta || defaults.heroSecondaryCta,
-      supportEmail: doc.supportEmail || defaults.supportEmail,
+      supportEmail: normalizePrimarySupportEmail(doc.supportEmail),
       secondaryEmail: doc.secondaryEmail || defaults.secondaryEmail,
       phoneDisplay: doc.phoneDisplay || defaults.phoneDisplay,
       locationLine: doc.locationLine || defaults.locationLine,
-      openSource3dUrl: sanitizeSiteUrl(
-        doc.openSource3dUrl || defaults.openSource3dUrl,
-        defaults.openSource3dUrl
-      ),
+      openSource3dUrl: normalizeOptionalExternalUrl(doc.openSource3dUrl),
       openSource3dLabel: doc.openSource3dLabel || defaults.openSource3dLabel,
       socials: {
-        facebook: sanitizeSiteUrl(
-          doc.socials?.facebook || defaults.socials.facebook,
-          defaults.socials.facebook
-        ),
-        instagram: sanitizeSiteUrl(
-          doc.socials?.instagram || defaults.socials.instagram,
-          defaults.socials.instagram
-        ),
-        youtube: sanitizeSiteUrl(
-          doc.socials?.youtube || defaults.socials.youtube,
-          defaults.socials.youtube
-        ),
-        telegram: sanitizeSiteUrl(
-          doc.socials?.telegram || defaults.socials.telegram,
-          defaults.socials.telegram
-        ),
+        facebook: normalizeOptionalExternalUrl(doc.socials?.facebook),
+        instagram: normalizeOptionalExternalUrl(doc.socials?.instagram),
+        youtube: normalizeOptionalExternalUrl(doc.socials?.youtube),
+        telegram: normalizeOptionalExternalUrl(doc.socials?.telegram),
       },
       seo: {
-        canonicalUrl: sanitizeSiteUrl(
-          doc.seo?.canonicalUrl || defaults.seo.canonicalUrl,
+        canonicalUrl: normalizePrimaryCanonicalUrl(
+          doc.seo?.canonicalUrl,
           defaults.seo.canonicalUrl
         ),
         metaTitle: doc.seo?.metaTitle || defaults.seo.metaTitle,

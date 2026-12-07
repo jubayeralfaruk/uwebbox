@@ -3,20 +3,19 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import { getPublicAiStatus } from '@/lib/server/ai-provider';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import AiEngineeringLab from '@/components/AiEngineeringLab';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/ai-lab',
   title: 'AI Lab — Provider-Agnostic Architecture Preview',
   description:
     'Preview UWebBox AI Lab architecture. Live paid AI APIs are intentionally inactive on the public website while provider-agnostic boundaries stay ready for future activation.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/ai-lab',
-  },
-};
+});
 
 export default async function AiLabPage() {
   const settings = await getSiteSettings();

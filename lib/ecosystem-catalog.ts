@@ -387,12 +387,12 @@ export const FUTURE_PRODUCT_RECORDS: FutureProductRecord[] = [
     features: [
       'Zero-install browser canvas studio preview',
       '16:9 widescreen and 9:16 vertical aspect framing',
-      'Interactive lighting, camera angle, and WebM recording controls',
+      'Interactive camera motion presets, PNG frame snapshot & JSON scene export',
       'Community-accessible open source project structure',
     ],
     platformCompatibility: [
-      'Desktop browsers with HTML5 Canvas & MediaRecorder support',
-      'Dedicated standalone subdomain deployment',
+      'Modern desktop browsers with HTML5 Canvas support',
+      'Embedded browser workspace (optional standalone subdomain ready)',
     ],
     pricingModel: 'Free · Open Source community access',
     licenseType: 'Open Source',

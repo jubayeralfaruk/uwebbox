@@ -3,21 +3,22 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Box, Eye, ShieldAlert } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import { FUTURE_PRODUCT_RECORDS } from '@/lib/ecosystem-catalog';
-import { sanitizeSiteUrl } from '@/lib/site-settings';
+import {
+  buildPageMetadata,
+  normalizeOptionalExternalUrl,
+} from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/products',
   title: 'Digital Products',
   description:
     'Explore UWebBox browser software and interactive tools, including the Clinical Digital Eye Chart, Open Source 3D Studio, and Commerce Intelligence Demo.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/products',
-  },
-};
+});
 
 function ProductIcon({ slug }: { slug: string }) {
   if (slug === 'eye-chart') return <Eye className="w-5 h-5 text-[#38bdf8]" />;
@@ -27,7 +28,7 @@ function ProductIcon({ slug }: { slug: string }) {
 
 export default async function ProductsOverviewPage() {
   const settings = await getSiteSettings();
-  const subdomainUrl = sanitizeSiteUrl(settings.openSource3dUrl);
+  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
@@ -128,7 +129,7 @@ export default async function ProductsOverviewPage() {
                         <ArrowRight className="w-4 h-4" />
                       </Link>
 
-                      {product.slug === '3d-studio' && (
+                      {product.slug === '3d-studio' && subdomainUrl && (
                         <a
                           href={subdomainUrl}
                           target="_blank"

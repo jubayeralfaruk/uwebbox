@@ -48,9 +48,9 @@ const SAMPLE_COMMENTS: SampleComment[] = [
     commentAction:
       'Comment hidden immediately to protect customer phone privacy from competitors.',
     inboxAction:
-      'Private Messenger confirmation sent with order summary & Steadfast risk check passed.',
+      'Simulated Messenger confirmation payload prepared alongside sample risk-check rules.',
     voiceAction:
-      'AI Voice confirmation call triggered (and direct Text-to-Call module ready).',
+      'Simulated voice-call workflow step queued in this interactive preview.',
   },
 ];
 
@@ -67,7 +67,7 @@ export default function MetaAutomationSimulator() {
             Interactive Workflow Preview
           </p>
           <h2 className="font-display text-2xl font-bold text-[#f8fafc] tracking-tight">
-            See how Meta AI handles incoming comments in milliseconds.
+            Interactive simulation of comment-to-inbox workflow rules.
           </h2>
         </div>
 
@@ -156,8 +156,8 @@ export default function MetaAutomationSimulator() {
       <div className="px-6 sm:px-8 py-4 bg-slate-950/60 border-t border-slate-400/15 flex items-center gap-2 text-xs text-[#94a3b8]">
         <CheckCircle2 className="w-4 h-4 text-[#34d399] shrink-0" />
         <span>
-          Built on official Meta Graph API webhooks with zero manual moderator
-          delays.
+          Interactive client-side simulation showing planned Meta Graph API
+          webhook rules — no live Meta or paid AI API is connected here.
         </span>
       </div>
     </div>

@@ -2,21 +2,22 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, BookOpen, Code2, Cpu, Shield } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
-import { sanitizeSiteUrl } from '@/lib/site-settings';
+import {
+  buildPageMetadata,
+  normalizeOptionalExternalUrl,
+} from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/developers',
   title: 'Developer Resources & Open Source',
   description:
     'Division 05: UWebBox open-source tools, integration contract outlines, provider-agnostic AI architecture notes, and engineering baselines.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/developers',
-  },
-};
+});
 
 const CONTRACT_SURFACES = [
   {
@@ -44,7 +45,7 @@ const CONTRACT_SURFACES = [
 
 export default async function DeveloperResourcesPage() {
   const settings = await getSiteSettings();
-  const subdomainUrl = sanitizeSiteUrl(settings.openSource3dUrl);
+  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
@@ -101,15 +102,17 @@ export default async function DeveloperResourcesPage() {
                   <span>Open Browser Preview</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href={subdomainUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
-                >
-                  <span>{subdomainUrl.replace(/^https?:\/\//, '')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                {subdomainUrl && (
+                  <a
+                    href={subdomainUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
+                  >
+                    <span>{subdomainUrl.replace(/^https?:\/\//, '')}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </div>
 

@@ -5,8 +5,15 @@ import {
   extractClientIp,
   getApiFirewall,
 } from '@/lib/server/auth';
-import { createInquiry, listInquiries } from '@/lib/server/mongodb';
-import { sendTransactionalEmail } from '@/lib/server/mailer';
+import {
+  createInquiry,
+  getSiteSettings,
+  listInquiries,
+} from '@/lib/server/mongodb';
+import {
+  getSupportNotificationRecipient,
+  sendTransactionalEmail,
+} from '@/lib/server/mailer';
 
 export async function GET(req: NextRequest) {
   const session = authenticateRequest(req);
@@ -51,17 +58,41 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let emailDispatched = false;
-  try {
-    const mail = await sendTransactionalEmail({
+  const settings = await getSiteSettings();
+  const supportRecipient = getSupportNotificationRecipient(
+    settings.supportEmail
+  );
+
+  const [ackMail, supportAlertMail] = await Promise.all([
+    sendTransactionalEmail({
       to: parsed.data.email,
+      replyTo: supportRecipient,
       subject: `UWebBox received your inquiry — ${parsed.data.serviceInterest}`,
-      text: `Hi ${parsed.data.name},\n\nWe received your project brief regarding "${parsed.data.serviceInterest}". Our engineering team will review your requirements and reach out shortly.\n\n— UWebBox`,
-    });
-    emailDispatched = mail.sent;
-  } catch {
-    emailDispatched = false;
+      text: `Hi ${parsed.data.name},\n\nWe received your project brief regarding "${parsed.data.serviceInterest}". Our engineering team will review your requirements and reach out shortly.\n\nIf you need to add details, reply directly to ${supportRecipient}.\n\n— UWebBox`,
+    }),
+    sendTransactionalEmail({
+      to: supportRecipient,
+      replyTo: parsed.data.email,
+      subject: `[UWebBox Inquiry] ${parsed.data.serviceInterest} — ${parsed.data.name}`,
+      text: [
+        'New technical brief submitted on UWebBox:',
+        `Name: ${parsed.data.name}`,
+        `Email: ${parsed.data.email}`,
+        `Phone / WhatsApp: ${parsed.data.phone}`,
+        `Company: ${parsed.data.company || 'N/A'}`,
+        `Interest: ${parsed.data.serviceInterest}`,
+        '',
+        'Message:',
+        parsed.data.message,
+      ].join('\n'),
+    }),
+  ]);
+
+  if (ackMail.mode === 'error' || supportAlertMail.mode === 'error') {
+    console.warn('[UWebBox Inquiries] One or more transactional inquiry emails failed to dispatch.');
   }
+
+  const emailDispatched = ackMail.sent;
 
   const inquiry = await createInquiry({
     name: parsed.data.name,

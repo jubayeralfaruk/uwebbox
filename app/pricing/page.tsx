@@ -3,20 +3,20 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import { DRAFT_ENGAGEMENT_MODELS } from '@/lib/ecosystem-catalog';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/pricing',
   title: 'Pricing & Engagement Models',
   description:
     'Overview of UWebBox engagement structures for custom software builds, digital product licensing, and ongoing engineering support. Final commercial rates are pending.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/pricing',
-  },
-};
+  noIndex: true,
+});
 
 export default async function PricingPage() {
   const settings = await getSiteSettings();

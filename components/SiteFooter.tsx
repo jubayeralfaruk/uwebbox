@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { sanitizeSiteUrl, type SiteSettings } from '@/lib/site-settings';
+import {
+  normalizeOptionalExternalUrl,
+  type SiteSettings,
+} from '@/lib/site-settings';
 import BrandLogo from './BrandLogo';
 
 interface SiteFooterProps {
@@ -9,12 +12,13 @@ interface SiteFooterProps {
 
 export default function SiteFooter({ settings }: SiteFooterProps) {
   const year = new Date().getFullYear();
+  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
   const socialItems = [
-    { label: 'Facebook', href: sanitizeSiteUrl(settings.socials.facebook) },
-    { label: 'Instagram', href: sanitizeSiteUrl(settings.socials.instagram) },
-    { label: 'YouTube', href: sanitizeSiteUrl(settings.socials.youtube) },
-    { label: 'Telegram', href: sanitizeSiteUrl(settings.socials.telegram) },
-  ];
+    { label: 'Facebook', href: normalizeOptionalExternalUrl(settings.socials.facebook) },
+    { label: 'Instagram', href: normalizeOptionalExternalUrl(settings.socials.instagram) },
+    { label: 'YouTube', href: normalizeOptionalExternalUrl(settings.socials.youtube) },
+    { label: 'Telegram', href: normalizeOptionalExternalUrl(settings.socials.telegram) },
+  ].filter((item) => Boolean(item.href));
 
   return (
     <footer className="bg-[#070b14]/85 backdrop-blur-md text-[#94a3b8] border-t border-slate-400/15">
@@ -151,17 +155,19 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                   Client Portal
                 </Link>
               </li>
-              <li>
-                <a
-                  href={sanitizeSiteUrl(settings.openSource3dUrl)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
-                >
-                  <span>3D Subdomain</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
-                </a>
-              </li>
+              {subdomainUrl && (
+                <li>
+                  <a
+                    href={subdomainUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    <span>3D Subdomain</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -241,20 +247,24 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>{settings.locationLine}</span>
-            <span aria-hidden="true" className="text-slate-600">
-              ·
-            </span>
-            {socialItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+            {socialItems.length > 0 && (
+              <>
+                <span aria-hidden="true" className="text-slate-600">
+                  ·
+                </span>
+                {socialItems.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>

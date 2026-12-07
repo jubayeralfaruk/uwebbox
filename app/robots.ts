@@ -1,14 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { getSiteSettings } from '@/lib/server/mongodb';
-import { sanitizeSiteUrl } from '@/lib/site-settings';
+import {
+  PRIMARY_SITE_URL,
+  normalizePrimaryCanonicalUrl,
+} from '@/lib/site-settings';
 
 export const dynamic = 'force-dynamic';
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const settings = await getSiteSettings();
-  const baseUrl = sanitizeSiteUrl(
+  const baseUrl = normalizePrimaryCanonicalUrl(
     settings.seo.canonicalUrl,
-    'https://uwebboxx.com'
+    PRIMARY_SITE_URL
   );
 
   return {
@@ -24,11 +27,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           '/developers',
           '/ai-lab',
           '/about',
-          '/work',
-          '/pricing',
-          '/insights',
           '/contact',
-          '/portal',
           '/privacy',
           '/terms',
         ],
@@ -36,6 +35,5 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import ContactBriefForm from '@/components/ContactBriefForm';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/contact',
   title: 'Contact UWebBox',
   description:
     'Start a technical conversation with the UWebBox engineering desk for custom software, AI workflow automation, commerce tooling, or digital product licensing.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/contact',
-  },
-};
+});
 
 const PROCESS_STEPS = [
   {

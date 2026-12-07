@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import {
+  PRIMARY_SITE_URL,
+  UWEBBOX_LOGO_PATH,
   buildSiteJsonLd,
-  sanitizeSiteUrl,
+  normalizePrimaryCanonicalUrl,
   serializeSafeJsonLd,
 } from '@/lib/site-settings';
 import AmbientBackground from '@/components/AmbientBackground';
@@ -32,13 +34,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const baseUrl = sanitizeSiteUrl(
+  const baseUrl = normalizePrimaryCanonicalUrl(
     process.env.APP_URL || settings.seo.canonicalUrl,
-    'https://uwebboxx.com'
+    PRIMARY_SITE_URL
   );
-  const canonicalBase = sanitizeSiteUrl(
+  const canonicalBase = normalizePrimaryCanonicalUrl(
     settings.seo.canonicalUrl,
-    'https://uwebboxx.com'
+    PRIMARY_SITE_URL
   );
 
   return {
@@ -59,13 +61,13 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: [
         {
-          url: '/assets/aistudio/uwebbox_logo_bf0c87de.png',
+          url: UWEBBOX_LOGO_PATH,
           type: 'image/png',
           sizes: '512x512',
         },
       ],
-      shortcut: '/assets/aistudio/uwebbox_logo_bf0c87de.png',
-      apple: '/assets/aistudio/uwebbox_logo_bf0c87de.png',
+      shortcut: UWEBBOX_LOGO_PATH,
+      apple: UWEBBOX_LOGO_PATH,
     },
     openGraph: {
       type: 'website',
@@ -75,7 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: settings.seo.metaDescription,
       images: [
         {
-          url: '/assets/aistudio/uwebbox_logo_bf0c87de.png',
+          url: UWEBBOX_LOGO_PATH,
           width: 512,
           height: 512,
           alt: `${settings.brandName} Official Brand Emblem`,
@@ -86,7 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: 'summary',
       title: settings.seo.metaTitle,
       description: settings.seo.metaDescription,
-      images: ['/assets/aistudio/uwebbox_logo_bf0c87de.png'],
+      images: [UWEBBOX_LOGO_PATH],
     },
     robots: {
       index: true,

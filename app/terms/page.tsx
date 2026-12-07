@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import { getSiteSettings } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/terms',
   title: 'Terms of Service',
   description:
     'Draft Terms of Service structure for UWebBox covering website usage, interactive demos, open-source software, and future commercial agreements.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/terms',
-  },
-};
+});
 
 export default async function TermsOfServicePage() {
   const settings = await getSiteSettings();

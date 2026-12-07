@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import type { UWebBoxService } from '@/lib/catalog-seed';
 import type { ServiceCategory } from '@/lib/security';
-import type { SiteSettings } from '@/lib/site-settings';
+import { PRIMARY_SUPPORT_EMAIL, type SiteSettings } from '@/lib/site-settings';
 import { setClientSession } from '@/lib/client-session';
 
 interface AdminUser {
@@ -69,7 +69,7 @@ export default function AdminDashboardView({
 
   // Auth inputs
   const [authName, setAuthName] = useState('');
-  const [authEmail, setAuthEmail] = useState('support@uwebboxx.com');
+  const [authEmail, setAuthEmail] = useState(PRIMARY_SUPPORT_EMAIL);
   const [authPassword, setAuthPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);

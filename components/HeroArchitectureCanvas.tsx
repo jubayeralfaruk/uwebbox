@@ -79,7 +79,7 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
       'Focused standalone applications engineered by UWebBox—including our calibrated Clinical Digital Eye Chart and Open Source 3D Studio.',
     layers: [
       { step: 'Eye Chart', detail: 'Snellen, Tumbling E & Landolt C modes' },
-      { step: '3D Studio', detail: 'Browser turntable & WebM clip tool' },
+      { step: '3D Studio', detail: 'Browser turntable & PNG/JSON export' },
       { step: 'Portal Ready', detail: 'Prepared for future client workspaces' },
     ],
     statusText: '2 interactive browser tools available',

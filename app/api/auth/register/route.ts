@@ -7,7 +7,10 @@ import {
   signSessionToken,
 } from '@/lib/server/auth';
 import { createUserRecord, findUserByEmail } from '@/lib/server/mongodb';
-import { sendTransactionalEmail } from '@/lib/server/mailer';
+import {
+  getSupportNotificationRecipient,
+  sendTransactionalEmail,
+} from '@/lib/server/mailer';
 
 export async function POST(req: NextRequest) {
   const fw = getAuthFirewall().check(extractClientIp(req));
@@ -58,17 +61,16 @@ export async function POST(req: NextRequest) {
     emailVerified: false,
   });
 
-  // Send welcome email asynchronously if SMTP is configured
-  let emailSent = false;
-  try {
-    const mail = await sendTransactionalEmail({
-      to: user.email,
-      subject: 'Welcome to UWebBox Client Portal',
-      text: `Hello ${user.name},\n\nYour UWebBox account has been created securely. You can now track project requests and access our tools.\n\n— UWebBox Engineering Team`,
-    });
-    emailSent = mail.sent;
-  } catch {
-    emailSent = false;
+  // Send welcome email if SMTP is configured (note: email verification flow is deferred to Phase 2)
+  const mail = await sendTransactionalEmail({
+    to: user.email,
+    replyTo: getSupportNotificationRecipient(),
+    subject: 'Welcome to UWebBox Client Portal',
+    text: `Hello ${user.name},\n\nYour UWebBox account has been created securely. You can now track project requests and access our tools.\n\n— UWebBox Engineering Team`,
+  });
+  const emailSent = mail.sent;
+  if (mail.mode === 'error') {
+    console.warn('[UWebBox Auth] Welcome email dispatch failed during registration.');
   }
 
   const token = signSessionToken({

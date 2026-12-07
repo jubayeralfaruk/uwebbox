@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import { getSiteSettings } from '@/lib/server/mongodb';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/privacy',
   title: 'Privacy Policy',
   description:
     'Draft Privacy Policy outline for UWebBox explaining inquiry handling, client portal authentication, and demo-only data boundaries.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/privacy',
-  },
-};
+});
 
 export default async function PrivacyPolicyPage() {
   const settings = await getSiteSettings();

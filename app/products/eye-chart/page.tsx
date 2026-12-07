@@ -2,30 +2,50 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import {
+  PRIMARY_SITE_URL,
+  buildPageMetadata,
+  serializeSafeJsonLd,
+} from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import EyeChartTool from '@/components/EyeChartTool';
 import ContactBriefForm from '@/components/ContactBriefForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/products/eye-chart',
   title: 'Clinical Digital Eye Chart — Optometry Vision Software',
   description:
     'UWebBox proprietary digital eye chart for optometrists and clinics. Supports calibrated Snellen, Tumbling E, and Landolt C visual acuity testing from 20/200 to 20/15.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/products/eye-chart',
-  },
-};
+});
 
 export default async function EyeChartProductPage() {
   const [allServices, settings] = await Promise.all([
     listServices(),
     getSiteSettings(),
   ]);
+  const softwareJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'UWebBox Clinical Digital Eye Chart',
+    applicationCategory: 'MedicalApplication',
+    operatingSystem: 'Web Browser',
+    url: `${PRIMARY_SITE_URL}/products/eye-chart`,
+    description:
+      'Browser-native visual acuity testing interface supporting Snellen, Tumbling E, and Landolt C optotypes from 20/200 to 20/15.',
+    publisher: { '@id': `${PRIMARY_SITE_URL}/#organization` },
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeSafeJsonLd(softwareJsonLd),
+        }}
+      />
       <Navbar />
 
       <main className="flex-1">

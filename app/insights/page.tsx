@@ -3,20 +3,20 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import { DRAFT_INSIGHTS } from '@/lib/ecosystem-catalog';
+import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import DraftNotice from '@/components/DraftNotice';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/insights',
   title: 'Insights & Engineering Notes',
   description:
     'Editorial architecture outlines and upcoming engineering articles from UWebBox covering Next.js systems, provider-agnostic AI design, and commerce tooling.',
-  alternates: {
-    canonical: 'https://uwebboxx.com/insights',
-  },
-};
+  noIndex: true,
+});
 
 export default async function InsightsPage() {
   const settings = await getSiteSettings();
