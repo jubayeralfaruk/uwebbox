@@ -1,0 +1,305 @@
+import { z } from 'zod';
+
+export interface SiteOutcome {
+  metric: string;
+  timeframe: string;
+  title: string;
+  summary: string;
+}
+
+export interface SiteSettings {
+  brandName: string;
+  legalBrandName: string;
+  tagline: string;
+  heroEyebrow: string;
+  heroHeadline: string;
+  heroSubheadline: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  supportEmail: string;
+  secondaryEmail: string;
+  phoneDisplay: string;
+  locationLine: string;
+  openSource3dUrl: string;
+  openSource3dLabel: string;
+  socials: {
+    facebook: string;
+    instagram: string;
+    youtube: string;
+    telegram: string;
+  };
+  seo: {
+    canonicalUrl: string;
+    metaTitle: string;
+    metaDescription: string;
+    keywords: string[];
+    alternateBrandNames: string[];
+  };
+  outcomes: SiteOutcome[];
+  updatedAt: string;
+}
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  brandName: 'UWebBox',
+  legalBrandName: 'UWebBoxx',
+  tagline: 'Software Engineering, AI Business Automation & Digital Products',
+  heroEyebrow: 'UWebBox · Software, AI Systems & Technology Ecosystem',
+  heroHeadline: 'Engineering modular software, automation systems, and digital products.',
+  heroSubheadline:
+    'UWebBox develops full-stack web platforms, structured business automation workflows, commerce intelligence tools, standalone software products, and open-source developer resources.',
+  heroPrimaryCta: 'Start a Technical Brief',
+  heroSecondaryCta: 'Explore Divisions',
+  supportEmail: 'support@uwebboxx.com',
+  secondaryEmail: 'uwebboxx@gmail.com',
+  phoneDisplay: 'Direct Engineering Desk · Remote & International',
+  locationLine: 'Dhaka, Bangladesh · Serving Worldwide',
+  openSource3dUrl: 'https://3d.uwebboxx.com',
+  openSource3dLabel: 'Open Source 3D Studio',
+  socials: {
+    facebook: 'https://facebook.com/uwebboxx',
+    instagram: 'https://instagram.com/uwebboxx',
+    youtube: 'https://youtube.com/@uwebboxx',
+    telegram: 'https://t.me/uwebboxx',
+  },
+  seo: {
+    canonicalUrl: 'https://uwebboxx.com',
+    metaTitle: 'UWebBox — Software Engineering, AI Automation & Digital Products',
+    metaDescription:
+      'UWebBox (Web Box / UWebBoxx) is a software engineering and technology company building full-stack web platforms, AI business automation, commerce intelligence tools, digital products, and open-source software.',
+    keywords: [
+      'UWebBox',
+      'UWebBoxx',
+      'Web Box',
+      'WebBox IT',
+      'Web Box Software Company',
+      'U Web Box',
+      'ওয়েব বক্স',
+      'ইউ ওয়েব বক্স',
+      'Software engineering company',
+      'Next.js web development',
+      'AI business automation',
+      'Commerce intelligence demo',
+      'Digital Eye Chart software',
+      'Open source 3D studio',
+    ],
+    alternateBrandNames: [
+      'UWebBox',
+      'UWebBoxx',
+      'Web Box',
+      'WebBox',
+      'U Web Box',
+      'Web Box IT',
+      'Web Box Software',
+      'ওয়েব বক্স',
+      'ইউ ওয়েব বক্স',
+    ],
+  },
+  outcomes: [
+    {
+      metric: '05 Divisions',
+      timeframe: 'Modular company architecture',
+      title: 'Unified Software, Automation & Product Ecosystem',
+      summary:
+        'AI & Business Automation, Software & Web Engineering, Commerce Intelligence, Digital Products, and Developer Resources structured under one consistent technical foundation.',
+    },
+    {
+      metric: 'Provider-Agnostic',
+      timeframe: 'Zero forced vendor lock-in',
+      title: 'Clean Boundaries for Future AI & Logistics APIs',
+      summary:
+        'External AI models and courier APIs sit behind explicit server-side interfaces—keeping demos strictly isolated from live merchant or paid provider credentials.',
+    },
+    {
+      metric: 'Server-Verified',
+      timeframe: 'Hardened Next.js & TypeScript core',
+      title: 'Security, Accessibility & CMS-Ready Foundations',
+      summary:
+        'Typed schemas, role-separated client and admin portals, semantic HTML, and modular content structures ready for incremental commercial expansion.',
+    },
+  ],
+  updatedAt: '2026-12-07T00:00:00.000Z',
+};
+
+/**
+ * Validates that a dynamic URL strictly uses http: or https: and blocks
+ * javascript:, data:, or vbscript: payloads.
+ */
+export function sanitizeSiteUrl(
+  rawUrl: string,
+  fallback = 'https://uwebboxx.com'
+): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return fallback;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return fallback;
+    }
+    return parsed.toString().replace(/\/$/, '');
+  } catch {
+    return fallback;
+  }
+}
+
+const safeHttpUrlSchema = z
+  .string()
+  .trim()
+  .min(8, 'Please enter a valid URL starting with https://')
+  .max(240)
+  .refine(
+    (val) => {
+      try {
+        const u = new URL(val);
+        return u.protocol === 'https:' || u.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    },
+    { message: 'URL must start with https:// or http://' }
+  );
+
+export const SiteSettingsUpdateSchema = z.object({
+  brandName: z.string().trim().min(2).max(50).optional(),
+  legalBrandName: z.string().trim().min(2).max(60).optional(),
+  tagline: z.string().trim().min(6).max(140).optional(),
+  heroEyebrow: z.string().trim().min(4).max(120).optional(),
+  heroHeadline: z.string().trim().min(10).max(160).optional(),
+  heroSubheadline: z.string().trim().min(20).max(420).optional(),
+  heroPrimaryCta: z.string().trim().min(2).max(40).optional(),
+  heroSecondaryCta: z.string().trim().min(2).max(40).optional(),
+  supportEmail: z.string().trim().email().max(140).optional(),
+  secondaryEmail: z.string().trim().email().max(140).optional(),
+  phoneDisplay: z.string().trim().min(4).max(120).optional(),
+  locationLine: z.string().trim().min(3).max(120).optional(),
+  openSource3dUrl: safeHttpUrlSchema.optional(),
+  openSource3dLabel: z.string().trim().min(3).max(80).optional(),
+  socials: z
+    .object({
+      facebook: safeHttpUrlSchema,
+      instagram: safeHttpUrlSchema,
+      youtube: safeHttpUrlSchema,
+      telegram: safeHttpUrlSchema,
+    })
+    .optional(),
+  seo: z
+    .object({
+      canonicalUrl: safeHttpUrlSchema,
+      metaTitle: z.string().trim().min(12).max(120),
+      metaDescription: z.string().trim().min(40).max(320),
+      keywords: z.array(z.string().trim().min(2).max(60)).min(2).max(24),
+      alternateBrandNames: z.array(z.string().trim().min(2).max(60)).min(1).max(16),
+    })
+    .optional(),
+});
+
+export type SiteSettingsUpdateInput = z.infer<typeof SiteSettingsUpdateSchema>;
+
+/**
+ * Generates Schema.org JSON-LD Graph for UWebBox / Web Box IT so Google
+ * unambiguously classifies the brand as a Software & IT Engineering company
+ * (distinct from unrelated pet-food results) and displays the crisp WebP icon.
+ */
+export function buildSiteJsonLd(settings: SiteSettings) {
+  const baseUrl = sanitizeSiteUrl(
+    settings.seo.canonicalUrl,
+    'https://uwebboxx.com'
+  );
+  const logoUrl = `${baseUrl}/assets/aistudio/uwebbox_logo_bf0c87de.png`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${baseUrl}/#organization`,
+        name: settings.brandName,
+        legalName: settings.legalBrandName,
+        alternateName: settings.seo.alternateBrandNames,
+        url: baseUrl,
+        description: settings.seo.metaDescription,
+        email: settings.supportEmail,
+        logo: {
+          '@type': 'ImageObject',
+          '@id': `${baseUrl}/#logo`,
+          url: logoUrl,
+          contentUrl: logoUrl,
+          width: 512,
+          height: 512,
+          caption: `${settings.brandName} Official Logo`,
+        },
+        image: logoUrl,
+        sameAs: [
+          sanitizeSiteUrl(settings.socials.facebook),
+          sanitizeSiteUrl(settings.socials.instagram),
+          sanitizeSiteUrl(settings.socials.youtube),
+          sanitizeSiteUrl(settings.socials.telegram),
+        ],
+        knowsAbout: [
+          'Software Engineering',
+          'Next.js and React Web Development',
+          'AI & Business Automation',
+          'Commerce Intelligence',
+          'Clinical Digital Eye Chart Optometry Software',
+          'Open Source 3D Studio Tools',
+        ],
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'customer support',
+            email: settings.supportEmail,
+            availableLanguage: ['English', 'Bengali'],
+          },
+          {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            email: settings.secondaryEmail,
+            availableLanguage: ['English', 'Bengali'],
+          },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        url: baseUrl,
+        name: `${settings.brandName} — Software Engineering & AI Ecosystem`,
+        alternateName: settings.seo.alternateBrandNames,
+        publisher: { '@id': `${baseUrl}/#organization` },
+        inLanguage: ['en', 'bn'],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${baseUrl}/#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is UWebBox (Web Box / UWebBoxx)?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'UWebBox (also searched as Web Box, UWebBoxx, or ওয়েব বক্স) is a software engineering and technology company organized across five divisions: AI & Business Automation, Software & Web Engineering, Commerce Intelligence, Digital Products, and Developer Resources & Open Source.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does the public Fraud Checker use live customer or courier data?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'No. The public UWebBox Fraud Checker is strictly a demonstration using predefined fictional sample phone numbers and illustrative delivery records, with an isolated integration boundary reserved for future authorized merchant connections.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What standalone digital products does UWebBox build?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'UWebBox builds browser-native software products including the UWebBox Clinical Digital Eye Chart and the Open Source 3D Studio.',
+            },
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function serializeSafeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

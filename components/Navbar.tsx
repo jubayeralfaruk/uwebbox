@@ -1,0 +1,159 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Menu, X } from 'lucide-react';
+import BrandLogo from './BrandLogo';
+
+const PRIMARY_NAV_LINKS = [
+  { href: '/services', label: 'Services' },
+  { href: '/products', label: 'Products' },
+  { href: '/developers', label: 'Developers' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+] as const;
+
+const MOBILE_SECONDARY_LINKS = [
+  { href: '/services/ai-automation', label: 'AI & Business Automation' },
+  { href: '/services/software-engineering', label: 'Software & Web Engineering' },
+  { href: '/services/commerce-intelligence', label: 'Commerce Intelligence (Demo)' },
+  { href: '/products/eye-chart', label: 'Clinical Eye Chart' },
+  { href: '/products/3d-studio', label: 'Open Source 3D Studio' },
+  { href: '/ai-lab', label: 'AI Lab (Preview)' },
+  { href: '/work', label: 'Portfolio & Case Studies' },
+  { href: '/pricing', label: 'Pricing Models' },
+  { href: '/insights', label: 'Insights' },
+] as const;
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 bg-[#070b14]/80 backdrop-blur-lg border-b border-slate-400/15">
+      <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Supplied UWebBox Brand Logo (Preserved Exactly) */}
+        <Link
+          href="/"
+          aria-label="UWebBox Home"
+          className="inline-flex items-center whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]"
+        >
+          <BrandLogo variant="dark" size="md" />
+        </Link>
+
+        {/* Zone 2: 5 Clean Single-Line Navigation Links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#94a3b8]"
+        >
+          {PRIMARY_NAV_LINKS.map((link) => {
+            const active =
+              pathname === link.href || pathname?.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                className={`whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors ${
+                  active
+                    ? 'text-[#f8fafc] border-[#38bdf8] font-semibold'
+                    : 'border-transparent hover:text-[#f8fafc] hover:border-slate-400/35'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Single Primary Action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            href="/portal"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm rounded-xl uwb-btn-primary whitespace-nowrap shrink-0"
+          >
+            Client Portal
+          </Link>
+
+          <button
+            type="button"
+            aria-label={
+              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#f8fafc] hover:bg-slate-800/70 transition-colors cursor-pointer"
+          >
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div
+          id="mobile-navigation-drawer"
+          className="md:hidden border-t border-slate-400/15 bg-[#070b14]/95 backdrop-blur-xl px-6 py-5 space-y-5 max-h-[calc(100vh-4rem)] overflow-y-auto"
+        >
+          <nav aria-label="Mobile primary navigation" className="flex flex-col">
+            {PRIMARY_NAV_LINKS.map((link) => {
+              const active =
+                pathname === link.href || pathname?.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`py-2.5 text-base font-medium transition-colors ${
+                    active
+                      ? 'text-[#38bdf8] font-semibold'
+                      : 'text-[#cbd5e1] hover:text-[#f8fafc]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="pt-4 border-t border-slate-400/15 space-y-2">
+            <p className="text-xs font-medium text-[#94a3b8]">
+              Divisions, Products & Pages
+            </p>
+            <nav
+              aria-label="Mobile directory navigation"
+              className="grid grid-cols-1 gap-1"
+            >
+              {MOBILE_SECONDARY_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 text-sm text-[#94a3b8] hover:text-[#38bdf8] transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="pt-4 border-t border-slate-400/15">
+            <Link
+              href="/portal"
+              onClick={() => setMobileOpen(false)}
+              className="w-full inline-flex items-center justify-center px-4 py-3 text-sm rounded-xl uwb-btn-primary"
+            >
+              Client Portal
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

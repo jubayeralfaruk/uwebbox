@@ -1,0 +1,94 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { RegisterSchema, hasNoSqlOperators } from '@/lib/security';
+import {
+  extractClientIp,
+  getAuthFirewall,
+  hashPassword,
+  signSessionToken,
+} from '@/lib/server/auth';
+import { createUserRecord, findUserByEmail } from '@/lib/server/mongodb';
+import { sendTransactionalEmail } from '@/lib/server/mailer';
+
+export async function POST(req: NextRequest) {
+  const fw = getAuthFirewall().check(extractClientIp(req));
+  if (!fw.allowed) {
+    return NextResponse.json(
+      { error: `Too many requests. Retry in ${fw.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  }
+
+  if (hasNoSqlOperators(body)) {
+    return NextResponse.json(
+      { error: 'Invalid input payload.' },
+      { status: 400 }
+    );
+  }
+
+  const parsed = RegisterSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || 'Validation failed.' },
+      { status: 400 }
+    );
+  }
+
+  const existing = await findUserByEmail(parsed.data.email);
+  if (existing) {
+    return NextResponse.json(
+      { error: 'An account with this email already exists.' },
+      { status: 409 }
+    );
+  }
+
+  const passwordHash = await hashPassword(parsed.data.password);
+  const user = await createUserRecord({
+    name: parsed.data.name,
+    email: parsed.data.email,
+    passwordHash,
+    role: 'client',
+    provider: 'password',
+    emailVerified: false,
+  });
+
+  // Send welcome email asynchronously if SMTP is configured
+  let emailSent = false;
+  try {
+    const mail = await sendTransactionalEmail({
+      to: user.email,
+      subject: 'Welcome to UWebBox Client Portal',
+      text: `Hello ${user.name},\n\nYour UWebBox account has been created securely. You can now track project requests and access our tools.\n\n— UWebBox Engineering Team`,
+    });
+    emailSent = mail.sent;
+  } catch {
+    emailSent = false;
+  }
+
+  const token = signSessionToken({
+    sub: user.id,
+    email: user.email,
+    name: user.name,
+    role: 'client',
+  });
+
+  return NextResponse.json(
+    {
+      token,
+      emailSent,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    },
+    { status: 201 }
+  );
+}

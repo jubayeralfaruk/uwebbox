@@ -1,0 +1,6 @@
+{
+  "name": "UWebBox — Software Engineering & Commerce Automation",
+  "description": "UWebBox builds Next.js web platforms, Meta AI comment-to-inbox automation, AI voice workflows, courier fraud-check APIs, clinical digital eye charts, and free 3D video tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

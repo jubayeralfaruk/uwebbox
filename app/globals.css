@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* UWebBox Demo Visual Design Tokens */
+  --bg: #070b14;
+  --surface: rgba(17, 24, 39, 0.72);
+  --surface-elevated: rgba(15, 23, 42, 0.85);
+  --surface-border: rgba(148, 163, 184, 0.16);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-glow: rgba(56, 189, 248, 0.25);
+  --secondary-glow: #6366f1;
+  --success: #34d399;
+  --error: #f87171;
+  --radius: 20px;
+}
+
+@theme inline {
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Core Brand & Demo Color Palette */
+  --color-brand-950: #04101d;
+  --color-brand-900: #0c335a;
+  --color-brand-800: #124476;
+  --color-brand-700: #0284c7;
+  --color-brand-600: #0ea5e9;
+  --color-brand-500: #38bdf8;
+  --color-brand-100: #e0f2fe;
+  --color-brand-50: #f0f9ff;
+
+  --color-canvas: #070b14;
+  --color-surface: rgba(17, 24, 39, 0.72);
+  --color-surface-subtle: rgba(15, 23, 42, 0.85);
+  --color-ink-950: #f8fafc;
+  --color-ink-700: #cbd5e1;
+  --color-ink-500: #94a3b8;
+  --color-hairline: rgba(148, 163, 184, 0.16);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural background grid matching the demo */
+.uwb-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+  mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Smooth glossy ambient glows (compositor-only radial gradients) */
+.uwb-bg-glow {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  opacity: 0.36;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.uwb-bg-glow--top {
+  top: -240px;
+  left: -180px;
+  background: radial-gradient(
+    circle at 42% 42%,
+    rgba(56, 189, 248, 0.72) 0%,
+    rgba(2, 132, 199, 0.45) 34%,
+    rgba(2, 132, 199, 0.12) 60%,
+    transparent 74%
+  );
+}
+
+.uwb-bg-glow--bottom {
+  bottom: -260px;
+  right: -180px;
+  background: radial-gradient(
+    circle at 58% 58%,
+    rgba(129, 140, 248, 0.7) 0%,
+    rgba(99, 102, 241, 0.46) 36%,
+    rgba(79, 70, 229, 0.14) 62%,
+    transparent 76%
+  );
+}
+
+/* Subtle glossy cursor reflection (desktop pointer-fine only) */
+.uwb-bg-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle at center,
+    rgba(56, 189, 248, 0.28) 0%,
+    rgba(99, 102, 241, 0.14) 38%,
+    transparent 72%
+  );
+}
+
+/* Reusable translucent glass surface tokens */
+.uwb-surface {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.uwb-surface-inset {
+  background: var(--surface-elevated);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Demo blue gradient primary button */
+.uwb-btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #031525;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uwb-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 26px var(--accent-glow);
+}
+
+.uwb-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.uwb-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Demo secondary dark translucent button */
+.uwb-btn-secondary {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--text);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.uwb-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.96);
+  color: #ffffff;
+}
+
+/* Demo dark input styling */
+.uwb-input {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uwb-input::placeholder {
+  color: #64748b;
+}
+
+.uwb-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.uwb-title-accent {
+  background: linear-gradient(135deg, #38bdf8 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 767px) {
+  .uwb-bg-glow {
+    width: 440px;
+    height: 440px;
+  }
+
+  .uwb-bg-sheen {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .uwb-bg-glow {
+    transform: none !important;
+  }
+
+  .uwb-bg-sheen {
+    display: none !important;
+  }
+}

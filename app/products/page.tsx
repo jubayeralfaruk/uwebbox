@@ -1,0 +1,154 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Box, Eye, ShieldAlert } from 'lucide-react';
+import { getSiteSettings } from '@/lib/server/mongodb';
+import { FUTURE_PRODUCT_RECORDS } from '@/lib/ecosystem-catalog';
+import { sanitizeSiteUrl } from '@/lib/site-settings';
+import Navbar from '@/components/Navbar';
+import SiteFooter from '@/components/SiteFooter';
+import DraftNotice from '@/components/DraftNotice';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Digital Products',
+  description:
+    'Explore UWebBox browser software and interactive tools, including the Clinical Digital Eye Chart, Open Source 3D Studio, and Commerce Intelligence Demo.',
+  alternates: {
+    canonical: 'https://uwebboxx.com/products',
+  },
+};
+
+function ProductIcon({ slug }: { slug: string }) {
+  if (slug === 'eye-chart') return <Eye className="w-5 h-5 text-[#38bdf8]" />;
+  if (slug === '3d-studio') return <Box className="w-5 h-5 text-[#38bdf8]" />;
+  return <ShieldAlert className="w-5 h-5 text-[#38bdf8]" />;
+}
+
+export default async function ProductsOverviewPage() {
+  const settings = await getSiteSettings();
+  const subdomainUrl = sanitizeSiteUrl(settings.openSource3dUrl);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+      <Navbar />
+
+      <main className="flex-1">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+          <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-5">
+            <p className="text-xs font-medium text-[#38bdf8]">
+              Division 04 · UWebBox Digital Products
+            </p>
+            <h1 className="font-display text-[clamp(2.1rem,3.6vw,3.2rem)] font-bold tracking-tight text-[#f8fafc] leading-[1.08] max-w-3xl [text-wrap:balance]">
+              Focused software tools built directly by UWebBox.
+            </h1>
+            <p className="text-base text-[#94a3b8] leading-relaxed max-w-2xl">
+              Alongside custom engineering work, UWebBox develops standalone
+              browser applications and open-source tools structured for clear
+              licensing, future client portals, and dependable performance.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 lg:py-16">
+          <div className="max-w-[1200px] mx-auto px-6 space-y-10">
+            <DraftNotice
+              label="Product Catalog Foundation"
+              title="Ready for future commercial plans & documentation portals"
+              description="Each product entry below follows UWebBox's extensible product schema (features, compatibility, license type, and availability). Paid licensing tiers and subscriptions are not active yet."
+            />
+
+            <div className="space-y-8">
+              {FUTURE_PRODUCT_RECORDS.map((product) => (
+                <article
+                  key={product.id}
+                  className="uwb-surface rounded-2xl p-7 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+                >
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="flex items-center gap-2.5 text-xs text-[#94a3b8]">
+                      <ProductIcon slug={product.slug} />
+                      <span>{product.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-medium text-[#38bdf8]">
+                        {product.availability}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f8fafc] tracking-tight">
+                      {product.name}
+                    </h2>
+
+                    <p className="text-sm text-[#94a3b8] leading-relaxed">
+                      {product.description}
+                    </p>
+
+                    <ul className="space-y-1.5 pt-2 text-sm text-slate-300">
+                      {product.features.map((feat) => (
+                        <li key={feat} className="flex items-baseline gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="font-mono text-xs text-[#38bdf8]"
+                          >
+                            —
+                          </span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="lg:col-span-5 uwb-surface-inset rounded-xl p-6 space-y-4">
+                    <dl className="divide-y divide-slate-400/15 text-xs">
+                      <div className="py-2.5 first:pt-0 flex items-baseline justify-between gap-4">
+                        <dt className="text-[#94a3b8]">License</dt>
+                        <dd className="font-medium text-[#f8fafc] text-right">
+                          {product.licenseType}
+                        </dd>
+                      </div>
+                      <div className="py-2.5 flex items-baseline justify-between gap-4">
+                        <dt className="text-[#94a3b8]">Pricing Status</dt>
+                        <dd className="font-medium text-[#f8fafc] text-right">
+                          {product.pricingModel}
+                        </dd>
+                      </div>
+                      <div className="py-2.5 last:pb-0 flex items-baseline justify-between gap-4">
+                        <dt className="text-[#94a3b8]">Compatibility</dt>
+                        <dd className="font-medium text-[#f8fafc] text-right">
+                          {product.platformCompatibility[0]}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-4">
+                      <Link
+                        href={product.productHref}
+                        className="uwb-btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm whitespace-nowrap"
+                      >
+                        <span>Open Product</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+
+                      {product.slug === '3d-studio' && (
+                        <a
+                          href={subdomainUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
+                        >
+                          <span>Dedicated Subdomain</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter settings={settings} />
+    </div>
+  );
+}
