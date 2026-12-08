@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import {
   formatDisplayBrandName,
   normalizeOptionalExternalUrl,
@@ -50,6 +50,15 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                 <Mail className="w-4 h-4 shrink-0 text-[#38bdf8] light:text-sky-300" />
                 <span>{settings.supportEmail}</span>
               </a>
+              <div>
+                <a
+                  href={`tel:+${(settings.phoneDisplay || '').replace(/[^\d]/g, '') || '8801953188271'}`}
+                  className="inline-flex items-center gap-2 text-[#f8fafc] hover:text-[#38bdf8] light:text-sky-300 light:hover:text-white transition-colors"
+                >
+                  <Phone className="w-4 h-4 shrink-0 text-[#38bdf8] light:text-sky-300" />
+                  <span>{settings.phoneDisplay}</span>
+                </a>
+              </div>
               <div className="text-xs text-[#94a3b8] light:text-slate-400">
                 Alternate desk:{' '}
                 <a

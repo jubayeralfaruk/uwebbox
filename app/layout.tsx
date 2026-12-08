@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { Plus_Jakarta_Sans, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import {
@@ -11,6 +12,7 @@ import {
   serializeSafeJsonLd,
 } from '@/lib/site-settings';
 import AmbientBackground from '@/components/AmbientBackground';
+import FloatingContactWidget from '@/components/FloatingContactWidget';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import MetaPixel from '@/components/MetaPixel';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -156,6 +158,11 @@ export default async function RootLayout({
             <AmbientBackground />
           </div>
           <div className="relative z-10">{children}</div>
+          <FloatingContactWidget
+            phoneDisplay={settings.phoneDisplay}
+            supportEmail={settings.supportEmail}
+          />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

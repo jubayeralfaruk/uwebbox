@@ -4,6 +4,8 @@ import { z } from 'zod';
 export const PRIMARY_SITE_URL = 'https://uwebbox.com';
 export const PRIMARY_SUPPORT_EMAIL = 'support@uwebbox.com';
 export const ALTERNATE_CONTACT_EMAIL = 'uwebboxx@gmail.com';
+export const PRIMARY_PHONE_DISPLAY = '+880 1953-188271';
+export const PRIMARY_WHATSAPP_DIGITS = '8801953188271';
 export const UWEBBOX_LOGO_PATH = '/assets/aistudio/uwebbox_logo_bf0c87de.png';
 
 const LEGACY_UNCONFIGURED_DOMAINS = new Set([
@@ -65,7 +67,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   heroSecondaryCta: 'Explore Software',
   supportEmail: PRIMARY_SUPPORT_EMAIL,
   secondaryEmail: ALTERNATE_CONTACT_EMAIL,
-  phoneDisplay: 'Direct Engineering & Sales Desk · Remote & International',
+  phoneDisplay: PRIMARY_PHONE_DISPLAY,
   locationLine: 'Dhaka, Bangladesh · Serving Worldwide',
   openSource3dUrl: '',
   openSource3dLabel: '3D Animation & Showcase Studio',

@@ -930,7 +930,11 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       heroSecondaryCta: doc.heroSecondaryCta || defaults.heroSecondaryCta,
       supportEmail: normalizePrimarySupportEmail(doc.supportEmail),
       secondaryEmail: doc.secondaryEmail || defaults.secondaryEmail,
-      phoneDisplay: doc.phoneDisplay || defaults.phoneDisplay,
+      phoneDisplay:
+        doc.phoneDisplay &&
+        doc.phoneDisplay !== 'Direct Engineering & Sales Desk · Remote & International'
+          ? doc.phoneDisplay
+          : defaults.phoneDisplay,
       locationLine: doc.locationLine || defaults.locationLine,
       openSource3dUrl: normalizeOptionalExternalUrl(doc.openSource3dUrl),
       openSource3dLabel: doc.openSource3dLabel || defaults.openSource3dLabel,
