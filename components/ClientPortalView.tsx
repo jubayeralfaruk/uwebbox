@@ -105,38 +105,38 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
         {/* Left Brand Context */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-3">
-            <BrandLogo variant="dark" size="md" />
-            <p className="text-xs font-medium text-[#94a3b8]">
+            <BrandLogo variant="auto" size="md" />
+            <p className="text-xs font-medium text-[#94a3b8] light:text-slate-500">
               Client Workspace · {settings.supportEmail}
             </p>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f8fafc] leading-[1.1] [text-wrap:balance]">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f8fafc] light:text-[#07192D] leading-[1.1] [text-wrap:balance]">
             Your UWebBox client workspace and product hub.
           </h1>
 
-          <p className="text-sm text-[#94a3b8] leading-relaxed">
+          <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
             Sign in with your client credentials or register a client profile to
             access interactive UWebBox tools, track future project deliverables,
             and manage workspace preferences.
           </p>
 
-          <div className="space-y-3 pt-5 border-t border-slate-400/15 text-sm text-[#cbd5e1]">
+          <div className="space-y-3 pt-5 border-t border-slate-400/15 light:border-slate-200 text-sm text-[#cbd5e1] light:text-slate-700">
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#38bdf8] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
               <span>
                 Server-side bcrypt password hashing and memory-only JWT sessions
               </span>
             </div>
             <div className="flex items-start gap-2.5">
-              <UserCheck className="w-4 h-4 text-[#38bdf8] shrink-0 mt-0.5" />
+              <UserCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
               <span>
                 Strictly isolated client access separate from internal
                 administration
               </span>
             </div>
             <div className="flex items-start gap-2.5">
-              <KeyRound className="w-4 h-4 text-[#38bdf8] shrink-0 mt-0.5" />
+              <KeyRound className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
               <span>
                 Prepared for future product entitlements and account dashboards
               </span>
@@ -147,12 +147,12 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
         {/* Right Auth / Signed-in Workspace Card */}
         <div className="lg:col-span-7">
           {!user ? (
-            <div className="uwb-surface rounded-[20px] p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-400/15 pb-5">
+            <div className="uwb-surface rounded-[20px] light:rounded-2xl p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-400/15 light:border-slate-100 pb-5">
                 <div
                   role="tablist"
                   aria-label="Client authentication mode"
-                  className="flex items-center gap-1 p-1 uwb-surface-inset rounded-xl w-fit"
+                  className="flex items-center gap-1 p-1 uwb-surface-inset light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg w-fit"
                 >
                   <button
                     type="button"
@@ -162,10 +162,10 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                       setMode('login');
                       setError(null);
                     }}
-                    className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-lg light:rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       mode === 'login'
-                        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#0C335A] light:border-transparent light:shadow-sm'
+                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#07192D]'
                     }`}
                   >
                     Client Sign In
@@ -178,17 +178,17 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                       setMode('register');
                       setError(null);
                     }}
-                    className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-lg light:rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       mode === 'register'
-                        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#0C335A] light:border-transparent light:shadow-sm'
+                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#07192D]'
                     }`}
                   >
                     Create Account
                   </button>
                 </div>
 
-                <span className="text-xs text-[#94a3b8]">
+                <span className="text-xs text-[#94a3b8] light:text-slate-500">
                   Email & Password Auth
                 </span>
               </div>
@@ -198,7 +198,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                   <div>
                     <label
                       htmlFor="client-name"
-                      className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+                      className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
                     >
                       Full Name
                     </label>
@@ -209,7 +209,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+                      className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
                     />
                   </div>
                 )}
@@ -217,7 +217,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                 <div>
                   <label
                     htmlFor="client-email"
-                    className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+                    className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
                   >
                     Email Address
                   </label>
@@ -228,14 +228,14 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+                    className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="client-password"
-                    className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+                    className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
                   >
                     Password
                   </label>
@@ -250,12 +250,12 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                         ? 'Minimum 8 characters'
                         : 'Enter your password'
                     }
-                    className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+                    className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-sm text-[#f87171] font-medium">
+                  <p role="alert" className="text-sm text-[#f87171] light:text-red-700 font-medium">
                     {error}
                   </p>
                 )}
@@ -263,7 +263,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-12 rounded-xl uwb-btn-primary text-sm cursor-pointer disabled:opacity-60"
+                  className="w-full h-12 light:h-11 rounded-xl light:rounded-lg uwb-btn-primary text-sm cursor-pointer disabled:opacity-60"
                 >
                   {loading
                     ? 'Verifying...'
@@ -273,18 +273,18 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                 </button>
               </form>
 
-              <p className="text-xs text-[#94a3b8] pt-2 border-t border-slate-400/15 leading-relaxed">
+              <p className="text-xs text-[#94a3b8] light:text-slate-500 pt-2 border-t border-slate-400/15 light:border-slate-100 leading-relaxed">
                 By using this portal, you agree to the draft{' '}
                 <Link
                   href="/terms"
-                  className="text-[#38bdf8] hover:text-[#f8fafc] underline underline-offset-4 transition-colors"
+                  className="text-[#38bdf8] hover:text-[#f8fafc] light:text-[#0C335A] light:hover:text-[#124476] underline underline-offset-4 transition-colors"
                 >
                   Terms of Service
                 </Link>{' '}
                 and{' '}
                 <Link
                   href="/privacy"
-                  className="text-[#38bdf8] hover:text-[#f8fafc] underline underline-offset-4 transition-colors"
+                  className="text-[#38bdf8] hover:text-[#f8fafc] light:text-[#0C335A] light:hover:text-[#124476] underline underline-offset-4 transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -292,23 +292,23 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
               </p>
             </div>
           ) : (
-            <div className="uwb-surface rounded-[20px] p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-400/15">
+            <div className="uwb-surface rounded-[20px] light:rounded-2xl p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-400/15 light:border-slate-200">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#34d399]">
+                  <div className="flex items-center gap-2 text-xs font-medium text-[#34d399] light:text-emerald-700">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Active Session ({user.role})</span>
                   </div>
-                  <h2 className="font-display text-2xl font-bold text-[#f8fafc]">
+                  <h2 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#07192D]">
                     Welcome, {user.name}
                   </h2>
-                  <p className="text-sm text-[#94a3b8]">{user.email}</p>
+                  <p className="text-sm text-[#94a3b8] light:text-slate-600">{user.email}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl uwb-btn-secondary text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl light:rounded-lg uwb-btn-secondary text-xs font-medium cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>
@@ -319,7 +319,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
               <div
                 role="tablist"
                 aria-label="Client workspace views"
-                className="flex items-center gap-1 p-1 uwb-surface-inset rounded-xl w-fit"
+                className="flex items-center gap-1 p-1 uwb-surface-inset light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg w-fit"
               >
                 {(
                   [
@@ -334,10 +334,10 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                     role="tab"
                     aria-selected={portalTab === tab.id}
                     onClick={() => setPortalTab(tab.id)}
-                    className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-3.5 py-1.5 text-xs font-medium rounded-lg light:rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       portalTab === tab.id
-                        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                        ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#0C335A] light:border-transparent light:shadow-sm'
+                        : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#07192D]'
                     }`}
                   >
                     {tab.label}
@@ -347,7 +347,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
 
               {portalTab === 'workspace' && (
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
                     <LayoutGrid className="w-4 h-4" />
                     <span>Available Interactive Workspaces</span>
                   </div>
@@ -381,7 +381,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                       <Link
                         key={item.href}
                         href={item.href}
-                        className="flex items-center justify-between p-4 rounded-xl uwb-surface-inset hover:border-[#38bdf8]/50 text-sm font-medium text-[#f8fafc] hover:text-[#38bdf8] transition-colors"
+                        className="flex items-center justify-between p-4 rounded-xl uwb-surface-inset hover:border-[#38bdf8]/50 text-sm font-medium text-[#f8fafc] hover:text-[#38bdf8] light:text-[#07192D] light:hover:border-[#0C335A]/40 light:hover:text-[#0C335A] transition-colors"
                       >
                         <span>{item.title}</span>
                         <ArrowRight className="w-4 h-4 shrink-0" />
@@ -392,24 +392,24 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
               )}
 
               {portalTab === 'account' && (
-                <dl className="divide-y divide-slate-400/15 border-t border-b border-slate-400/15 text-sm">
+                <dl className="divide-y divide-slate-400/15 border-t border-b border-slate-400/15 light:divide-slate-200 light:border-slate-200 text-sm">
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#94a3b8]">Account Holder</dt>
-                    <dd className="font-medium text-[#f8fafc]">{user.name}</dd>
+                    <dt className="text-[#94a3b8] light:text-slate-500">Account Holder</dt>
+                    <dd className="font-medium text-[#f8fafc] light:text-[#07192D]">{user.name}</dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#94a3b8]">Email</dt>
-                    <dd className="font-medium text-[#f8fafc]">{user.email}</dd>
+                    <dt className="text-[#94a3b8] light:text-slate-500">Email</dt>
+                    <dd className="font-medium text-[#f8fafc] light:text-[#07192D]">{user.email}</dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#94a3b8]">Access Role</dt>
-                    <dd className="font-mono text-xs font-medium text-[#38bdf8]">
+                    <dt className="text-[#94a3b8] light:text-slate-500">Access Role</dt>
+                    <dd className="font-mono text-xs font-medium text-[#38bdf8] light:text-[#0C335A]">
                       {user.role}
                     </dd>
                   </div>
                   <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-[#94a3b8]">Subscription Plan</dt>
-                    <dd className="text-[#94a3b8]">
+                    <dt className="text-[#94a3b8] light:text-slate-500">Subscription Plan</dt>
+                    <dd className="text-[#94a3b8] light:text-slate-600">
                       Not active yet (future billing phase)
                     </dd>
                   </div>
@@ -417,7 +417,7 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
               )}
 
               {portalTab === 'security' && (
-                <div className="space-y-3 text-sm text-[#94a3b8] leading-relaxed">
+                <div className="space-y-3 text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
                   <p>
                     Your authentication token is held exclusively in page memory
                     and clears automatically when you sign out or reload the

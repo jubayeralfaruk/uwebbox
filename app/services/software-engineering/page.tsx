@@ -71,29 +71,29 @@ export default async function SoftwareEngineeringPage() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-[#0C335A] light:text-white light:border-[#195996]/35">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-6">
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-sky-200 light:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Divisions & Services</span>
             </Link>
 
             <div className="max-w-3xl space-y-4">
-              <p className="text-xs font-medium text-[#38bdf8] tracking-wide">
+              <p className="text-xs font-medium text-[#38bdf8] light:text-sky-300 tracking-wide">
                 Division 02 · Software & Web Engineering
               </p>
-              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] [text-wrap:balance]">
+              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
                 Full-stack software and web platforms engineered for long-term
                 reliability.
               </h1>
-              <p className="text-base text-[#94a3b8] leading-relaxed max-w-2xl">
+              <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
                 UWebBox builds custom Next.js web ecosystems, typed API
                 backends, client portals, and internal management systems with a
                 focus on maintainable architecture, security, and clear
@@ -119,19 +119,19 @@ export default async function SoftwareEngineeringPage() {
                     key={track.title}
                     className="uwb-surface rounded-2xl p-7 space-y-4"
                   >
-                    <Icon className="w-5 h-5 text-[#38bdf8]" />
-                    <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+                    <Icon className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]" />
+                    <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                       {track.title}
                     </h2>
-                    <p className="text-sm text-[#94a3b8] leading-relaxed">
+                    <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
                       {track.summary}
                     </p>
-                    <ul className="space-y-1.5 pt-2 border-t border-slate-400/15 text-sm text-slate-300">
+                    <ul className="space-y-1.5 pt-2 border-t border-slate-400/15 light:border-slate-200 text-sm text-slate-300 light:text-slate-700">
                       {track.points.map((point) => (
                         <li key={point} className="flex items-baseline gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="font-mono text-xs text-[#38bdf8]"
+                            className="font-mono text-xs text-[#38bdf8] light:text-[#0C335A]"
                           >
                             —
                           </span>
@@ -147,18 +147,18 @@ export default async function SoftwareEngineeringPage() {
             {/* Cross-Division Link Strip */}
             <div className="uwb-surface rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <p className="font-display text-base font-semibold text-[#f8fafc]">
+                <p className="font-display text-base font-semibold text-[#f8fafc] light:text-[#07192D]">
                   Need commerce telemetry or courier risk tooling alongside your
                   storefront?
                 </p>
-                <p className="text-sm text-[#94a3b8]">
+                <p className="text-sm text-[#94a3b8] light:text-slate-600">
                   Explore Division 03 (Commerce Intelligence) and our
                   interactive fictional Fraud Checker demo.
                 </p>
               </div>
               <Link
                 href="/services/commerce-intelligence"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:text-sky-200 whitespace-nowrap shrink-0 transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>Open Commerce Intelligence</span>
                 <ArrowRight className="w-4 h-4" />
@@ -169,7 +169,7 @@ export default async function SoftwareEngineeringPage() {
 
         <section
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15"
+          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
         >
           <div className="max-w-[1200px] mx-auto px-6">
             <ContactBriefForm

@@ -308,26 +308,26 @@ export default function VideoStudioTool() {
       </div>
 
       {/* Right: Scene Controls */}
-      <div className="lg:col-span-4 uwb-surface rounded-2xl p-6 space-y-5">
+      <div className="lg:col-span-4 uwb-surface rounded-2xl light:rounded-xl p-6 space-y-5">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-[#38bdf8]">
+          <p className="text-xs font-medium text-[#38bdf8] light:text-[#0E3B6E]">
             Free Community Tool · Early Access
           </p>
-          <h3 className="font-display text-xl font-semibold text-[#f8fafc] tracking-tight">
+          <h3 className="font-display text-xl font-semibold text-[#f8fafc] light:text-[#081629] tracking-tight">
             UWebBox 3D Video Studio
           </h3>
-          <p className="text-sm text-[#94a3b8] leading-relaxed">
+          <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
             Compose product turntables and short promotional motion scenes right
             in your browser—built as a free-access utility for e-commerce brands
             and creators.
           </p>
         </div>
 
-        <div className="space-y-4 pt-3 border-t border-slate-400/15">
+        <div className="space-y-4 pt-3 border-t border-slate-400/15 light:border-slate-200">
           <div>
             <label
               htmlFor="video-headline"
-              className="block text-xs font-medium text-slate-300 mb-1.5"
+              className="block text-xs font-medium text-slate-300 light:text-slate-700 mb-1.5"
             >
               Scene Overlay Title
             </label>
@@ -337,15 +337,15 @@ export default function VideoStudioTool() {
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
               maxLength={42}
-              className="uwb-input w-full h-10 px-3 rounded-xl text-sm"
+              className="uwb-input w-full h-10 px-3 rounded-xl light:rounded-lg text-sm"
             />
           </div>
 
           <div>
-            <span className="block text-xs font-medium text-slate-300 mb-1.5">
+            <span className="block text-xs font-medium text-slate-300 light:text-slate-700 mb-1.5">
               3D Object Model
             </span>
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950/75 border border-slate-400/15 rounded-xl">
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950/75 border border-slate-400/15 light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg">
               {(
                 [
                   { id: 'package', label: 'Package' },
@@ -357,10 +357,10 @@ export default function VideoStudioTool() {
                   key={item.id}
                   type="button"
                   onClick={() => setShape(item.id)}
-                  className={`py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                  className={`py-1.5 text-xs font-medium rounded-lg light:rounded-md transition-colors cursor-pointer ${
                     shape === item.id
-                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#081629] light:border-transparent light:shadow-sm'
+                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#081629]'
                   }`}
                 >
                   {item.label}
@@ -370,10 +370,10 @@ export default function VideoStudioTool() {
           </div>
 
           <div>
-            <span className="block text-xs font-medium text-slate-300 mb-1.5">
+            <span className="block text-xs font-medium text-slate-300 light:text-slate-700 mb-1.5">
               Camera Motion
             </span>
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950/75 border border-slate-400/15 rounded-xl">
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950/75 border border-slate-400/15 light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg">
               {(
                 [
                   { id: 'turntable', label: 'Turntable' },
@@ -385,10 +385,10 @@ export default function VideoStudioTool() {
                   key={item.id}
                   type="button"
                   onClick={() => setMotion(item.id)}
-                  className={`py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                  className={`py-1.5 text-xs font-medium rounded-lg light:rounded-md transition-colors cursor-pointer ${
                     motion === item.id
-                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#081629] light:border-transparent light:shadow-sm'
+                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#081629]'
                   }`}
                 >
                   {item.label}
@@ -398,19 +398,19 @@ export default function VideoStudioTool() {
           </div>
 
           <div>
-            <span className="block text-xs font-medium text-slate-300 mb-1.5">
+            <span className="block text-xs font-medium text-slate-300 light:text-slate-700 mb-1.5">
               Output Format
             </span>
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/75 border border-slate-400/15 rounded-xl">
+            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-950/75 border border-slate-400/15 light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg">
               {(['16:9', '9:16'] as const).map((ratio) => (
                 <button
                   key={ratio}
                   type="button"
                   onClick={() => setAspect(ratio)}
-                  className={`py-1.5 text-xs font-mono font-medium rounded-lg transition-colors cursor-pointer ${
+                  className={`py-1.5 text-xs font-mono font-medium rounded-lg light:rounded-md transition-colors cursor-pointer ${
                     aspect === ratio
-                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#081629] light:border-transparent light:shadow-sm'
+                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#081629]'
                   }`}
                 >
                   {ratio === '16:9' ? '16:9 Widescreen' : '9:16 Reel'}

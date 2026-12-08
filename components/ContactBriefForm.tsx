@@ -94,44 +94,44 @@ export default function ContactBriefForm({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       <div className="lg:col-span-5 space-y-6">
         <div className="space-y-3">
-          <p className="text-xs font-semibold tracking-wide text-[#38bdf8]">
+          <p className="text-xs font-semibold tracking-wide text-[#38bdf8] light:text-[#0C335A]">
             Engineering Inquiry Desk
           </p>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#f8fafc] [text-wrap:balance]">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[#f8fafc] light:text-[#07192D] [text-wrap:balance]">
             {heading}
           </h2>
-          <p className="text-sm text-[#94a3b8] leading-relaxed">{subheading}</p>
+          <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">{subheading}</p>
         </div>
 
-        <div className="space-y-3 pt-5 border-t border-slate-400/15 text-sm text-[#cbd5e1]">
+        <div className="space-y-3 pt-5 border-t border-slate-400/15 light:border-slate-200 text-sm text-[#cbd5e1] light:text-slate-700">
           <div className="flex items-center gap-3">
-            <Mail className="w-4 h-4 text-[#38bdf8] shrink-0" />
+            <Mail className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
             <a
               href={`mailto:${settings.supportEmail}`}
-              className="hover:text-[#38bdf8] transition-colors font-medium text-[#f8fafc]"
+              className="hover:text-[#38bdf8] light:hover:text-[#0C335A] transition-colors font-medium text-[#f8fafc] light:text-[#07192D]"
             >
               {settings.supportEmail}
             </a>
           </div>
           <div className="flex items-center gap-3">
-            <Mail className="w-4 h-4 text-[#94a3b8] shrink-0" />
+            <Mail className="w-4 h-4 text-[#94a3b8] light:text-slate-400 shrink-0" />
             <a
               href={`mailto:${settings.secondaryEmail}`}
-              className="hover:text-[#38bdf8] transition-colors text-[#94a3b8]"
+              className="hover:text-[#38bdf8] light:hover:text-[#0C335A] transition-colors text-[#94a3b8] light:text-slate-600"
             >
               {settings.secondaryEmail}
             </a>
           </div>
           <div className="flex items-center gap-3">
-            <Phone className="w-4 h-4 text-[#38bdf8] shrink-0" />
+            <Phone className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
             <span>{settings.phoneDisplay}</span>
           </div>
           <div className="flex items-center gap-3">
-            <MapPin className="w-4 h-4 text-[#38bdf8] shrink-0" />
+            <MapPin className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
             <span>{settings.locationLine}</span>
           </div>
           <div className="flex items-center gap-3">
-            <Lock className="w-4 h-4 text-[#38bdf8] shrink-0" />
+            <Lock className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
             <span>Server-validated intake with rate-limiting protection</span>
           </div>
         </div>
@@ -140,13 +140,13 @@ export default function ContactBriefForm({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="lg:col-span-7 uwb-surface rounded-[20px] p-6 sm:p-8 space-y-5"
+        className="lg:col-span-7 uwb-surface rounded-[20px] light:rounded-2xl p-6 sm:p-8 space-y-5"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
               htmlFor="contact-name"
-              className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+              className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
             >
               Full Name
             </label>
@@ -157,13 +157,13 @@ export default function ContactBriefForm({
               value={inqName}
               onChange={(e) => setInqName(e.target.value)}
               placeholder="Your name"
-              className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+              className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
             />
           </div>
           <div>
             <label
               htmlFor="contact-email"
-              className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+              className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
             >
               Work Email
             </label>
@@ -174,7 +174,7 @@ export default function ContactBriefForm({
               value={inqEmail}
               onChange={(e) => setInqEmail(e.target.value)}
               placeholder="you@company.com"
-              className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+              className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
             />
           </div>
         </div>
@@ -183,7 +183,7 @@ export default function ContactBriefForm({
           <div>
             <label
               htmlFor="contact-phone"
-              className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+              className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
             >
               Phone / WhatsApp
             </label>
@@ -194,13 +194,13 @@ export default function ContactBriefForm({
               value={inqPhone}
               onChange={(e) => setInqPhone(e.target.value)}
               placeholder="+880 17XX-XXXXXX"
-              className="w-full h-12 px-4 rounded-xl uwb-input text-sm font-mono tabular-nums"
+              className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm font-mono tabular-nums"
             />
           </div>
           <div>
             <label
               htmlFor="contact-company"
-              className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+              className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
             >
               Organization (optional)
             </label>
@@ -210,7 +210,7 @@ export default function ContactBriefForm({
               value={inqCompany}
               onChange={(e) => setInqCompany(e.target.value)}
               placeholder="Company or team name"
-              className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+              className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
             />
           </div>
         </div>
@@ -218,7 +218,7 @@ export default function ContactBriefForm({
         <div>
           <label
             htmlFor="contact-service"
-            className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+            className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
           >
             Division, Service, or Product Area
           </label>
@@ -226,25 +226,25 @@ export default function ContactBriefForm({
             id="contact-service"
             value={inqService}
             onChange={(e) => setInqService(e.target.value)}
-            className="w-full h-12 px-4 rounded-xl uwb-input text-sm"
+            className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
           >
-            <option value="AI & Business Automation" className="bg-[#0f172a] text-[#f8fafc]">
+            <option value="AI & Business Automation" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
               AI & Business Automation
             </option>
-            <option value="Software & Web Engineering" className="bg-[#0f172a] text-[#f8fafc]">
+            <option value="Software & Web Engineering" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
               Software & Web Engineering
             </option>
-            <option value="Commerce Intelligence" className="bg-[#0f172a] text-[#f8fafc]">
+            <option value="Commerce Intelligence" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
               Commerce Intelligence
             </option>
-            <option value="Digital Products" className="bg-[#0f172a] text-[#f8fafc]">
+            <option value="Digital Products" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
               Digital Products
             </option>
-            <option value="Developer Resources & Open Source" className="bg-[#0f172a] text-[#f8fafc]">
+            <option value="Developer Resources & Open Source" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
               Developer Resources & Open Source
             </option>
             {services.map((srv) => (
-              <option key={srv.id} value={srv.title} className="bg-[#0f172a] text-[#f8fafc]">
+              <option key={srv.id} value={srv.title} className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
                 {srv.title}
               </option>
             ))}
@@ -254,7 +254,7 @@ export default function ContactBriefForm({
         <div>
           <label
             htmlFor="contact-message"
-            className="block text-xs font-medium text-[#cbd5e1] mb-1.5"
+            className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
           >
             Project or Inquiry Details
           </label>
@@ -265,12 +265,12 @@ export default function ContactBriefForm({
             value={inqMessage}
             onChange={(e) => setInqMessage(e.target.value)}
             placeholder="Describe what you are planning to build, automate, or integrate (English or Bangla)..."
-            className="w-full p-4 rounded-xl uwb-input text-sm"
+            className="w-full p-4 light:p-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
           />
         </div>
 
         {inqError && (
-          <p role="alert" className="text-sm text-[#f87171] font-medium">
+          <p role="alert" className="text-sm text-[#f87171] light:text-red-700 font-medium">
             {inqError}
           </p>
         )}
@@ -278,9 +278,9 @@ export default function ContactBriefForm({
         {inqSuccess && (
           <div
             role="status"
-            className="flex items-start gap-2.5 p-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-sm text-[#34d399]"
+            className="flex items-start gap-2.5 p-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-sm text-[#34d399] light:border-emerald-300 light:bg-emerald-50 light:text-emerald-900"
           >
-            <CheckCircle2 className="w-5 h-5 text-[#34d399] shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-5 h-5 text-[#34d399] light:text-emerald-700 shrink-0 mt-0.5" />
             <span>{inqSuccess}</span>
           </div>
         )}
@@ -288,7 +288,7 @@ export default function ContactBriefForm({
         <button
           type="submit"
           disabled={inqLoading}
-          className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl uwb-btn-primary text-sm whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 h-12 light:h-11 px-6 rounded-xl light:rounded-lg uwb-btn-primary text-sm whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
           {inqLoading ? 'Submitting...' : 'Submit Technical Brief'}
         </button>

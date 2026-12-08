@@ -44,7 +44,7 @@ export default function EyeChartTool() {
           <div
             role="group"
             aria-label="Optotype mode"
-            className="inline-flex items-center gap-1 p-1 bg-slate-950/75 border border-slate-400/15 rounded-xl"
+            className="inline-flex items-center gap-1 p-1 bg-slate-950/75 border border-slate-400/15 light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg"
           >
             {(
               [
@@ -57,10 +57,10 @@ export default function EyeChartTool() {
                 key={opt.id}
                 type="button"
                 onClick={() => setMode(opt.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg light:rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   mode === opt.id
-                    ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                    : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                    ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#0E3B6E] light:border-transparent light:shadow-sm'
+                    : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#081629]'
                 }`}
               >
                 {opt.label}
@@ -172,55 +172,55 @@ export default function EyeChartTool() {
 
       {/* Right: Clinical Calibration Specs (Zero-JPG) */}
       <div className="lg:col-span-4 space-y-5">
-        <div className="uwb-surface rounded-2xl text-[#f8fafc] p-6 space-y-4">
+        <div className="uwb-surface rounded-2xl light:rounded-xl light:!bg-[#031831] light:!border-[#0B56B3]/25 text-[#f8fafc] light:text-white p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#38bdf8]">
+            <span className="text-xs font-medium text-[#38bdf8] light:text-[#00B4FF]">
               Clinical Calibration Profile
             </span>
-            <Eye className="w-4 h-4 text-[#38bdf8]" />
+            <Eye className="w-4 h-4 text-[#38bdf8] light:text-[#00B4FF]" />
           </div>
-          <dl className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-400/15 font-mono text-xs tabular-nums">
+          <dl className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-400/15 light:border-white/15 font-mono text-xs tabular-nums">
             <div>
-              <dt className="text-[#94a3b8]">Active Acuity</dt>
-              <dd className="text-base font-bold text-[#f8fafc] mt-0.5">
+              <dt className="text-[#94a3b8] light:text-slate-300">Active Acuity</dt>
+              <dd className="text-base font-bold text-[#f8fafc] light:text-white mt-0.5">
                 {currentLine.snellenFeet}
               </dd>
             </div>
             <div>
-              <dt className="text-[#94a3b8]">Metric / LogMAR</dt>
-              <dd className="text-base font-bold text-[#38bdf8] mt-0.5">
+              <dt className="text-[#94a3b8] light:text-slate-300">Metric / LogMAR</dt>
+              <dd className="text-base font-bold text-[#38bdf8] light:text-[#00B4FF] mt-0.5">
                 {currentLine.snellenMetric}
               </dd>
             </div>
             <div>
-              <dt className="text-[#94a3b8]">Exam Distance</dt>
-              <dd className="text-sm font-semibold text-[#f8fafc] mt-0.5">
+              <dt className="text-[#94a3b8] light:text-slate-300">Exam Distance</dt>
+              <dd className="text-sm font-semibold text-[#f8fafc] light:text-white mt-0.5">
                 {distance}.0 meters
               </dd>
             </div>
             <div>
-              <dt className="text-[#94a3b8]">Optotype Mode</dt>
-              <dd className="text-sm font-semibold text-[#f8fafc] mt-0.5 capitalize">
+              <dt className="text-[#94a3b8] light:text-slate-300">Optotype Mode</dt>
+              <dd className="text-sm font-semibold text-[#f8fafc] light:text-white mt-0.5 capitalize">
                 {mode.replace('-', ' ')}
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="uwb-surface rounded-2xl p-6 space-y-2.5">
-          <p className="text-xs font-medium text-[#38bdf8]">
+        <div className="uwb-surface rounded-2xl light:rounded-xl p-6 space-y-2.5">
+          <p className="text-xs font-medium text-[#38bdf8] light:text-[#0B56B3]">
             Proprietary UWebBox Product · Optical Diagnostics
           </p>
-          <h3 className="font-display text-xl font-semibold text-[#f8fafc] tracking-tight">
+          <h3 className="font-display text-xl font-semibold text-[#f8fafc] light:text-[#031831] tracking-tight">
             UWebBox Clinical EyeChart
           </h3>
-          <p className="text-sm text-[#94a3b8] leading-relaxed">
+          <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
             Built originally by our engineering team for optometry practices and
             vision screening lanes. Supports distance calibration from 1m to 6m,
             Sloan Snellen, Tumbling E, and Landolt C optotypes without
             memorization bias.
           </p>
-          <p className="text-xs text-slate-400 pt-1">
+          <p className="text-xs text-slate-400 light:text-slate-500 pt-1">
             Note: Interactive preview is calibrated for demonstration. Full
             clinic licensing includes wireless remote control and duochrome
             astigmatism panels.

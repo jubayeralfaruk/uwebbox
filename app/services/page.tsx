@@ -28,22 +28,22 @@ export default async function ServicesOverviewPage() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <Navbar />
 
       <main className="flex-1">
         {/* Editorial Header */}
-        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-white light:border-slate-200">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-6">
-            <p className="text-xs font-medium text-[#38bdf8]">
+            <p className="text-xs font-medium text-[#38bdf8] light:text-[#0C335A]">
               UWebBox Services Architecture · Five Strategic Divisions
             </p>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <h1 className="lg:col-span-7 font-display text-[clamp(2.1rem,3.6vw,3.2rem)] font-bold tracking-tight text-[#f8fafc] leading-[1.08] [text-wrap:balance]">
+              <h1 className="lg:col-span-7 font-display text-[clamp(2.1rem,3.6vw,3.2rem)] font-bold tracking-tight text-[#f8fafc] light:text-[#07192D] leading-[1.08] [text-wrap:balance]">
                 Structured engineering divisions designed to grow with your
                 organization.
               </h1>
-              <p className="lg:col-span-5 text-sm sm:text-base text-[#94a3b8] leading-relaxed">
+              <p className="lg:col-span-5 text-sm sm:text-base text-[#94a3b8] light:text-slate-600 leading-relaxed">
                 UWebBox organizes its capabilities into five clear technical
                 divisions. Commercial packages and fixed pricing tiers are being
                 finalized progressively; every division below is structured for
@@ -67,35 +67,35 @@ export default async function ServicesOverviewPage() {
         {/* Five Divisions Architectural Index */}
         <section className="py-14 lg:py-16">
           <div className="max-w-[1200px] mx-auto px-6 space-y-10">
-            <div className="uwb-surface divide-y divide-slate-400/15 rounded-2xl px-6 sm:px-8">
+            <div className="uwb-surface divide-y divide-slate-400/15 light:divide-slate-200 rounded-2xl px-6 sm:px-8">
               {BUSINESS_DIVISIONS.map((division) => (
                 <div
                   key={division.id}
                   className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
                 >
                   <div className="lg:col-span-4 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs text-[#94a3b8]">
-                      <span className="font-mono font-semibold text-[#38bdf8] tabular-nums">
+                    <div className="flex items-center gap-2 text-xs text-[#94a3b8] light:text-slate-500">
+                      <span className="font-mono font-semibold text-[#38bdf8] light:text-[#0C335A] tabular-nums">
                         {division.number}.
                       </span>
                       <span>{division.statusLabel}</span>
                     </div>
-                    <h2 className="font-display text-2xl font-bold text-[#f8fafc] tracking-tight">
+                    <h2 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#07192D] tracking-tight">
                       {division.name}
                     </h2>
-                    <p className="text-xs text-[#94a3b8]">{division.kicker}</p>
+                    <p className="text-xs text-[#94a3b8] light:text-slate-500">{division.kicker}</p>
                   </div>
 
                   <div className="lg:col-span-5 space-y-3">
-                    <p className="text-sm text-[#94a3b8] leading-relaxed">
+                    <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
                       {division.summary}
                     </p>
-                    <ul className="space-y-1.5 text-sm text-slate-300">
+                    <ul className="space-y-1.5 text-sm text-slate-300 light:text-slate-700">
                       {division.focusAreas.map((item) => (
                         <li key={item} className="flex items-baseline gap-2.5">
                           <span
                             aria-hidden="true"
-                            className="font-mono text-xs text-[#38bdf8]"
+                            className="font-mono text-xs text-[#38bdf8] light:text-[#0C335A]"
                           >
                             —
                           </span>
@@ -108,7 +108,7 @@ export default async function ServicesOverviewPage() {
                   <div className="lg:col-span-3 flex lg:justify-end">
                     <Link
                       href={division.href}
-                      className="uwb-btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm whitespace-nowrap"
+                      className="uwb-btn-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl light:rounded-lg text-sm whitespace-nowrap"
                     >
                       <span>Open Division</span>
                       <ArrowRight className="w-4 h-4" />
@@ -121,13 +121,13 @@ export default async function ServicesOverviewPage() {
         </section>
 
         {/* Future-Ready Service Blueprints */}
-        <section className="py-14 lg:py-16 bg-[#070b14]/50 border-y border-slate-400/15">
+        <section className="py-14 lg:py-16 bg-[#070b14]/50 border-y border-slate-400/15 light:bg-white light:border-slate-200">
           <div className="max-w-[1200px] mx-auto px-6 space-y-10">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-medium text-[#38bdf8]">
+              <p className="text-xs font-medium text-[#38bdf8] light:text-[#0C335A]">
                 Modular Service Schema Preview (Draft)
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f8fafc] tracking-tight">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f8fafc] light:text-[#07192D] tracking-tight">
                 How UWebBox structures delivery scope, benefits, and milestones.
               </h2>
             </div>
@@ -139,8 +139,8 @@ export default async function ServicesOverviewPage() {
                   className="uwb-surface rounded-2xl p-6 flex flex-col justify-between gap-6"
                 >
                   <div className="space-y-4">
-                    <div className="text-xs text-[#94a3b8]">
-                      <span className="font-mono text-[#38bdf8]">
+                    <div className="text-xs text-[#94a3b8] light:text-slate-500">
+                      <span className="font-mono text-[#38bdf8] light:text-[#0C335A]">
                         0{record.displayOrder}.
                       </span>{' '}
                       <span>
@@ -149,20 +149,20 @@ export default async function ServicesOverviewPage() {
                           : 'Draft Service Blueprint'}
                       </span>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-[#f8fafc]">
+                    <h3 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                       {record.name}
                     </h3>
-                    <p className="text-sm text-[#94a3b8] leading-relaxed">
+                    <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
                       {record.detailedDescription}
                     </p>
-                    <div className="pt-3 border-t border-slate-400/15 space-y-2">
-                      <p className="text-xs font-semibold text-[#f8fafc]">
+                    <div className="pt-3 border-t border-slate-400/15 light:border-slate-200 space-y-2">
+                      <p className="text-xs font-semibold text-[#f8fafc] light:text-[#07192D]">
                         Delivery Workflow
                       </p>
-                      <ol className="space-y-1 text-xs text-[#94a3b8]">
+                      <ol className="space-y-1 text-xs text-[#94a3b8] light:text-slate-600">
                         {record.deliveryProcess.map((step, i) => (
                           <li key={step} className="flex items-baseline gap-2">
-                            <span className="font-mono text-[#38bdf8] tabular-nums">
+                            <span className="font-mono text-[#38bdf8] light:text-[#0C335A] tabular-nums">
                               0{i + 1}
                             </span>
                             <span>{step}</span>
@@ -174,7 +174,7 @@ export default async function ServicesOverviewPage() {
 
                   <Link
                     href={record.ctaHref}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:text-sky-200 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] transition-colors"
                   >
                     <span>{record.ctaLabel}</span>
                     <ArrowRight className="w-4 h-4" />

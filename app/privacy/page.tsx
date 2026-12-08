@@ -18,19 +18,19 @@ export default async function PrivacyPolicyPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <Navbar />
 
       <main className="flex-1 py-16 lg:py-20">
         <article className="max-w-[820px] mx-auto px-6 space-y-10">
-          <header className="space-y-3 border-b border-slate-400/15 pb-8">
-            <p className="text-xs font-medium text-[#38bdf8]">
+          <header className="space-y-3 border-b border-slate-400/15 light:border-slate-200 pb-8">
+            <p className="text-xs font-medium text-[#38bdf8] light:text-[#0C335A]">
               Legal Documentation · Draft Policy Structure
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f8fafc]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f8fafc] light:text-[#07192D]">
               Privacy Policy
             </h1>
-            <p className="text-sm text-[#94a3b8]">
+            <p className="text-sm text-[#94a3b8] light:text-slate-600">
               Applies to {settings.brandName} ({settings.legalBrandName}) ·
               Draft structure subject to legal review prior to commercial launch
             </p>
@@ -42,9 +42,9 @@ export default async function PrivacyPolicyPage() {
             description="This policy outlines how the current UWebBox web application handles user-submitted data and demo boundaries. Have qualified legal counsel review and finalize these terms before commercial billing or regulated data processing."
           />
 
-          <div className="uwb-surface rounded-2xl p-6 sm:p-8 space-y-8 text-sm text-[#94a3b8] leading-relaxed">
+          <div className="uwb-surface rounded-2xl p-6 sm:p-8 space-y-8 text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
             <section className="space-y-2.5">
-              <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+              <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                 1. Information Submitted Voluntarily
               </h2>
               <p>
@@ -57,7 +57,7 @@ export default async function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-2.5">
-              <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+              <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                 2. Client Portal Accounts
               </h2>
               <p>
@@ -69,7 +69,7 @@ export default async function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-2.5">
-              <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+              <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                 3. Demonstration Tools & Fictional Sample Data
               </h2>
               <p>
@@ -83,7 +83,7 @@ export default async function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-2.5">
-              <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+              <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                 4. Third-Party AI & Analytics Status
               </h2>
               <p>
@@ -95,7 +95,7 @@ export default async function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-2.5">
-              <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+              <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                 5. Privacy Inquiries & Data Removal Requests
               </h2>
               <p>
@@ -103,7 +103,7 @@ export default async function PrivacyPolicyPage() {
                 account, contact{' '}
                 <a
                   href={`mailto:${settings.supportEmail}`}
-                  className="text-[#38bdf8] hover:text-sky-200 font-medium underline underline-offset-4 transition-colors"
+                  className="text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] font-medium underline underline-offset-4 transition-colors"
                 >
                   {settings.supportEmail}
                 </a>

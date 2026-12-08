@@ -42,19 +42,19 @@ export default async function ContactPage() {
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-[#0C335A] light:text-white light:border-[#195996]/35">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-4">
-            <p className="text-xs font-medium text-[#38bdf8] tracking-wide">
+            <p className="text-xs font-medium text-[#38bdf8] light:text-sky-300 tracking-wide">
               Contact UWebBox
             </p>
-            <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] max-w-3xl [text-wrap:balance]">
+            <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white max-w-3xl [text-wrap:balance]">
               Start a direct technical conversation with our engineering team.
             </h1>
-            <p className="text-base text-[#94a3b8] leading-relaxed max-w-2xl">
+            <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
               Share your software requirements, product inquiry, or partnership
               question below. No automated sales scripts—every brief is reviewed
               directly.
@@ -62,7 +62,7 @@ export default async function ContactPage() {
           </div>
         </section>
 
-        <section className="py-16 lg:py-20 border-b border-slate-400/15">
+        <section className="py-16 lg:py-20 border-b border-slate-400/15 light:border-slate-200">
           <div className="max-w-[1200px] mx-auto px-6">
             <ContactBriefForm
               services={services}
@@ -72,21 +72,21 @@ export default async function ContactPage() {
           </div>
         </section>
 
-        <section className="py-14 lg:py-16">
+        <section className="py-14 lg:py-16 light:bg-white">
           <div className="max-w-[1200px] mx-auto px-6 space-y-8">
-            <h2 className="font-display text-xl font-bold text-[#f8fafc]">
+            <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
               What happens after you submit
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-slate-400/15 pt-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-slate-400/15 light:border-slate-200 pt-8">
               {PROCESS_STEPS.map((item) => (
                 <div key={item.step} className="space-y-2">
-                  <span className="font-mono text-xs font-semibold text-[#38bdf8]">
+                  <span className="font-mono text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
                     {item.step}.
                   </span>
-                  <h3 className="font-display text-base font-semibold text-[#f8fafc]">
+                  <h3 className="font-display text-base font-semibold text-[#f8fafc] light:text-[#07192D]">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#94a3b8] leading-relaxed">
+                  <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
                     {item.detail}
                   </p>
                 </div>

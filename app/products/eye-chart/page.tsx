@@ -39,7 +39,7 @@ export default async function EyeChartProductPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -49,24 +49,24 @@ export default async function EyeChartProductPage() {
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-[#0C335A] light:text-white light:border-[#195996]/35">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-6">
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-sky-200 light:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Digital Products</span>
             </Link>
 
             <div className="max-w-3xl space-y-4">
-              <p className="text-xs font-medium text-[#38bdf8] tracking-wide">
+              <p className="text-xs font-medium text-[#38bdf8] light:text-sky-300 tracking-wide">
                 Division 04 · UWebBox Digital Product
               </p>
-              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] [text-wrap:balance]">
+              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
                 UWebBox Clinical Digital Eye Chart
               </h1>
-              <p className="text-base text-[#94a3b8] leading-relaxed max-w-2xl">
+              <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
                 Browser-native visual acuity software engineered for optometry
                 demonstrations, clinic screens, and future white-label
                 deployments. Supports calibrated Snellen, Tumbling E, and
@@ -84,7 +84,7 @@ export default async function EyeChartProductPage() {
 
         <section
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15"
+          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
         >
           <div className="max-w-[1200px] mx-auto px-6">
             <ContactBriefForm

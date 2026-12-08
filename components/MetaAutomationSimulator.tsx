@@ -61,12 +61,12 @@ export default function MetaAutomationSimulator() {
 
   return (
     <div className="uwb-surface rounded-2xl overflow-hidden">
-      <div className="p-6 sm:p-8 border-b border-slate-400/15 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-6 sm:p-8 border-b border-slate-400/15 light:border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-medium text-[#38bdf8]">
+          <p className="text-xs font-medium text-[#38bdf8] light:text-[#0B56B3]">
             Interactive Workflow Preview
           </p>
-          <h2 className="font-display text-2xl font-bold text-[#f8fafc] tracking-tight">
+          <h2 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#031831] tracking-tight">
             Interactive simulation of comment-to-inbox workflow rules.
           </h2>
         </div>
@@ -74,7 +74,7 @@ export default function MetaAutomationSimulator() {
         <div
           role="tablist"
           aria-label="Simulate Facebook comment scenarios"
-          className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-slate-950/75 border border-slate-400/15 rounded-xl w-fit shrink-0"
+          className="flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-slate-950/75 border border-slate-400/15 light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg w-fit shrink-0"
         >
           {SAMPLE_COMMENTS.map((sample) => (
             <button
@@ -83,10 +83,10 @@ export default function MetaAutomationSimulator() {
               role="tab"
               aria-selected={selectedId === sample.id}
               onClick={() => setSelectedId(sample.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg light:rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedId === sample.id
-                  ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                  : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                  ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#031831] light:border-transparent light:shadow-sm'
+                  : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#031831]'
               }`}
             >
               {sample.label}
@@ -104,57 +104,57 @@ export default function MetaAutomationSimulator() {
       >
         {/* Incoming Comment */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="text-xs font-medium text-[#94a3b8]">
+          <div className="text-xs font-medium text-[#94a3b8] light:text-slate-500">
             Incoming Facebook Ad Comment · {active.author}
           </div>
-          <blockquote className="uwb-surface-inset p-5 rounded-xl text-sm text-[#f8fafc] leading-relaxed">
+          <blockquote className="uwb-surface-inset light:!bg-[#F6F9FC] p-5 rounded-xl text-sm text-[#f8fafc] light:text-[#031831] leading-relaxed">
             “{active.text}”
           </blockquote>
-          <div className="flex items-center gap-2 text-xs text-[#94a3b8]">
-            <Bot className="w-4 h-4 text-[#38bdf8]" />
+          <div className="flex items-center gap-2 text-xs text-[#94a3b8] light:text-slate-600">
+            <Bot className="w-4 h-4 text-[#38bdf8] light:text-[#0B56B3]" />
             <span>
               AI Classification:{' '}
-              <strong className="text-[#f8fafc]">{active.classification}</strong>
+              <strong className="text-[#f8fafc] light:text-[#031831]">{active.classification}</strong>
             </span>
           </div>
         </div>
 
         {/* Automated Actions */}
-        <div className="lg:col-span-7 divide-y divide-slate-400/15 border-t lg:border-t-0 lg:border-l border-slate-400/15 lg:pl-8">
+        <div className="lg:col-span-7 divide-y divide-slate-400/15 border-t lg:border-t-0 lg:border-l border-slate-400/15 light:divide-slate-200 light:border-slate-200 lg:pl-8">
           <div className="py-4 first:pt-0 flex items-start gap-3">
-            <EyeOff className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
+            <EyeOff className="w-4 h-4 text-[#38bdf8] light:text-[#0B56B3] shrink-0 mt-1" />
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#f8fafc]">
+              <p className="text-xs font-semibold text-[#f8fafc] light:text-[#031831]">
                 01. Comment Shield & Privacy Rule
               </p>
-              <p className="text-sm text-[#94a3b8]">{active.commentAction}</p>
+              <p className="text-sm text-[#94a3b8] light:text-slate-600">{active.commentAction}</p>
             </div>
           </div>
 
           <div className="py-4 flex items-start gap-3">
-            <MessageSquare className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
+            <MessageSquare className="w-4 h-4 text-[#38bdf8] light:text-[#0099F7] shrink-0 mt-1" />
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#f8fafc]">
+              <p className="text-xs font-semibold text-[#f8fafc] light:text-[#031831]">
                 02. Messenger Inbox & Product Confirmation
               </p>
-              <p className="text-sm text-[#94a3b8]">{active.inboxAction}</p>
+              <p className="text-sm text-[#94a3b8] light:text-slate-600">{active.inboxAction}</p>
             </div>
           </div>
 
           <div className="py-4 last:pb-0 flex items-start gap-3">
-            <PhoneCall className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
+            <PhoneCall className="w-4 h-4 text-[#38bdf8] light:text-[#031831] shrink-0 mt-1" />
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#f8fafc]">
+              <p className="text-xs font-semibold text-[#f8fafc] light:text-[#031831]">
                 03. AI Voice & Text-to-Call Dispatch
               </p>
-              <p className="text-sm text-[#94a3b8]">{active.voiceAction}</p>
+              <p className="text-sm text-[#94a3b8] light:text-slate-600">{active.voiceAction}</p>
             </div>
           </div>
         </div>
       </motion.div>
 
-      <div className="px-6 sm:px-8 py-4 bg-slate-950/60 border-t border-slate-400/15 flex items-center gap-2 text-xs text-[#94a3b8]">
-        <CheckCircle2 className="w-4 h-4 text-[#34d399] shrink-0" />
+      <div className="px-6 sm:px-8 py-4 bg-slate-950/60 border-t border-slate-400/15 light:bg-[#F6F9FC] light:border-slate-200 flex items-center gap-2 text-xs text-[#94a3b8] light:text-slate-600">
+        <CheckCircle2 className="w-4 h-4 text-[#34d399] light:text-[#0B56B3] shrink-0" />
         <span>
           Interactive client-side simulation showing planned Meta Graph API
           webhook rules — no live Meta or paid AI API is connected here.

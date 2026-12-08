@@ -19,7 +19,7 @@ export default async function ClientPortalPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <Navbar />
       <main className="flex-1">
         <ClientPortalView settings={settings} />

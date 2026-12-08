@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 export const UWEBBOX_LOGO_SRC = '/assets/aistudio/uwebbox_logo_bf0c87de.png';
 
 interface BrandLogoProps {
-  variant?: 'light' | 'dark';
+  variant?: 'light' | 'dark' | 'auto';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
@@ -25,6 +25,20 @@ export default function BrandLogo({
         ? { box: 'w-9 h-9', img: 32, text: 'text-[22px]' }
         : { box: 'w-8 h-8', img: 28, text: 'text-[19px]' };
 
+  const boxThemeClass =
+    variant === 'auto'
+      ? 'bg-white/95 ring-1 ring-white/15 light:bg-[#E9ECEF] light:ring-[#0C335A]/12'
+      : variant === 'dark'
+        ? 'bg-white/95 ring-1 ring-white/15'
+        : 'bg-[#E9ECEF] ring-1 ring-[#0C335A]/12';
+
+  const textThemeClass =
+    variant === 'auto'
+      ? 'text-white light:text-[#0C335A]'
+      : variant === 'dark'
+        ? 'text-white'
+        : 'text-[#0C335A]';
+
   return (
     <span
       className={cn(
@@ -36,9 +50,7 @@ export default function BrandLogo({
         className={cn(
           'inline-flex items-center justify-center rounded-md overflow-hidden shrink-0',
           dimensions.box,
-          variant === 'dark'
-            ? 'bg-white/95 ring-1 ring-white/15'
-            : 'bg-[#E9ECEF] ring-1 ring-[#0C335A]/12'
+          boxThemeClass
         )}
       >
         <Image
@@ -55,7 +67,7 @@ export default function BrandLogo({
         className={cn(
           'font-display font-bold tracking-[-0.03em] leading-none',
           dimensions.text,
-          variant === 'dark' ? 'text-white' : 'text-[#0C335A]'
+          textThemeClass
         )}
       >
         WebBox

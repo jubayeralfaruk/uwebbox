@@ -9,6 +9,7 @@ import {
   serializeSafeJsonLd,
 } from '@/lib/site-settings';
 import AmbientBackground from '@/components/AmbientBackground';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -115,9 +116,16 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${dmSans.variable} ${ibmPlexMono.variable} scroll-smooth`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('uwebbox-theme');var m=(t==='light'||t==='dark')?t:'light';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -127,10 +135,14 @@ export default async function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#070b14] text-[#f8fafc] antialiased selection:bg-[#38bdf8]/30 selection:text-[#f8fafc]"
+        className="font-sans bg-[#070b14] text-[#f8fafc] antialiased selection:bg-[#38bdf8]/30 selection:text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D] light:selection:bg-[#0C335A] light:selection:text-white"
       >
-        <AmbientBackground />
-        <div className="relative z-10">{children}</div>
+        <ThemeProvider>
+          <div className="light:hidden">
+            <AmbientBackground />
+          </div>
+          <div className="relative z-10">{children}</div>
+        </ThemeProvider>
       </body>
     </html>
   );

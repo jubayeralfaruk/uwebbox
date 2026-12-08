@@ -41,7 +41,7 @@ export default async function ThreeDStudioPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -51,11 +51,11 @@ export default async function ThreeDStudioPage() {
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-[#0C335A] light:text-white light:border-[#195996]/35">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-6">
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-sky-200 light:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Digital Products</span>
@@ -63,13 +63,13 @@ export default async function ThreeDStudioPage() {
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <div className="max-w-2xl space-y-4">
-                <p className="text-xs font-medium text-[#38bdf8] tracking-wide">
+                <p className="text-xs font-medium text-[#38bdf8] light:text-sky-300 tracking-wide">
                   Division 04 & 05 · Open Source Community Project
                 </p>
-                <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] [text-wrap:balance]">
+                <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
                   {settings.openSource3dLabel}
                 </h1>
-                <p className="text-base text-[#94a3b8] leading-relaxed">
+                <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed">
                   An open-source browser-native 3D showcase and promotional scene
                   tool maintained by UWebBox—previewable directly below with
                   PNG frame and JSON scene export.
@@ -82,25 +82,25 @@ export default async function ThreeDStudioPage() {
                     href={subdomainUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm whitespace-nowrap"
+                    className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm whitespace-nowrap"
                   >
                     <span>Open Dedicated Subdomain</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
-                  <span className="font-mono text-xs text-[#94a3b8]">
+                  <span className="font-mono text-xs text-[#94a3b8] light:text-sky-200/80">
                     {subdomainUrl.replace(/^https?:\/\//, '')}
                   </span>
                 </div>
               )}
             </div>
 
-            <div className="pt-6 border-t border-slate-400/15 flex flex-wrap items-center gap-8 text-xs text-[#94a3b8]">
+            <div className="pt-6 border-t border-slate-400/15 light:border-white/15 flex flex-wrap items-center gap-8 text-xs text-[#94a3b8] light:text-slate-200/85">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#38bdf8]" />
+                <Code2 className="w-4 h-4 text-[#38bdf8] light:text-sky-300" />
                 <span>Open Source Community Access</span>
               </div>
               <div className="flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#38bdf8]" />
+                <Globe className="w-4 h-4 text-[#38bdf8] light:text-sky-300" />
                 <span>Zero-install browser rendering · PNG &amp; JSON export</span>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default async function ThreeDStudioPage() {
 
         <section
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15"
+          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
         >
           <div className="max-w-[1200px] mx-auto px-6">
             <ContactBriefForm

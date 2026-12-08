@@ -22,28 +22,28 @@ export default async function AiLabPage() {
   const aiStatus = getPublicAiStatus();
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-[#070b14]/55 border-b border-slate-400/15">
+        <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-[#0C335A] light:text-white light:border-[#195996]/35">
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-6">
             <Link
               href="/services/ai-automation"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-sky-200 light:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>AI & Business Automation</span>
             </Link>
 
             <div className="max-w-3xl space-y-4">
-              <p className="text-xs font-medium text-[#38bdf8] tracking-wide">
+              <p className="text-xs font-medium text-[#38bdf8] light:text-sky-300 tracking-wide">
                 UWebBox AI Lab · Controlled Architecture Preview (Live AI Inactive)
               </p>
-              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] [text-wrap:balance]">
+              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
                 Provider-agnostic AI workspace architecture.
               </h1>
-              <p className="text-base text-[#94a3b8] leading-relaxed max-w-2xl">
+              <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
                 Live AI model execution is intentionally paused on the public
                 website so UWebBox carries zero forced dependency on paid
                 external AI APIs. Explore our planned provider boundary and

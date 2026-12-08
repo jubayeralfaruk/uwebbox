@@ -122,14 +122,14 @@ export default function HeroArchitectureCanvas() {
     ECOSYSTEM_NODES.find((node) => node.id === activeId) ?? ECOSYSTEM_NODES[0];
 
   return (
-    <div className="relative uwb-surface rounded-[20px] p-6 sm:p-7 flex flex-col justify-between gap-6 h-full">
+    <div className="relative uwb-surface rounded-[20px] light:rounded-xl light:!bg-[#071F3A]/90 light:!border-white/15 light:backdrop-blur-none light:!shadow-none p-6 sm:p-7 flex flex-col justify-between gap-6 h-full">
       {/* Header & Division Tabs */}
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-xs font-semibold text-[#38bdf8] tracking-wide">
+          <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
             UWebBox Ecosystem Architecture
           </p>
-          <span className="font-mono text-xs text-[#94a3b8] tabular-nums">
+          <span className="font-mono text-xs text-[#94a3b8] light:text-slate-300 tabular-nums">
             {current.index} / 05
           </span>
         </div>
@@ -149,19 +149,19 @@ export default function HeroArchitectureCanvas() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveId(node.id)}
-                className={`relative inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer border ${
+                className={`relative inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl light:rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
                   isFullRow ? 'col-span-2' : ''
                 } ${
                   active
-                    ? 'text-[#f8fafc] border-transparent'
-                    : 'text-[#94a3b8] border-slate-400/15 bg-slate-900/50 hover:text-[#f8fafc] hover:border-slate-400/30'
+                    ? 'text-[#f8fafc] light:text-white border-transparent'
+                    : 'text-[#94a3b8] border-slate-400/15 bg-slate-900/50 hover:text-[#f8fafc] hover:border-slate-400/30 light:text-slate-300 light:border-white/10 light:bg-transparent light:hover:text-white light:hover:bg-white/6 light:hover:border-white/20'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="uwebbox-ecosystem-tab"
                     transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute inset-0 rounded-xl bg-[#38bdf8]/15 border border-[#38bdf8]/45"
+                    className="absolute inset-0 rounded-xl light:rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/45 light:bg-[#195996] light:border-sky-400/40"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-2 min-w-0">
@@ -170,7 +170,7 @@ export default function HeroArchitectureCanvas() {
                 </span>
                 <span
                   className={`relative z-10 font-mono text-[10px] tabular-nums shrink-0 ${
-                    active ? 'text-[#38bdf8]' : 'text-[#94a3b8]'
+                    active ? 'text-[#38bdf8] light:text-sky-200/80' : 'text-[#94a3b8] light:text-sky-200/80'
                   }`}
                 >
                   {node.index}
@@ -190,37 +190,37 @@ export default function HeroArchitectureCanvas() {
         className="space-y-5 flex-1 flex flex-col justify-between"
       >
         <div className="space-y-2.5">
-          <h2 className="font-display text-lg font-bold text-[#f8fafc] tracking-tight">
+          <h2 className="font-display text-lg font-bold text-[#f8fafc] light:text-white tracking-tight">
             {current.headline}
           </h2>
-          <p className="text-sm text-[#94a3b8] leading-relaxed">
+          <p className="text-sm text-[#94a3b8] light:text-slate-300 leading-relaxed">
             {current.description}
           </p>
         </div>
 
-        <ol className="space-y-2.5 border-t border-slate-400/15 pt-4">
+        <ol className="space-y-2.5 border-t border-slate-400/15 light:border-white/12 pt-4">
           {current.layers.map((item, idx) => (
             <li
               key={item.step}
               className="flex items-start justify-between gap-4 text-xs"
             >
-              <div className="flex items-center gap-2.5 text-[#f8fafc] font-medium shrink-0">
-                <span className="font-mono text-[#38bdf8] tabular-nums">
+              <div className="flex items-center gap-2.5 text-[#f8fafc] light:text-white font-medium shrink-0">
+                <span className="font-mono text-[#38bdf8] light:text-sky-300 tabular-nums">
                   0{idx + 1}
                 </span>
                 <span>{item.step}</span>
               </div>
-              <span className="text-[#94a3b8] text-right">{item.detail}</span>
+              <span className="text-[#94a3b8] light:text-slate-300 text-right">{item.detail}</span>
             </li>
           ))}
         </ol>
 
-        <div className="pt-4 border-t border-slate-400/15 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-[#94a3b8]">{current.statusText}</span>
+        <div className="pt-4 border-t border-slate-400/15 light:border-white/12 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs text-[#94a3b8] light:text-slate-300">{current.statusText}</span>
 
           <Link
             href={current.href}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8] hover:text-[#f8fafc] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8] hover:text-[#f8fafc] light:text-sky-200 light:hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <span>Explore division</span>
             <ArrowRight className="w-3.5 h-3.5" />

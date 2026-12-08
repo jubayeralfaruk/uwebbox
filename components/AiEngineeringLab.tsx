@@ -70,27 +70,27 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
       <div
         role="note"
         data-testid="ai-lab-inactive-banner"
-        className="uwb-surface rounded-[20px] px-6 py-5 flex items-start gap-4"
+        className="uwb-surface rounded-[20px] light:rounded-xl light:border-slate-300 px-6 py-5 flex items-start gap-4"
       >
-        <Info className="w-5 h-5 text-[#38bdf8] shrink-0 mt-0.5" />
+        <Info className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
         <div className="space-y-1.5">
-          <p className="font-display text-sm font-bold text-[#f8fafc]">
+          <p className="font-display text-sm font-bold text-[#f8fafc] light:text-[#07192D]">
             Live AI Processing Is Not Active Yet (Public Preview Mode)
           </p>
-          <p className="text-sm text-[#94a3b8] leading-relaxed">
+          <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
             {aiStatus.policyNote}
           </p>
         </div>
       </div>
 
       {/* Interactive Architecture Explorer */}
-      <div className="uwb-surface rounded-[20px] overflow-hidden">
-        <div className="p-6 sm:p-8 border-b border-slate-400/15 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="uwb-surface rounded-[20px] light:rounded-2xl overflow-hidden">
+        <div className="p-6 sm:p-8 border-b border-slate-400/15 light:border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-[#38bdf8]">
+            <p className="text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
               Controlled Architecture Walkthrough
             </p>
-            <h2 className="font-display text-2xl font-bold text-[#f8fafc] tracking-tight">
+            <h2 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#07192D] tracking-tight">
               Inspect how UWebBox prepares AI features responsibly.
             </h2>
           </div>
@@ -98,7 +98,7 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
           <div
             role="tablist"
             aria-label="AI Lab architecture layers"
-            className="flex flex-wrap items-center gap-1 p-1 uwb-surface-inset rounded-xl w-fit shrink-0"
+            className="flex flex-wrap items-center gap-1 p-1 uwb-surface-inset light:bg-slate-100 light:border-transparent rounded-xl light:rounded-lg w-fit shrink-0"
           >
             {ARCHITECTURE_BLUEPRINTS.map((item) => {
               const selected = item.id === activeBlueprint.id;
@@ -109,10 +109,10 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setSelectedBlueprintId(item.id)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded-lg light:rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     selected
-                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35'
-                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent'
+                      ? 'bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/35 light:bg-white light:text-[#0C335A] light:border-transparent light:shadow-sm'
+                      : 'text-[#94a3b8] hover:text-[#f8fafc] border border-transparent light:text-slate-600 light:hover:text-[#07192D]'
                   }`}
                 >
                   {item.label}
@@ -124,51 +124,51 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
 
         <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <h3 className="font-display text-xl font-bold text-[#f8fafc]">
+            <h3 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
               {activeBlueprint.title}
             </h3>
-            <p className="text-sm text-[#94a3b8] leading-relaxed">
+            <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
               {activeBlueprint.summary}
             </p>
-            <ul className="space-y-2.5 pt-2 text-sm text-[#cbd5e1]">
+            <ul className="space-y-2.5 pt-2 text-sm text-[#cbd5e1] light:text-slate-700">
               {activeBlueprint.checks.map((check) => (
                 <li key={check} className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#38bdf8] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
                   <span>{check}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-5 uwb-surface-inset rounded-2xl p-6 space-y-4">
+          <div className="lg:col-span-5 uwb-surface-inset rounded-2xl light:rounded-xl p-6 space-y-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#38bdf8]">
+              <span className="font-semibold text-[#38bdf8] light:text-[#0C335A]">
                 Runtime AI Status
               </span>
-              <span className="font-mono text-[#94a3b8]">
+              <span className="font-mono text-[#94a3b8] light:text-slate-600">
                 Provider: {aiStatus.activeProvider}
               </span>
             </div>
-            <dl className="divide-y divide-slate-400/15 text-xs">
+            <dl className="divide-y divide-slate-400/15 light:divide-slate-200 text-xs">
               <div className="py-2.5 first:pt-0 flex justify-between gap-3">
-                <dt className="text-[#94a3b8]">Live Public Inference</dt>
-                <dd className="font-mono font-medium text-[#f8fafc]">
+                <dt className="text-[#94a3b8] light:text-slate-500">Live Public Inference</dt>
+                <dd className="font-mono font-medium text-[#f8fafc] light:text-[#07192D]">
                   Inactive
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-3">
-                <dt className="text-[#94a3b8]">Paid API Keys Required</dt>
-                <dd className="font-mono font-medium text-[#f8fafc]">None</dd>
+                <dt className="text-[#94a3b8] light:text-slate-500">Paid API Keys Required</dt>
+                <dd className="font-mono font-medium text-[#f8fafc] light:text-[#07192D]">None</dd>
               </div>
               <div className="py-2.5 flex justify-between gap-3">
-                <dt className="text-[#94a3b8]">Auth & Rate-Limit Guards</dt>
-                <dd className="font-mono font-medium text-[#34d399]">
+                <dt className="text-[#94a3b8] light:text-slate-500">Auth & Rate-Limit Guards</dt>
+                <dd className="font-mono font-medium text-[#34d399] light:text-[#0C335A]">
                   Preserved
                 </dd>
               </div>
               <div className="py-2.5 last:pb-0 flex justify-between gap-3">
-                <dt className="text-[#94a3b8]">Simulated AI Outputs</dt>
-                <dd className="font-mono font-medium text-[#f8fafc]">
+                <dt className="text-[#94a3b8] light:text-slate-500">Simulated AI Outputs</dt>
+                <dd className="font-mono font-medium text-[#f8fafc] light:text-[#07192D]">
                   Disabled
                 </dd>
               </div>
@@ -180,11 +180,11 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
       {/* Future Provider Compatibility Matrix */}
       <div className="space-y-5">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8]">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
             <Layers className="w-4 h-4" />
             <span>Future Provider Roadmap (Deferred)</span>
           </div>
-          <h3 className="font-display text-2xl font-bold text-[#f8fafc]">
+          <h3 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#07192D]">
             Prepared for multi-vendor AI selection when needed.
           </h3>
         </div>
@@ -193,18 +193,18 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
           {aiStatus.supportedFutureProviders.map((provider) => (
             <article
               key={provider.id}
-              className="uwb-surface rounded-[20px] p-5 space-y-2.5"
+              className="uwb-surface rounded-[20px] light:rounded-xl p-5 space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <Cpu className="w-4 h-4 text-[#38bdf8]" />
-                <span className="font-mono text-[11px] text-[#94a3b8]">
+                <Cpu className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A]" />
+                <span className="font-mono text-[11px] text-[#94a3b8] light:text-slate-500">
                   Deferred
                 </span>
               </div>
-              <h4 className="font-display text-base font-semibold text-[#f8fafc]">
+              <h4 className="font-display text-base font-semibold text-[#f8fafc] light:text-[#07192D]">
                 {provider.name}
               </h4>
-              <p className="text-xs text-[#94a3b8] leading-relaxed">
+              <p className="text-xs text-[#94a3b8] light:text-slate-600 leading-relaxed">
                 {provider.role}
               </p>
             </article>
@@ -213,14 +213,14 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
       </div>
 
       {/* Direct Action Footer Strip */}
-      <div className="uwb-surface rounded-[20px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="uwb-surface rounded-[20px] light:rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <Lock className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
+          <Lock className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-1" />
           <div className="space-y-0.5">
-            <p className="font-display text-sm font-semibold text-[#f8fafc]">
+            <p className="font-display text-sm font-semibold text-[#f8fafc] light:text-[#07192D]">
               Need custom AI or workflow engineering for your organization?
             </p>
-            <p className="text-xs text-[#94a3b8]">
+            <p className="text-xs text-[#94a3b8] light:text-slate-600">
               Speak directly with the UWebBox engineering team to scope private,
               provider-flexible automation systems.
             </p>
@@ -229,7 +229,7 @@ export default function AiEngineeringLab({ aiStatus }: AiEngineeringLabProps) {
 
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl uwb-btn-primary text-sm whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl light:rounded-lg uwb-btn-primary text-sm whitespace-nowrap shrink-0"
         >
           <span>Discuss AI Architecture</span>
           <ArrowRight className="w-4 h-4" />
