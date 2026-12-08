@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   ArrowDown,
@@ -115,6 +115,31 @@ export default function FloatingContactWidget({
     originY: 0,
   });
   const btnRef = useRef<HTMLButtonElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerOutside = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (containerRef.current && target && !containerRef.current.contains(target)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
 
   if (pathname?.startsWith('/admin-uwebbox')) {
     return null;
@@ -232,7 +257,7 @@ export default function FloatingContactWidget({
   const panelAlignClass = pos.side === 'right' ? 'right-0' : 'left-0';
 
   return (
-    <div style={wrapperStyle} className="select-none">
+    <div ref={containerRef} style={wrapperStyle} className="select-none">
       {open && !dragCoords && (
         <div
           role="dialog"
