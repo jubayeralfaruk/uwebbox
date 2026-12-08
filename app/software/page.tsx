@@ -13,7 +13,7 @@ import {
   Sparkles,
   Truck,
 } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import {
   PRIMARY_SITE_URL,
   buildPageMetadata,
@@ -21,7 +21,7 @@ import {
 } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -119,10 +119,7 @@ const INTERACTIVE_DEMOS = [
 ];
 
 export default async function SoftwareHubPage() {
-  const [services, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   const softwareHubJsonLd = {
     '@context': 'https://schema.org',
@@ -311,21 +308,12 @@ export default async function SoftwareHubPage() {
           </div>
         </section>
 
-        {/* Booking Section */}
-        <section
+        <FreeTrialBanner
           id="book-demo"
-          className="py-16 lg:py-20 bg-[#070b14]/50 light:bg-white"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={services}
-              settings={settings}
-              defaultService="UWebBox Website & Software Ecosystem"
-              heading="Start your 7-day free trial of the UWebBox Software Ecosystem."
-              subheading="Test our software platform and automation tools with your real workflow for 7 days. Once your 7-day trial completes, simply activate your chosen paid package to continue uninterrupted."
-            />
-          </div>
-        </section>
+          defaultService="UWebBox Website & Software Ecosystem"
+          title="Start your 7-day free trial of the UWebBox Software Ecosystem."
+          subtitle="Use our Next.js e-commerce cart, payment gateways, courier automation, and fraud protection for 7 days—activate a paid plan afterwards to continue."
+        />
       </main>
 
       <SiteFooter settings={settings} />

@@ -10,11 +10,11 @@ import {
   RefreshCw,
   ShieldCheck,
 } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -53,10 +53,7 @@ const CALL_WORKFLOWS = [
 ];
 
 export default async function AiCallingServicePage() {
-  const [services, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
@@ -157,19 +154,12 @@ export default async function AiCallingServicePage() {
           </div>
         </section>
 
-        <section
+        <FreeTrialBanner
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={services}
-              settings={settings}
-              defaultService="AI Voice Calling & Order Confirmation"
-              heading="Start a 7-day free trial of AI Voice Calling."
-            />
-          </div>
-        </section>
+          defaultService="AI Voice Calling & Order Confirmation"
+          title="Start a 7-day free trial of AI Voice Calling."
+          subtitle="Confirm COD orders and follow up incoming ad leads automatically—switch to a paid plan after 7 days."
+        />
       </main>
 
       <SiteFooter settings={settings} />

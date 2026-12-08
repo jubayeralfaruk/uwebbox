@@ -131,7 +131,7 @@ export default function CourierCheckerTool() {
                       className={`text-left px-4 py-3 light:px-3.5 light:py-2.5 rounded-xl light:rounded-lg border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8] light:focus-visible:ring-[#0C335A] ${
                         selected
                           ? 'border-[#38bdf8]/60 bg-[#38bdf8]/15 text-[#f8fafc] shadow-[0_0_0_1px_rgba(56,189,248,0.2)] light:border-[#0C335A] light:bg-[#0C335A] light:text-white light:shadow-xs'
-                          : 'border-slate-400/15 bg-[rgba(15,23,42,0.85)] text-[#cbd5e1] hover:border-slate-400/35 hover:text-[#f8fafc] light:border-slate-200 light:bg-white light:text-[#07192D] light:hover:border-[#0C335A]/60 light:hover:bg-slate-50'
+                          : 'border-slate-400/15 bg-[rgba(15,23,42,0.85)] text-[#cbd5e1] hover:border-slate-400/35 hover:text-[#f8fafc] light:border-slate-200 light:bg-white light:text-[#07192D] light:hover:border-[#0C335A]/60 light:hover:bg-slate-50 light:hover:text-[#07192D]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-xs font-semibold">

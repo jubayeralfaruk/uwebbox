@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, CalendarCheck, Code2, Globe } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import {
   PRIMARY_SITE_URL,
   buildPageMetadata,
@@ -11,7 +11,7 @@ import {
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import VideoStudioTool from '@/components/VideoStudioTool';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -23,10 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function ThreeDAnimationStudioPage() {
-  const [allServices, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
   const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
 
   const softwareJsonLd = {
@@ -116,19 +113,12 @@ export default async function ThreeDAnimationStudioPage() {
           </div>
         </section>
 
-        <section
+        <FreeTrialBanner
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={allServices}
-              settings={settings}
-              defaultService="3D Animation & AR/VR Showcase"
-              heading="Need interactive 3D product animation on your website?"
-            />
-          </div>
-        </section>
+          defaultService="3D Animation & AR/VR Showcase"
+          title="Want interactive 3D product animation on your website?"
+          subtitle="Start a 7-day free trial or request custom 3D showcase integration for your online store."
+        />
       </main>
 
       <SiteFooter settings={settings} />

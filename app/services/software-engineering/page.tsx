@@ -12,11 +12,11 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -75,10 +75,7 @@ const MODERN_NEXTJS_SERVICES = [
 ];
 
 export default async function SoftwareEngineeringPage() {
-  const [services, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
@@ -212,19 +209,12 @@ export default async function SoftwareEngineeringPage() {
           </div>
         </section>
 
-        <section
+        <FreeTrialBanner
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={services}
-              settings={settings}
-              defaultService="UWebBox Website & Software Ecosystem"
-              heading="Start your 7-day free trial or request a Next.js website quote."
-            />
-          </div>
-        </section>
+          defaultService="UWebBox Website & Software Ecosystem"
+          title="Start your 7-day free trial of a UWebBox Next.js Website."
+          subtitle="Includes e-commerce cart, payment gateways, courier APIs, and complimentary Meta Pixel + Server-Side CAPI."
+        />
       </main>
 
       <SiteFooter settings={settings} />

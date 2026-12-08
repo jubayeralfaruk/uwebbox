@@ -178,7 +178,7 @@ export default function ContactBriefForm({
                   className={`px-3 py-2.5 rounded-xl light:rounded-lg text-xs font-semibold border transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                     active
                       ? 'bg-[#38bdf8]/15 border-[#38bdf8]/50 text-[#f8fafc] light:bg-[#0C335A] light:border-[#0C335A] light:text-white'
-                      : 'border-slate-400/20 text-[#94a3b8] hover:text-[#f8fafc] light:border-slate-200 light:bg-slate-50 light:text-slate-700 light:hover:bg-slate-100'
+                      : 'border-slate-400/20 text-[#94a3b8] hover:text-[#f8fafc] light:border-slate-200 light:bg-slate-50 light:text-slate-700 light:hover:bg-slate-100 light:hover:text-[#0C335A]'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />

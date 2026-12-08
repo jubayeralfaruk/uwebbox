@@ -10,11 +10,11 @@ import {
   PhoneCall,
   ShieldCheck,
 } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -140,10 +140,7 @@ const CORE_SERVICES = [
 ];
 
 export default async function ServicesOverviewPage() {
-  const [services, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
@@ -302,14 +299,12 @@ export default async function ServicesOverviewPage() {
           </div>
         </section>
 
-        <section
+        <FreeTrialBanner
           id="book"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-[#F8FAFC] light:border-slate-200"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm services={services} settings={settings} />
-          </div>
-        </section>
+          defaultService="UWebBox Website & Software Ecosystem"
+          title="Start your 7-day free trial or discuss custom service charges."
+          subtitle="Click Start 7-Day Free Trial to open our instant trial popup, or contact our desk directly for package details."
+        />
       </main>
 
       <SiteFooter settings={settings} />

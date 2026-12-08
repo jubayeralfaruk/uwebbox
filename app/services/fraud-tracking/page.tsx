@@ -10,11 +10,11 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -74,10 +74,7 @@ const ILLUSTRATIVE_PANEL_ROWS = [
 ];
 
 export default async function FraudTrackingServicePage() {
-  const [services, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
@@ -195,19 +192,12 @@ export default async function FraudTrackingServicePage() {
           </div>
         </section>
 
-        <section
+        <FreeTrialBanner
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={services}
-              settings={settings}
-              defaultService="Fraud Tracking & Courier Delivery API"
-              heading="Start a 7-day free trial of Fraud Tracking & Courier Automation."
-            />
-          </div>
-        </section>
+          defaultService="Fraud Tracking & Courier Delivery API"
+          title="Start a 7-day free trial of Fraud Tracking & Courier Automation."
+          subtitle="Screen COD return risk and dispatch parcels to Steadfast, Pathao, RedX & Paperfly in one click."
+        />
       </main>
 
       <SiteFooter settings={settings} />

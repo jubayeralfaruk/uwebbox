@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, CalendarCheck } from 'lucide-react';
-import { getSiteSettings, listServices } from '@/lib/server/mongodb';
+import { getSiteSettings } from '@/lib/server/mongodb';
 import {
   PRIMARY_SITE_URL,
   buildPageMetadata,
@@ -10,7 +10,7 @@ import {
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import EyeChartTool from '@/components/EyeChartTool';
-import ContactBriefForm from '@/components/ContactBriefForm';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -22,10 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function EyeChartStandalonePage() {
-  const [allServices, settings] = await Promise.all([
-    listServices(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   const softwareJsonLd = {
     '@context': 'https://schema.org',
@@ -78,7 +75,7 @@ export default async function EyeChartStandalonePage() {
                 className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold shrink-0 w-fit"
               >
                 <CalendarCheck className="w-4 h-4" />
-                <span>Book Clinic Setup or License</span>
+                <span>Start 7-Day Clinic Trial</span>
               </a>
             </div>
           </div>
@@ -90,19 +87,12 @@ export default async function EyeChartStandalonePage() {
           </div>
         </section>
 
-        <section
+        <FreeTrialBanner
           id="inquiry"
-          className="py-16 lg:py-20 bg-[#070b14]/50 border-t border-slate-400/15 light:bg-white light:border-slate-200"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={allServices}
-              settings={settings}
-              defaultService="Clinical Digital Eye Chart"
-              heading="Book a clinic setup, custom branding, or licensing call."
-            />
-          </div>
-        </section>
+          defaultService="Clinical Digital Eye Chart"
+          title="Start a 7-day free clinic trial of the Digital Eye Chart."
+          subtitle="Deploy calibrated Snellen, Tumbling E & Landolt C charts with custom clinic branding—continue on a clinic license after 7 days."
+        />
       </main>
 
       <SiteFooter settings={settings} />

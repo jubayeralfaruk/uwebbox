@@ -21,7 +21,7 @@ import type { SiteSettings } from '@/lib/site-settings';
 import Navbar from './Navbar';
 import SiteFooter from './SiteFooter';
 import HeroArchitectureCanvas from './HeroArchitectureCanvas';
-import ContactBriefForm from './ContactBriefForm';
+import FreeTrialBanner from './FreeTrialBanner';
 
 interface HomeShowcaseProps {
   initialServices: UWebBoxService[];
@@ -119,7 +119,6 @@ const WHY_NEXTJS_PILLARS = [
 ];
 
 export default function HomeShowcase({
-  initialServices,
   settings,
 }: HomeShowcaseProps) {
 
@@ -432,18 +431,13 @@ export default function HomeShowcase({
           </div>
         </section>
 
-        {/* 5. BOOK A DEMO / CONSULTATION SERIAL */}
-        <section
+        {/* 5. COMPACT 7-DAY FREE TRIAL CTA */}
+        <FreeTrialBanner
           id="book-demo"
-          className="py-18 lg:py-22 bg-transparent light:bg-white"
-        >
-          <div className="max-w-[1200px] mx-auto px-6">
-            <ContactBriefForm
-              services={initialServices}
-              settings={settings}
-            />
-          </div>
-        </section>
+          defaultService="UWebBox Website & Software Ecosystem"
+          title="Start your 7-day free trial of UWebBox today."
+          subtitle="Try our Next.js website ecosystem or individual automation tools for 7 days—switch to a paid package afterwards to keep running uninterrupted."
+        />
       </main>
 
       <SiteFooter settings={settings} />
