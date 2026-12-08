@@ -4,6 +4,7 @@ import { ForgotPasswordSchema, hasNoSqlOperators } from '@/lib/security';
 import { extractClientIp, getAuthFirewall } from '@/lib/server/auth';
 import { findUserByEmail, setUserResetToken } from '@/lib/server/mongodb';
 import {
+  buildVerificationCodeEmail,
   getSupportNotificationRecipient,
   isSmtpConfigured,
   sendTransactionalEmail,
@@ -52,11 +53,24 @@ export async function POST(req: NextRequest) {
     const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     await setUserResetToken(email, tokenHash, expiresAt);
 
+    const emailContent = buildVerificationCodeEmail({
+      recipientName: user.name,
+      heading: 'Password Reset Code',
+      intro:
+        'Use the verification code below in the UWebBox Client Portal to reset your password.',
+      code: rawCode,
+      expiryText: 'Valid for 30 minutes',
+      ctaUrl: `${process.env.APP_URL?.trim() || 'https://uwebbox.com'}/portal`,
+      ctaLabel: 'Reset Password in Portal',
+      supportEmail: getSupportNotificationRecipient(),
+    });
+
     await sendTransactionalEmail({
       to: user.email,
       replyTo: getSupportNotificationRecipient(),
       subject: 'UWebBox Password Reset Code',
-      text: `Hello ${user.name},\n\nUse this password reset code in the UWebBox Client Portal (valid for 30 minutes):\n\n${rawCode}\n\nIf you did not request a reset, you can safely ignore this email.\n\n— UWebBox Support`,
+      text: emailContent.text,
+      html: emailContent.html,
     });
   }
 

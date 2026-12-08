@@ -89,3 +89,128 @@ export async function sendTransactionalEmail(params: {
     return { sent: false, mode: 'error', errorCode: code };
   }
 }
+
+function escapeEmailHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function buildVerificationCodeEmail(params: {
+  recipientName?: string;
+  heading: string;
+  intro: string;
+  code: string;
+  expiryText: string;
+  ctaUrl?: string;
+  ctaLabel?: string;
+  supportEmail?: string;
+}): { text: string; html: string } {
+  const name = escapeEmailHtml(params.recipientName?.trim() || 'there');
+  const heading = escapeEmailHtml(params.heading);
+  const intro = escapeEmailHtml(params.intro);
+  const code = escapeEmailHtml(params.code);
+  const expiryText = escapeEmailHtml(params.expiryText);
+  const supportEmail = escapeEmailHtml(
+    params.supportEmail?.trim() || PRIMARY_SUPPORT_EMAIL
+  );
+  const ctaUrl = params.ctaUrl?.trim() || 'https://uwebbox.com/portal';
+  const ctaLabel = escapeEmailHtml(params.ctaLabel?.trim() || 'Open UWebBox Portal');
+
+  const text = [
+    `Hello ${params.recipientName?.trim() || 'there'},`,
+    '',
+    params.intro,
+    '',
+    `Verification Code: ${params.code}`,
+    `(${params.expiryText})`,
+    '',
+    `Open Portal: ${ctaUrl}`,
+    '',
+    `If you did not request this, you can safely ignore this email.`,
+    `Need help? Reply to ${params.supportEmail?.trim() || PRIMARY_SUPPORT_EMAIL}`,
+    '— UWebBox Security Team',
+  ].join('\n');
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>${heading}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your UWebBox code is ${code}. ${expiryText}.</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f1f5f9;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:540px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(7,25,45,0.06);">
+          <tr>
+            <td style="background:linear-gradient(135deg,#07192D 0%,#0C335A 100%);padding:24px 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="font-size:20px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">
+                    UWebBox<span style="color:#38bdf8;">.</span>
+                  </td>
+                  <td align="right" style="font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#93c5fd;">
+                    Security Verification
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px;">
+              <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:700;color:#07192D;">${heading}</h1>
+              <p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:#334155;">Hello ${name},</p>
+              <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#475569;">${intro}</p>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;">
+                <tr>
+                  <td align="center" style="padding:22px 16px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:10px;">
+                      Verification Code (Tap or Double-Click to Copy)
+                    </div>
+                    <div style="display:inline-block;padding:12px 24px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:6px;color:#0C335A;user-select:all;-webkit-user-select:all;-moz-user-select:all;">${code}</div>
+                    <div style="margin-top:10px;font-size:12px;color:#64748b;">
+                      ${expiryText}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;">
+                <tr>
+                  <td align="center">
+                    <a href="${escapeEmailHtml(ctaUrl)}" style="display:inline-block;padding:12px 28px;background-color:#0C335A;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:10px;">
+                      ${ctaLabel}
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0 20px;" />
+
+              <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;">
+                If you did not request this code, you can safely ignore this message. Never share this code with anyone.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#f8fafc;padding:16px 32px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
+              Need help? Reply to this email or contact <a href="mailto:${supportEmail}" style="color:#0C335A;text-decoration:none;font-weight:600;">${supportEmail}</a><br />
+              <span style="color:#94a3b8;">© ${new Date().getUTCFullYear()} UWebBox · Dhaka &amp; Global</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return { text, html };
+}
