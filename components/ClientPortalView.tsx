@@ -25,12 +25,26 @@ interface ClientPortalViewProps {
 
 type PortalTab = 'workspace' | 'account' | 'security';
 
+function readPortalQueryDefaults() {
+  if (typeof window === 'undefined') {
+    return { mode: 'login' as const, name: '', email: '' };
+  }
+  const params = new URLSearchParams(window.location.search);
+  return {
+    mode: params.get('mode') === 'register' ? ('register' as const) : ('login' as const),
+    name: params.get('name') ?? '',
+    email: params.get('email') ?? '',
+  };
+}
+
 export default function ClientPortalView({ settings }: ClientPortalViewProps) {
   const initialSession = getClientSession();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register'>(
+    () => readPortalQueryDefaults().mode
+  );
   const [portalTab, setPortalTab] = useState<PortalTab>('workspace');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [name, setName] = useState(() => readPortalQueryDefaults().name);
+  const [email, setEmail] = useState(() => readPortalQueryDefaults().email);
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

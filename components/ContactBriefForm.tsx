@@ -1,10 +1,15 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { CalendarCheck, CheckCircle2, Mail, MapPin, Phone, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, CalendarCheck, CheckCircle2, Mail, MailCheck, MapPin, Phone, Sparkles, UserPlus, X } from 'lucide-react';
 import type { UWebBoxService } from '@/lib/catalog-seed';
 import type { SiteSettings } from '@/lib/site-settings';
 import { trackPixelEvent } from '@/components/MetaPixel';
+import {
+  FREE_TRIAL_DELIVERY_NOTICE,
+  UWEBBOX_TRIAL_SERVICE_OPTIONS,
+} from '@/lib/trial-options';
 
 interface ContactBriefFormProps {
   services: UWebBoxService[];
@@ -27,14 +32,13 @@ export default function ContactBriefForm({
   const [inqPhone, setInqPhone] = useState('');
   const [inqCompany, setInqCompany] = useState('');
   const [inqService, setInqService] = useState(
-    defaultService ||
-      services[0]?.title ||
-      'Software & Web Engineering'
+    defaultService || UWEBBOX_TRIAL_SERVICE_OPTIONS[0]
   );
   const [inqMessage, setInqMessage] = useState('');
   const [inqLoading, setInqLoading] = useState(false);
   const [inqError, setInqError] = useState<string | null>(null);
   const [inqSuccess, setInqSuccess] = useState<string | null>(null);
+  const [inviteModal, setInviteModal] = useState<{ name: string; email: string } | null>(null);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -90,9 +94,12 @@ export default function ContactBriefForm({
           content_name: inqService,
         });
       }
+      const submittedName = inqName.trim();
+      const submittedEmail = inqEmail.trim();
       setInqSuccess(
-        `Thank you, ${inqName.trim()}. Your "${requestType}" request for "${inqService}" is confirmed—our team will reach out shortly.`
+        `Thank you, ${submittedName}! Your "${requestType}" request for "${inqService}" has been received. Our team will send your 7-day free trial or consultation details directly to ${submittedEmail} and your Phone / WhatsApp (${inqPhone.trim()}).`
       );
+      setInviteModal({ name: submittedName, email: submittedEmail });
       setInqName('');
       setInqEmail('');
       setInqPhone('');
@@ -188,6 +195,11 @@ export default function ContactBriefForm({
             })}
           </div>
         </div>
+        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/25 text-xs text-[#cbd5e1] light:bg-sky-50 light:border-sky-200 light:text-[#07192D]">
+          <MailCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
+          <span>{FREE_TRIAL_DELIVERY_NOTICE}</span>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
@@ -225,6 +237,11 @@ export default function ContactBriefForm({
           </div>
         </div>
 
+        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/25 text-xs text-[#cbd5e1] light:bg-sky-50 light:border-sky-200 light:text-[#07192D]">
+          <MailCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
+          <span>{FREE_TRIAL_DELIVERY_NOTICE}</span>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
@@ -248,14 +265,14 @@ export default function ContactBriefForm({
               htmlFor="contact-company"
               className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
             >
-              Organization (optional)
+              Organization or Website (Optional)
             </label>
             <input
               id="contact-company"
               type="text"
               value={inqCompany}
               onChange={(e) => setInqCompany(e.target.value)}
-              placeholder="Company or team name"
+              placeholder="Company name or website link"
               className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
             />
           </div>
@@ -274,27 +291,18 @@ export default function ContactBriefForm({
             onChange={(e) => setInqService(e.target.value)}
             className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
           >
-            <option value="UWebBox Website & Software Ecosystem" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              UWebBox Website &amp; Software Ecosystem (Includes Pixel &amp; CAPI)
-            </option>
-            <option value="Meta Comment, Messenger & WhatsApp Automation" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Meta Comment, Messenger &amp; WhatsApp Automation
-            </option>
-            <option value="AI Voice Calling & Order Confirmation" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              AI Voice Calling &amp; Order Confirmation
-            </option>
-            <option value="Fraud Tracking & Courier Delivery API" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Fraud Tracking &amp; Courier Delivery API
-            </option>
-            <option value="Clinical Digital Eye Chart" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Clinical Digital Eye Chart Software
-            </option>
-            <option value="3D Animation & AR/VR Showcase" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              3D Animation &amp; AR/VR Showcase
-            </option>
-            {services.map((srv) => (
-              <option key={srv.id} value={srv.title} className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-                {srv.title}
+            {Array.from(
+              new Set([
+                ...UWEBBOX_TRIAL_SERVICE_OPTIONS,
+                ...services.map((srv) => srv.title),
+              ])
+            ).map((optTitle) => (
+              <option
+                key={optTitle}
+                value={optTitle}
+                className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]"
+              >
+                {optTitle}
               </option>
             ))}
           </select>
@@ -342,6 +350,74 @@ export default function ContactBriefForm({
           {inqLoading ? 'Submitting...' : requestType}
         </button>
       </form>
+
+      {inviteModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-invite-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setInviteModal(null);
+          }}
+        >
+          <div className="w-full max-w-md rounded-2xl bg-[#0f172a] border border-slate-400/25 text-[#f8fafc] light:bg-white light:border-slate-200 light:text-[#07192D] p-6 sm:p-7 shadow-2xl space-y-5">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-emerald-400 light:text-emerald-700">
+                  Request Confirmed
+                </p>
+                <h3
+                  id="contact-invite-title"
+                  className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]"
+                >
+                  Create Your UWebBox Account
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Close invitation popup"
+                onClick={() => setInviteModal(null)}
+                className="p-1.5 rounded-lg text-[#94a3b8] hover:text-[#f8fafc] light:text-slate-500 light:hover:text-[#07192D] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex items-start gap-2.5 p-3.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-xs text-[#34d399] light:border-emerald-300 light:bg-emerald-50 light:text-emerald-900">
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{inqSuccess}</span>
+            </div>
+
+            <div className="p-4 rounded-xl border border-slate-400/20 bg-slate-900/60 light:border-slate-200 light:bg-slate-50 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
+                <UserPlus className="w-4 h-4" />
+                <span>Account Invitation</span>
+              </div>
+              <p className="text-xs text-[#cbd5e1] light:text-slate-600 leading-relaxed">
+                You are invited to set up your client portal account right now so your workspace is ready when your 7-day trial access arrives.
+              </p>
+              <Link
+                href={`/portal?mode=register&name=${encodeURIComponent(
+                  inviteModal.name
+                )}&email=${encodeURIComponent(inviteModal.email)}`}
+                className="w-full h-11 rounded-xl light:rounded-lg uwb-btn-primary inline-flex items-center justify-center gap-2 text-sm font-semibold"
+              >
+                <span>Create Client Account Now</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setInviteModal(null)}
+              className="w-full h-10 rounded-xl light:rounded-lg uwb-btn-secondary text-xs font-semibold cursor-pointer"
+            >
+              Do This Later
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
