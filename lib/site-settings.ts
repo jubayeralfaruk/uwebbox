@@ -35,6 +35,7 @@ export interface SiteSettings {
   openSource3dUrl: string;
   openSource3dLabel: string;
   metaPixelId?: string;
+  gaMeasurementId?: string;
   socials: {
     facebook: string;
     instagram: string;
@@ -69,6 +70,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   openSource3dUrl: '',
   openSource3dLabel: '3D Animation & Showcase Studio',
   metaPixelId: '',
+  gaMeasurementId: '',
   socials: {
     facebook: '',
     instagram: '',
@@ -323,6 +325,7 @@ export const SiteSettingsUpdateSchema = z.object({
   openSource3dUrl: optionalHttpUrlSchema.optional(),
   openSource3dLabel: z.string().trim().min(3).max(80).optional(),
   metaPixelId: z.string().trim().regex(/^(\d{6,25})?$/).optional(),
+  gaMeasurementId: z.string().trim().regex(/^(G-[A-Z0-9]{4,20})?$/i).optional(),
   socials: z
     .object({
       facebook: optionalHttpUrlSchema,

@@ -465,6 +465,7 @@ test('redacts sensitive status fields from unauthenticated /api/auth/status and 
         body: {
           name: 'Portal Client',
           email: 'portal-client@example.com',
+          phone: '01711000222',
           password: 'ClientPassword123',
         },
       })

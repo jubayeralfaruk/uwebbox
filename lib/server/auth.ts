@@ -533,6 +533,97 @@ export async function verifyGoogleIdToken(
   };
 }
 
+const FIREBASE_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+
+async function fetchFirebaseCerts(
+  forceRefresh = false
+): Promise<Record<string, string>> {
+  const cached = (
+    globalForAuth as unknown as {
+      __uwebboxFirebaseCerts?: { certs: Record<string, string>; expiresAt: number };
+    }
+  ).__uwebboxFirebaseCerts;
+  const now = Date.now();
+  if (!forceRefresh && cached && cached.expiresAt > now) {
+    return cached.certs;
+  }
+  const res = await fetch(FIREBASE_CERTS_URL, { cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error('Unable to retrieve Firebase verification certificates.');
+  }
+  const cacheControl = res.headers.get('cache-control') ?? '';
+  const maxAgeMatch = /max-age=(\d+)/i.exec(cacheControl);
+  const ttlSec = maxAgeMatch
+    ? Math.min(3600, Math.max(60, Number(maxAgeMatch[1])))
+    : 300;
+  const certs = (await res.json()) as Record<string, string>;
+  (
+    globalForAuth as unknown as {
+      __uwebboxFirebaseCerts?: { certs: Record<string, string>; expiresAt: number };
+    }
+  ).__uwebboxFirebaseCerts = { certs, expiresAt: now + ttlSec * 1000 };
+  return certs;
+}
+
+/**
+ * Cryptographically verifies a Firebase Auth ID token (RS256) against
+ * Google's SecureToken X.509 certificates for the configured Firebase project.
+ */
+export async function verifyFirebaseIdToken(
+  idToken: string,
+  projectId: string
+): Promise<{ sub: string; email: string; name: string; emailVerified: boolean }> {
+  const decodedHeader = jwt.decode(idToken, { complete: true });
+  if (
+    !decodedHeader ||
+    typeof decodedHeader === 'string' ||
+    !decodedHeader.header ||
+    decodedHeader.header.alg !== 'RS256' ||
+    typeof decodedHeader.header.kid !== 'string' ||
+    !decodedHeader.header.kid
+  ) {
+    throw new Error('Invalid Firebase ID token header.');
+  }
+
+  const kid = decodedHeader.header.kid;
+  let certs = await fetchFirebaseCerts(false);
+  let cert = certs[kid];
+  if (!cert) {
+    certs = await fetchFirebaseCerts(true);
+    cert = certs[kid];
+  }
+  if (!cert) {
+    throw new Error('Firebase signing certificate not recognized.');
+  }
+
+  const verified = jwt.verify(idToken, cert, {
+    algorithms: ['RS256'],
+    audience: projectId,
+    issuer: `https://securetoken.google.com/${projectId}`,
+  });
+
+  if (typeof verified === 'string' || !verified) {
+    throw new Error('Invalid Firebase token payload.');
+  }
+
+  const payload = verified as Record<string, unknown>;
+  const sub = typeof payload.sub === 'string' ? payload.sub.trim() : '';
+  const email =
+    typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+  const emailVerified = Boolean(payload.email_verified);
+  const name =
+    typeof payload.name === 'string' && payload.name.trim().length > 0
+      ? payload.name.trim()
+      : email.split('@')[0] || 'Client';
+
+  if (!sub || !email || !email.includes('@')) {
+    throw new Error('Firebase token is missing required identity claims.');
+  }
+
+  return { sub, email, name, emailVerified };
+}
+
 /**
  * Explicit, non-escalating account-linking policy for Google OAuth:
  * - Never grants or accesses role === 'admin' accounts via Google email matching.
@@ -543,7 +634,7 @@ export function evaluateGoogleAccountLink(
   existingUser: {
     id: string;
     role: 'admin' | 'client';
-    provider: 'password' | 'google';
+    provider: 'password' | 'google' | 'firebase';
     emailVerified: boolean;
   } | null,
   claims: VerifiedGoogleClaims

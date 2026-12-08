@@ -27,9 +27,13 @@ export interface StoredUser {
   id: string;
   name: string;
   email: string;
+  phone?: string;
+  firebaseUid?: string;
   passwordHash?: string;
+  resetTokenHash?: string;
+  resetTokenExpiresAt?: string;
   role: 'admin' | 'client';
-  provider: 'password' | 'google';
+  provider: 'password' | 'google' | 'firebase';
   emailVerified: boolean;
   createdAt: string;
 }
@@ -183,11 +187,15 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
               lowercase: true,
               trim: true,
             },
+            phone: { type: String, default: '', trim: true },
+            firebaseUid: { type: String, default: undefined, trim: true },
             passwordHash: { type: String, default: undefined },
+            resetTokenHash: { type: String, default: undefined },
+            resetTokenExpiresAt: { type: String, default: undefined },
             role: { type: String, enum: ['admin', 'client'], default: 'client' },
             provider: {
               type: String,
-              enum: ['password', 'google'],
+              enum: ['password', 'google', 'firebase'],
               default: 'password',
             },
             emailVerified: { type: Boolean, default: false },
@@ -249,6 +257,7 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
             openSource3dUrl: { type: String, default: '' },
             openSource3dLabel: { type: String, required: true },
             metaPixelId: { type: String, default: '' },
+            gaMeasurementId: { type: String, default: '' },
             socials: {
               facebook: { type: String, default: '' },
               instagram: { type: String, default: '' },
@@ -578,7 +587,11 @@ export async function findUserByEmail(
       id: String(doc._id),
       name: doc.name,
       email: doc.email,
+      phone: doc.phone || '',
+      firebaseUid: doc.firebaseUid,
       passwordHash: doc.passwordHash,
+      resetTokenHash: doc.resetTokenHash,
+      resetTokenExpiresAt: doc.resetTokenExpiresAt,
       role: doc.role,
       provider: doc.provider,
       emailVerified: Boolean(doc.emailVerified),
@@ -603,9 +616,11 @@ export async function hasAnyAdminUser(): Promise<boolean> {
 export async function createUserRecord(input: {
   name: string;
   email: string;
+  phone?: string;
+  firebaseUid?: string;
   passwordHash?: string;
   role: 'admin' | 'client';
-  provider: 'password' | 'google';
+  provider: 'password' | 'google' | 'firebase';
   emailVerified: boolean;
 }): Promise<StoredUser> {
   const normalized = input.email.trim().toLowerCase();
@@ -615,6 +630,8 @@ export async function createUserRecord(input: {
     const doc = await UserModel.create({
       name: input.name,
       email: normalized,
+      phone: input.phone?.trim() || '',
+      firebaseUid: input.firebaseUid,
       passwordHash: input.passwordHash,
       role: input.role,
       provider: input.provider,
@@ -624,6 +641,8 @@ export async function createUserRecord(input: {
       id: String(doc._id),
       name: doc.name,
       email: doc.email,
+      phone: doc.phone || '',
+      firebaseUid: doc.firebaseUid,
       passwordHash: doc.passwordHash,
       role: doc.role,
       provider: doc.provider,
@@ -637,6 +656,8 @@ export async function createUserRecord(input: {
     id: `usr-${crypto.randomBytes(6).toString('hex')}`,
     name: input.name,
     email: normalized,
+    phone: input.phone?.trim() || '',
+    firebaseUid: input.firebaseUid,
     passwordHash: input.passwordHash,
     role: input.role,
     provider: input.provider,
@@ -645,6 +666,122 @@ export async function createUserRecord(input: {
   };
   store.users.push(user);
   return user;
+}
+
+export async function updateUserPhoneById(
+  id: string,
+  phone: string
+): Promise<StoredUser | null> {
+  const cleanPhone = phone.trim();
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { mongoose, UserModel } = bundle;
+    if (!mongoose.Types.ObjectId.isValid(id)) return null;
+    const doc: any = await UserModel.findByIdAndUpdate(
+      id,
+      { $set: { phone: cleanPhone } },
+      { new: true }
+    ).lean();
+    if (!doc) return null;
+    return {
+      id: String(doc._id),
+      name: doc.name,
+      email: doc.email,
+      phone: doc.phone || '',
+      firebaseUid: doc.firebaseUid,
+      role: doc.role,
+      provider: doc.provider,
+      emailVerified: Boolean(doc.emailVerified),
+      createdAt: doc.createdAt
+        ? new Date(doc.createdAt).toISOString()
+        : new Date().toISOString(),
+    };
+  }
+
+  const store = getMemoryStore();
+  const user = store.users.find((u) => u.id === id);
+  if (!user) return null;
+  user.phone = cleanPhone;
+  return user;
+}
+
+export async function setUserResetToken(
+  email: string,
+  tokenHash: string,
+  expiresAt: string
+): Promise<StoredUser | null> {
+  const normalized = email.trim().toLowerCase();
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { UserModel } = bundle;
+    const doc: any = await UserModel.findOneAndUpdate(
+      { email: normalized },
+      { $set: { resetTokenHash: tokenHash, resetTokenExpiresAt: expiresAt } },
+      { new: true }
+    ).lean();
+    if (!doc) return null;
+    return {
+      id: String(doc._id),
+      name: doc.name,
+      email: doc.email,
+      phone: doc.phone || '',
+      role: doc.role,
+      provider: doc.provider,
+      emailVerified: Boolean(doc.emailVerified),
+      createdAt: doc.createdAt
+        ? new Date(doc.createdAt).toISOString()
+        : new Date().toISOString(),
+    };
+  }
+  const user = getMemoryStore().users.find((u) => u.email === normalized);
+  if (!user) return null;
+  user.resetTokenHash = tokenHash;
+  user.resetTokenExpiresAt = expiresAt;
+  return user;
+}
+
+export async function resetUserPasswordWithToken(
+  email: string,
+  tokenHash: string,
+  newPasswordHash: string
+): Promise<boolean> {
+  const normalized = email.trim().toLowerCase();
+  const now = Date.now();
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { UserModel } = bundle;
+    const doc: any = await UserModel.findOne({ email: normalized }).lean();
+    if (
+      !doc ||
+      doc.resetTokenHash !== tokenHash ||
+      !doc.resetTokenExpiresAt ||
+      new Date(doc.resetTokenExpiresAt).getTime() < now
+    ) {
+      return false;
+    }
+    await UserModel.updateOne(
+      { _id: doc._id },
+      {
+        $set: { passwordHash: newPasswordHash },
+        $unset: { resetTokenHash: 1, resetTokenExpiresAt: 1 },
+      }
+    );
+    return true;
+  }
+
+  const user = getMemoryStore().users.find((u) => u.email === normalized);
+  if (
+    !user ||
+    user.resetTokenHash !== tokenHash ||
+    !user.resetTokenExpiresAt ||
+    new Date(user.resetTokenExpiresAt).getTime() < now
+  ) {
+    return false;
+  }
+  user.passwordHash = newPasswordHash;
+  user.resetTokenHash = undefined;
+  user.resetTokenExpiresAt = undefined;
+  return true;
 }
 
 export async function updateInquiryStatusById(
@@ -731,6 +868,9 @@ function mergeSiteSettings(
     ...(patch.metaPixelId !== undefined
       ? { metaPixelId: patch.metaPixelId }
       : {}),
+    ...(patch.gaMeasurementId !== undefined
+      ? { gaMeasurementId: patch.gaMeasurementId }
+      : {}),
     socials: patch.socials
       ? {
           facebook: normalizeOptionalExternalUrl(patch.socials.facebook),
@@ -782,6 +922,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       openSource3dUrl: normalizeOptionalExternalUrl(doc.openSource3dUrl),
       openSource3dLabel: doc.openSource3dLabel || defaults.openSource3dLabel,
       metaPixelId: typeof doc.metaPixelId === 'string' ? doc.metaPixelId : defaults.metaPixelId || '',
+      gaMeasurementId: typeof doc.gaMeasurementId === 'string' ? doc.gaMeasurementId : defaults.gaMeasurementId || '',
       socials: {
         facebook: normalizeOptionalExternalUrl(doc.socials?.facebook),
         instagram: normalizeOptionalExternalUrl(doc.socials?.instagram),

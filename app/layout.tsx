@@ -10,6 +10,7 @@ import {
   serializeSafeJsonLd,
 } from '@/lib/site-settings';
 import AmbientBackground from '@/components/AmbientBackground';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 import MetaPixel from '@/components/MetaPixel';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import './globals.css';
@@ -142,6 +143,7 @@ export default async function RootLayout({
         <ThemeProvider>
           <Suspense fallback={null}>
             <MetaPixel pixelId={settings.metaPixelId} />
+            <GoogleAnalytics measurementId={settings.gaMeasurementId} />
           </Suspense>
           <div className="light:hidden">
             <AmbientBackground />

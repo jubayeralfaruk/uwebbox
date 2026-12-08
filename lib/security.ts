@@ -148,7 +148,33 @@ export const InquiryCreateSchema = z.object({
 export const RegisterSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(140),
+  phone: z
+    .string()
+    .trim()
+    .min(7, 'Please enter a valid phone or WhatsApp number.')
+    .max(24),
   password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters long.')
+    .max(128),
+});
+
+export const PhoneUpdateSchema = z.object({
+  phone: z
+    .string()
+    .trim()
+    .min(7, 'Please enter a valid phone or WhatsApp number.')
+    .max(24),
+});
+
+export const ForgotPasswordSchema = z.object({
+  email: z.string().trim().email('Please enter a valid email address.').max(140),
+});
+
+export const ResetPasswordSchema = z.object({
+  email: z.string().trim().email().max(140),
+  token: z.string().trim().min(16).max(128),
+  newPassword: z
     .string()
     .min(8, 'Password must be at least 8 characters long.')
     .max(128),

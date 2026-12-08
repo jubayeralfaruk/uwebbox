@@ -3303,6 +3303,7 @@ export default function AdminDashboardView() {
                     saveSettingsPatch(
                       {
                         metaPixelId: (settings.metaPixelId || '').trim(),
+                        gaMeasurementId: (settings.gaMeasurementId || '').trim(),
                         seo: {
                           canonicalUrl: settings.seo.canonicalUrl,
                           metaTitle: settings.seo.metaTitle,
@@ -3311,7 +3312,7 @@ export default function AdminDashboardView() {
                           alternateBrandNames,
                         },
                       },
-                      'Meta Pixel ID and SEO metadata deployed live!'
+                      'Meta Pixel, Google Analytics 4 & SEO metadata deployed live!'
                     );
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0C335A] hover:bg-[#124476] text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
@@ -3333,6 +3334,23 @@ export default function AdminDashboardView() {
                       setSettings({ ...settings, metaPixelId: e.target.value })
                     }
                     placeholder="Leave blank until ready to run Facebook Ads"
+                    className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Google Analytics 4 Measurement ID (e.g. G-XXXXXXXXXX)
+                  </label>
+                  <input
+                    type="text"
+                    value={settings.gaMeasurementId || ''}
+                    onChange={(e) =>
+                      setSettings({
+                        ...settings,
+                        gaMeasurementId: e.target.value,
+                      })
+                    }
+                    placeholder="G-XXXXXXXXXX"
                     className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm font-mono"
                   />
                 </div>

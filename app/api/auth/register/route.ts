@@ -55,6 +55,7 @@ export async function POST(req: NextRequest) {
   const user = await createUserRecord({
     name: parsed.data.name,
     email: parsed.data.email,
+    phone: parsed.data.phone,
     passwordHash,
     role: 'client',
     provider: 'password',
@@ -88,6 +89,7 @@ export async function POST(req: NextRequest) {
         id: user.id,
         name: user.name,
         email: user.email,
+        phone: user.phone || '',
         role: user.role,
       },
     },
