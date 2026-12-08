@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getCmsContent, getSiteSettings } from '@/lib/server/mongodb';
-import { buildPageMetadata } from '@/lib/site-settings';
+import { buildPageMetadata, formatDisplayBrandName } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 
@@ -51,7 +51,10 @@ export default async function AboutPage() {
                 <div className="py-2.5 first:pt-0 flex justify-between gap-4">
                   <dt className="text-[#94a3b8] light:text-slate-500">Brand</dt>
                   <dd className="font-medium text-[#f8fafc] light:text-[#07192D] text-right">
-                    {settings.brandName} ({settings.legalBrandName})
+                    {formatDisplayBrandName(
+                      settings.brandName,
+                      settings.legalBrandName
+                    )}
                   </dd>
                 </div>
                 {about.snapshotRows.map((row) => (

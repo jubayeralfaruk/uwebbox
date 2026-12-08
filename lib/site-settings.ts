@@ -55,7 +55,7 @@ export interface SiteSettings {
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandName: 'UWebBox',
-  legalBrandName: 'UWebBoxx',
+  legalBrandName: 'UWebBox',
   tagline: 'Software Engineering, AI Business Automation & Digital Products',
   heroEyebrow: 'UWebBox · Modern Software, Websites & Business Automation',
   heroHeadline: 'High-speed Next.js websites, AI automation, and business software.',
@@ -81,10 +81,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     canonicalUrl: PRIMARY_SITE_URL,
     metaTitle: 'UWebBox — Software Engineering, AI Automation & Digital Products',
     metaDescription:
-      'UWebBox (Web Box / UWebBoxx) is a software engineering and technology company building full-stack web platforms, AI business automation, commerce intelligence tools, digital products, and open-source software.',
+      'UWebBox (WebBox / ওয়েব বক্স) is a software engineering and technology company building full-stack web platforms, AI business automation, commerce intelligence tools, digital products, and open-source software.',
     keywords: [
       'UWebBox',
-      'UWebBoxx',
+      'WebBox',
       'Web Box',
       'WebBox IT',
       'Web Box Software Company',
@@ -100,7 +100,6 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     ],
     alternateBrandNames: [
       'UWebBox',
-      'UWebBoxx',
       'Web Box',
       'WebBox',
       'U Web Box',
@@ -428,6 +427,18 @@ export function buildSiteJsonLd(settings: SiteSettings) {
       },
     ],
   };
+}
+
+export function formatDisplayBrandName(
+  brandName: string,
+  legalBrandName?: string
+): string {
+  const brand = (brandName || 'UWebBox').trim();
+  const legal = (legalBrandName || '').trim();
+  if (!legal || legal.toLowerCase() === brand.toLowerCase() || legal.toLowerCase() === 'uwebboxx') {
+    return brand;
+  }
+  return `${brand} (${legal})`;
 }
 
 export function serializeSafeJsonLd(data: unknown): string {

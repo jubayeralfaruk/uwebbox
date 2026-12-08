@@ -6,6 +6,7 @@ import {
   PRIMARY_SITE_URL,
   UWEBBOX_LOGO_PATH,
   buildSiteJsonLd,
+  formatDisplayBrandName,
   normalizePrimaryCanonicalUrl,
   serializeSafeJsonLd,
 } from '@/lib/site-settings';
@@ -54,11 +55,17 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${settings.brandName}`,
     },
     description: settings.seo.metaDescription,
-    applicationName: `${settings.brandName} (${settings.legalBrandName})`,
+    applicationName: formatDisplayBrandName(
+      settings.brandName,
+      settings.legalBrandName
+    ),
     keywords: settings.seo.keywords,
     authors: [{ name: settings.brandName, url: canonicalBase }],
     creator: settings.brandName,
-    publisher: settings.legalBrandName,
+    publisher: formatDisplayBrandName(
+      settings.brandName,
+      settings.legalBrandName
+    ),
     alternates: {
       canonical: canonicalBase,
     },

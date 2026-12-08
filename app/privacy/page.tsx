@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getSiteSettings } from '@/lib/server/mongodb';
-import { buildPageMetadata } from '@/lib/site-settings';
+import { buildPageMetadata, formatDisplayBrandName } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 
@@ -30,7 +30,11 @@ export default async function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-[#94a3b8] light:text-slate-600">
-              Applies to {settings.brandName} ({settings.legalBrandName})
+              Applies to{' '}
+              {formatDisplayBrandName(
+                settings.brandName,
+                settings.legalBrandName
+              )}
             </p>
           </header>
 

@@ -57,13 +57,14 @@ test('buildSiteJsonLd includes Organization & WebSite on primary domain without 
 
   const org = ld['@graph'][0] as Record<string, unknown>;
   assert.equal(org.name, 'UWebBox');
-  assert.equal(org.legalName, 'UWebBoxx');
+  assert.equal(org.legalName, 'UWebBox');
   assert.equal(org.url, 'https://uwebbox.com');
   assert.equal(org.email, 'support@uwebbox.com');
   assert.equal(org.sameAs, undefined);
   assert.ok(Array.isArray(org.alternateName));
   assert.ok((org.alternateName as string[]).includes('Web Box'));
   assert.ok((org.alternateName as string[]).includes('ওয়েব বক্স'));
+  assert.equal((org.alternateName as string[]).includes('UWebBoxx'), false);
 
   const logo = org.logo as Record<string, unknown>;
   assert.equal(

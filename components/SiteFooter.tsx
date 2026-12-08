@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import {
+  formatDisplayBrandName,
   normalizeOptionalExternalUrl,
   type SiteSettings,
 } from '@/lib/site-settings';
@@ -218,8 +219,12 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
         <div className="pt-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>
-              © {year} {settings.brandName} ({settings.legalBrandName}). All
-              rights reserved.
+              © {year}{' '}
+              {formatDisplayBrandName(
+                settings.brandName,
+                settings.legalBrandName
+              )}
+              . All rights reserved.
             </span>
             <span aria-hidden="true" className="text-slate-600">
               ·

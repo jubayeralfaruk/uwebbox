@@ -906,9 +906,22 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       return defaults;
     }
     const defaults = cloneDefaultSettings();
+    const cleanLegalName =
+      doc.legalBrandName && doc.legalBrandName.trim().toLowerCase() !== 'uwebboxx'
+        ? doc.legalBrandName
+        : defaults.legalBrandName;
+    const rawKeywords: string[] =
+      Array.isArray(doc.seo?.keywords) && doc.seo.keywords.length > 0
+        ? doc.seo.keywords
+        : defaults.seo.keywords;
+    const rawAltNames: string[] =
+      Array.isArray(doc.seo?.alternateBrandNames) &&
+      doc.seo.alternateBrandNames.length > 0
+        ? doc.seo.alternateBrandNames
+        : defaults.seo.alternateBrandNames;
     return {
       brandName: doc.brandName || defaults.brandName,
-      legalBrandName: doc.legalBrandName || defaults.legalBrandName,
+      legalBrandName: cleanLegalName,
       tagline: doc.tagline || defaults.tagline,
       heroEyebrow: doc.heroEyebrow || defaults.heroEyebrow,
       heroHeadline: doc.heroHeadline || defaults.heroHeadline,
@@ -935,16 +948,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           defaults.seo.canonicalUrl
         ),
         metaTitle: doc.seo?.metaTitle || defaults.seo.metaTitle,
-        metaDescription: doc.seo?.metaDescription || defaults.seo.metaDescription,
-        keywords:
-          Array.isArray(doc.seo?.keywords) && doc.seo.keywords.length > 0
-            ? doc.seo.keywords
-            : defaults.seo.keywords,
-        alternateBrandNames:
-          Array.isArray(doc.seo?.alternateBrandNames) &&
-          doc.seo.alternateBrandNames.length > 0
-            ? doc.seo.alternateBrandNames
-            : defaults.seo.alternateBrandNames,
+        metaDescription: (doc.seo?.metaDescription || defaults.seo.metaDescription).replace(/\s*\/\s*UWebBoxx/gi, ''),
+        keywords: rawKeywords.filter((k) => k.trim().toLowerCase() !== 'uwebboxx'),
+        alternateBrandNames: rawAltNames.filter((n) => n.trim().toLowerCase() !== 'uwebboxx'),
       },
       outcomes:
         Array.isArray(doc.outcomes) && doc.outcomes.length > 0
