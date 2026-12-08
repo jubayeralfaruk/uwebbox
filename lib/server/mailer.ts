@@ -1,8 +1,6 @@
 import nodemailer from 'nodemailer';
 import {
-  PRIMARY_SITE_URL,
   PRIMARY_SUPPORT_EMAIL,
-  UWEBBOX_LOGO_PATH,
   normalizePrimarySupportEmail,
 } from '../site-settings';
 
@@ -117,15 +115,6 @@ export function buildVerificationCodeEmail(params: {
   const supportEmail = escapeEmailHtml(
     params.supportEmail?.trim() || PRIMARY_SUPPORT_EMAIL
   );
-  const baseUrl = (process.env.APP_URL?.trim() || PRIMARY_SITE_URL).replace(
-    /\/+$/,
-    ''
-  );
-  const logoUrl = escapeEmailHtml(
-    baseUrl.startsWith('http://localhost')
-      ? `${PRIMARY_SITE_URL}${UWEBBOX_LOGO_PATH}`
-      : `${baseUrl}${UWEBBOX_LOGO_PATH}`
-  );
 
   const text = [
     `Hello ${params.recipientName?.trim() || 'there'},`,
@@ -159,17 +148,8 @@ export function buildVerificationCodeEmail(params: {
             <td style="background:linear-gradient(135deg,#07192D 0%,#0C335A 100%);padding:22px 32px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td style="vertical-align:middle;">
-                    <table role="presentation" cellspacing="0" cellpadding="0">
-                      <tr>
-                        <td style="vertical-align:middle;padding-right:10px;">
-                          <img src="${logoUrl}" width="32" height="32" alt="UWebBox" style="display:block;border-radius:8px;border:1px solid rgba(255,255,255,0.18);" />
-                        </td>
-                        <td style="vertical-align:middle;font-size:20px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">
-                          UWebBox<span style="color:#38bdf8;">.</span>
-                        </td>
-                      </tr>
-                    </table>
+                  <td style="vertical-align:middle;font-size:20px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">
+                    UWebBox<span style="color:#38bdf8;">.</span>
                   </td>
                   <td align="right" style="vertical-align:middle;font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#93c5fd;">
                     Security Verification
