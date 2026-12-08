@@ -60,8 +60,6 @@ export async function POST(req: NextRequest) {
         'Use the verification code below in the UWebBox Client Portal to reset your password.',
       code: rawCode,
       expiryText: 'Valid for 30 minutes',
-      ctaUrl: `${process.env.APP_URL?.trim() || 'https://uwebbox.com'}/portal`,
-      ctaLabel: 'Reset Password in Portal',
       supportEmail: getSupportNotificationRecipient(),
     });
 

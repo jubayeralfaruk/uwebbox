@@ -1,6 +1,8 @@
 import nodemailer from 'nodemailer';
 import {
+  PRIMARY_SITE_URL,
   PRIMARY_SUPPORT_EMAIL,
+  UWEBBOX_LOGO_PATH,
   normalizePrimarySupportEmail,
 } from '../site-settings';
 
@@ -105,8 +107,6 @@ export function buildVerificationCodeEmail(params: {
   intro: string;
   code: string;
   expiryText: string;
-  ctaUrl?: string;
-  ctaLabel?: string;
   supportEmail?: string;
 }): { text: string; html: string } {
   const name = escapeEmailHtml(params.recipientName?.trim() || 'there');
@@ -117,8 +117,15 @@ export function buildVerificationCodeEmail(params: {
   const supportEmail = escapeEmailHtml(
     params.supportEmail?.trim() || PRIMARY_SUPPORT_EMAIL
   );
-  const ctaUrl = params.ctaUrl?.trim() || 'https://uwebbox.com/portal';
-  const ctaLabel = escapeEmailHtml(params.ctaLabel?.trim() || 'Open UWebBox Portal');
+  const baseUrl = (process.env.APP_URL?.trim() || PRIMARY_SITE_URL).replace(
+    /\/+$/,
+    ''
+  );
+  const logoUrl = escapeEmailHtml(
+    baseUrl.startsWith('http://localhost')
+      ? `${PRIMARY_SITE_URL}${UWEBBOX_LOGO_PATH}`
+      : `${baseUrl}${UWEBBOX_LOGO_PATH}`
+  );
 
   const text = [
     `Hello ${params.recipientName?.trim() || 'there'},`,
@@ -128,9 +135,9 @@ export function buildVerificationCodeEmail(params: {
     `Verification Code: ${params.code}`,
     `(${params.expiryText})`,
     '',
-    `Open Portal: ${ctaUrl}`,
+    'Return to your active UWebBox tab and enter this code to continue.',
     '',
-    `If you did not request this, you can safely ignore this email.`,
+    'If you did not request this, you can safely ignore this email.',
     `Need help? Reply to ${params.supportEmail?.trim() || PRIMARY_SUPPORT_EMAIL}`,
     '— UWebBox Security Team',
   ].join('\n');
@@ -149,13 +156,22 @@ export function buildVerificationCodeEmail(params: {
       <td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:540px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(7,25,45,0.06);">
           <tr>
-            <td style="background:linear-gradient(135deg,#07192D 0%,#0C335A 100%);padding:24px 32px;">
+            <td style="background:linear-gradient(135deg,#07192D 0%,#0C335A 100%);padding:22px 32px;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td style="font-size:20px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">
-                    UWebBox<span style="color:#38bdf8;">.</span>
+                  <td style="vertical-align:middle;">
+                    <table role="presentation" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="vertical-align:middle;padding-right:10px;">
+                          <img src="${logoUrl}" width="32" height="32" alt="UWebBox" style="display:block;border-radius:8px;border:1px solid rgba(255,255,255,0.18);" />
+                        </td>
+                        <td style="vertical-align:middle;font-size:20px;font-weight:700;letter-spacing:-0.3px;color:#ffffff;">
+                          UWebBox<span style="color:#38bdf8;">.</span>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
-                  <td align="right" style="font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#93c5fd;">
+                  <td align="right" style="vertical-align:middle;font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:#93c5fd;">
                     Security Verification
                   </td>
                 </tr>
@@ -172,7 +188,7 @@ export function buildVerificationCodeEmail(params: {
                 <tr>
                   <td align="center" style="padding:22px 16px;">
                     <div style="font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#64748b;margin-bottom:10px;">
-                      Verification Code (Tap or Double-Click to Copy)
+                      Verification Code (Double-Click or Tap to Select)
                     </div>
                     <div style="display:inline-block;padding:12px 24px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:6px;color:#0C335A;user-select:all;-webkit-user-select:all;-moz-user-select:all;">${code}</div>
                     <div style="margin-top:10px;font-size:12px;color:#64748b;">
@@ -182,17 +198,11 @@ export function buildVerificationCodeEmail(params: {
                 </tr>
               </table>
 
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:24px;">
-                <tr>
-                  <td align="center">
-                    <a href="${escapeEmailHtml(ctaUrl)}" style="display:inline-block;padding:12px 28px;background-color:#0C335A;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:10px;">
-                      ${ctaLabel}
-                    </a>
-                  </td>
-                </tr>
-              </table>
+              <p style="margin:20px 0 0;font-size:13px;line-height:1.6;color:#475569;text-align:center;">
+                Return to your active UWebBox page and paste this code to continue.
+              </p>
 
-              <hr style="border:none;border-top:1px solid #e2e8f0;margin:28px 0 20px;" />
+              <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 18px;" />
 
               <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;">
                 If you did not request this code, you can safely ignore this message. Never share this code with anyone.
@@ -202,7 +212,7 @@ export function buildVerificationCodeEmail(params: {
           <tr>
             <td style="background-color:#f8fafc;padding:16px 32px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
               Need help? Reply to this email or contact <a href="mailto:${supportEmail}" style="color:#0C335A;text-decoration:none;font-weight:600;">${supportEmail}</a><br />
-              <span style="color:#94a3b8;">© ${new Date().getUTCFullYear()} UWebBox · Dhaka &amp; Global</span>
+              <span style="color:#94a3b8;">&copy; ${new Date().getUTCFullYear()} UWebBox &middot; Dhaka &amp; Global</span>
             </td>
           </tr>
         </table>
