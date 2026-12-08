@@ -25,7 +25,41 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async headers() {
+    async redirects() {
+      return [
+        {
+          source: '/products/eye-chart',
+          destination: '/eye-chart',
+          permanent: true,
+        },
+        {
+          source: '/software/eye-chart',
+          destination: '/eye-chart',
+          permanent: true,
+        },
+        {
+          source: '/products/3d-studio',
+          destination: '/software/3d-animation',
+          permanent: true,
+        },
+        {
+          source: '/3d-animation',
+          destination: '/software/3d-animation',
+          permanent: true,
+        },
+        {
+          source: '/ar-vr-environment',
+          destination: '/software/ar-vr-environment',
+          permanent: true,
+        },
+        {
+          source: '/services/web-commerce',
+          destination: '/services/software-engineering',
+          permanent: true,
+        },
+      ];
+    },
+    async headers() {
     return [
       {
         source: '/(.*)',

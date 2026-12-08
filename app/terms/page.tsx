@@ -3,7 +3,6 @@ import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import DraftNotice from '@/components/DraftNotice';
 
 export const revalidate = 300;
 
@@ -11,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/terms',
   title: 'Terms of Service',
   description:
-    'Draft Terms of Service structure for UWebBox covering website usage, interactive demos, open-source software, and future commercial agreements.',
+    'Terms of Service governing use of the UWebBox website, interactive software demos, and service consultations.',
 });
 
 export default async function TermsOfServicePage() {
@@ -24,73 +23,51 @@ export default async function TermsOfServicePage() {
       <main className="flex-1 py-16 lg:py-20">
         <article className="max-w-[820px] mx-auto px-6 space-y-10">
           <header className="space-y-3 border-b border-slate-400/15 light:border-slate-200 pb-8">
-            <p className="text-xs font-medium text-[#38bdf8] light:text-[#0C335A]">
-              Legal Documentation · Draft Terms Structure
+            <p className="text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
+              Legal Documentation
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f8fafc] light:text-[#07192D]">
               Terms of Service
             </h1>
             <p className="text-sm text-[#94a3b8] light:text-slate-600">
-              Applies to {settings.brandName} ({settings.legalBrandName}) ·
-              Draft structure subject to legal review prior to commercial launch
+              Applies to {settings.brandName} ({settings.legalBrandName})
             </p>
           </header>
-
-          <DraftNotice
-            label="Draft Legal Structure"
-            title="For review prior to commercial service agreements"
-            description="These draft terms describe the baseline rules for accessing the UWebBox website and interactive previews. Specific commercial software engineering contracts and licensing agreements will govern paid engagements separately."
-          />
 
           <div className="uwb-surface rounded-2xl p-6 sm:p-8 space-y-8 text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                1. Informational & Preview Nature of the Website
+                1. Scope of Website &amp; Consultations
               </h2>
               <p>
-                Content across the UWebBox website—including service division
-                descriptions, draft engagement models, and architecture
-                outlines—is provided for general informational and technical
-                scoping purposes and does not constitute a binding commercial
-                quote or service-level agreement.
+                Service descriptions, interactive demos, and architecture overviews on the UWebBox website are provided to help prospective clients evaluate our solutions. Commercial software builds, API integrations, and subscriptions are governed by mutual written project agreements.
               </p>
             </section>
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                2. Demonstration Tools & Clinical Screening Disclaimer
+                2. Clinical &amp; Operational Software Notice
               </h2>
               <p>
-                The Fraud Checker demonstration displays predefined fictional
-                sample data only and must never be treated as live customer
-                verification or credit/risk screening. The browser Clinical
-                Digital Eye Chart is provided as an interactive vision-chart
-                software interface and does not replace professional medical
-                diagnosis by a qualified optometrist or ophthalmologist.
+                The browser Clinical Digital Eye Chart is provided as a visual-acuity chart interface and does not replace professional medical diagnosis by a qualified optometrist or ophthalmologist. Merchant courier and order-risk tools operate exclusively on each client&apos;s authorized merchant credentials.
               </p>
             </section>
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                3. Acceptable Use & Security Boundaries
+                3. Acceptable Use &amp; Security
               </h2>
               <p>
-                Users agree not to attempt unauthorized access to private
-                administrative endpoints, bypass API rate limits, inject
-                malicious payloads, or misuse interactive demos.
+                Users agree not to attempt unauthorized access to private administrative endpoints, bypass API rate limits, inject malicious payloads, or misuse interactive software previews.
               </p>
             </section>
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                4. Intellectual Property & Open Source
+                4. Intellectual Property
               </h2>
               <p>
-                UWebBox brand assets, original software architecture, and
-                proprietary products remain the intellectual property of{' '}
-                {settings.brandName} unless explicitly released under an open
-                source license (such as community components of the UWebBox Open
-                Source 3D Studio).
+                UWebBox brand assets, original software architecture, and proprietary products remain the intellectual property of {settings.brandName} unless explicitly delivered under a client ownership contract or open-source license.
               </p>
             </section>
 
@@ -99,7 +76,7 @@ export default async function TermsOfServicePage() {
                 5. Contact
               </h2>
               <p>
-                Questions regarding these draft terms may be sent to{' '}
+                Questions regarding these terms may be sent to{' '}
                 <a
                   href={`mailto:${settings.supportEmail}`}
                   className="text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] font-medium underline underline-offset-4 transition-colors"

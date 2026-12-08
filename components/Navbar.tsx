@@ -8,23 +8,22 @@ import BrandLogo from './BrandLogo';
 import ThemeToggle from './ThemeToggle';
 
 const PRIMARY_NAV_LINKS = [
+  { href: '/software', label: 'Software' },
   { href: '/services', label: 'Services' },
   { href: '/products', label: 'Products' },
-  { href: '/developers', label: 'Developers' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 
 const MOBILE_SECONDARY_LINKS = [
-  { href: '/services/ai-automation', label: 'AI & Business Automation' },
-  { href: '/services/software-engineering', label: 'Software & Web Engineering' },
-  { href: '/services/commerce-intelligence', label: 'Commerce Intelligence (Demo)' },
-  { href: '/products/eye-chart', label: 'Clinical Eye Chart' },
-  { href: '/products/3d-studio', label: 'Open Source 3D Studio' },
-  { href: '/ai-lab', label: 'AI Lab (Preview)' },
-  { href: '/work', label: 'Portfolio & Case Studies' },
-  { href: '/pricing', label: 'Pricing Models' },
-  { href: '/insights', label: 'Insights' },
+  { href: '/services/software-engineering', label: 'Next.js Websites (Includes Pixel & CAPI)' },
+  { href: '/services/ai-automation', label: 'Meta Comment & WhatsApp Automation' },
+  { href: '/services/ai-calling', label: 'AI Voice Calling & Order Confirmation' },
+  { href: '/services/fraud-tracking', label: 'Fraud Tracking & Courier API' },
+  { href: '/eye-chart', label: 'Clinical Digital Eye Chart' },
+  { href: '/software/3d-animation', label: '3D Animation Studio Demo' },
+  { href: '/software/ar-vr-environment', label: 'AR/VR Environment (Coming Soon)' },
+  { href: '/developers', label: 'Developers & Open Source' },
 ] as const;
 
 export default function Navbar() {
@@ -68,13 +67,19 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Primary Actions */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <Link
             href="/portal"
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm rounded-xl light:rounded-lg uwb-btn-primary whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex items-center justify-center px-3.5 py-2 text-xs font-medium text-[#cbd5e1] hover:text-[#f8fafc] light:text-slate-600 light:hover:text-[#0C335A] transition-colors whitespace-nowrap"
           >
             Client Portal
+          </Link>
+          <Link
+            href="/contact"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm rounded-xl light:rounded-lg uwb-btn-primary whitespace-nowrap shrink-0"
+          >
+            Start Free Trial
           </Link>
 
           <button
@@ -151,11 +156,18 @@ export default function Navbar() {
             <ThemeToggle variant="mobile" />
           </div>
 
-          <div className="pt-4 border-t border-slate-400/15 light:border-slate-200">
+          <div className="pt-4 border-t border-slate-400/15 light:border-slate-200 grid grid-cols-2 gap-2.5">
+            <Link
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center justify-center px-4 py-3 text-sm rounded-xl light:rounded-lg uwb-btn-primary"
+            >
+              Start Free Trial
+            </Link>
             <Link
               href="/portal"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center px-4 py-3 text-sm rounded-xl light:rounded-lg uwb-btn-primary"
+              className="inline-flex items-center justify-center px-4 py-3 text-sm rounded-xl light:rounded-lg uwb-btn-secondary"
             >
               Client Portal
             </Link>

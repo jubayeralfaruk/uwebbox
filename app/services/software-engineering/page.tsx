@@ -1,65 +1,75 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Code2, Database, Layers, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  CalendarCheck,
+  CheckCircle2,
+  Database,
+  Globe,
+  Layers,
+  ShieldCheck,
+  Zap,
+} from 'lucide-react';
 import { getSiteSettings, listServices } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import DraftNotice from '@/components/DraftNotice';
 import ContactBriefForm from '@/components/ContactBriefForm';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/services/software-engineering',
-  title: 'Software & Web Engineering',
+  title: 'Next.js Website & E-Commerce Development (Includes Meta Pixel & CAPI)',
   description:
-    'Division 02: Full-stack Next.js, React, TypeScript, Node.js APIs, role-separated client portals, and scalable database systems built by UWebBox.',
+    'Modern Next.js & React websites, e-commerce platforms, and custom portals built by UWebBox—with SSR/ISR speed, Google SEO, courier APIs, and included Meta Pixel + Server-Side CAPI.',
 });
 
-const CAPABILITY_TRACKS = [
+const MODERN_NEXTJS_SERVICES = [
   {
-    icon: Code2,
-    title: 'Next.js & React Web Platforms',
+    icon: Zap,
+    title: 'Next.js App Router (SSR, ISR & Edge Speed)',
     summary:
-      'Server-rendered and App Router web applications engineered for fast initial paint, crisp typography, responsive layouts, and clean SEO markup.',
+      'Instant page transitions, mobile-first Core Web Vitals optimization, and server-rendered HTML so ad clicks never drop off on slow mobile networks.',
     points: [
-      'TypeScript-first React 19 component architecture',
-      'Design systems built with Tailwind CSS tokens',
-      'Accessible semantic HTML & keyboard navigation',
+      'Server-Side Rendering (SSR) & Incremental Static Regeneration (ISR)',
+      'Automatic image, font & bundle optimization for mobile speed',
+      'Clean technical SEO, OpenGraph, sitemap & Schema.org JSON-LD',
+    ],
+  },
+  {
+    icon: BarChart3,
+    title: 'Included Meta Pixel + Server-Side CAPI (Exclusive to Website Clients)',
+    summary:
+      'Every website built by UWebBox comes with browser Meta Pixel and Server-Side Conversions API event deduplication pre-configured so your Facebook ads optimize accurately.',
+    points: [
+      'PageView, ViewContent, InitiateCheckout, Lead & Purchase tracking',
+      'Server-side event deduplication resilient to browser ad-blockers',
+      'Included exclusively with UWebBox website builds at no extra hassle',
     ],
   },
   {
     icon: Database,
-    title: 'Backend APIs & Data Modeling',
+    title: 'E-Commerce Order Panel, Courier & Fraud Integration',
     summary:
-      'Typed REST API routes, strict request validation, and clean database schemas ready for Mongoose/MongoDB or future relational engines.',
+      'Manage products, inventory, orders, courier dispatch, and return-risk verification from one clean administrative dashboard.',
     points: [
-      'Zod input validation & NoSQL injection guards',
-      'Sliding-window rate limiting & error sanitization',
-      'Modular repository boundaries for easy evolution',
+      'One-click Steadfast, Pathao, RedX & Paperfly courier booking',
+      'Integrated COD order-risk & return-ratio indicators',
+      'Optional AI Voice Calling & WhatsApp order confirmation sync',
     ],
   },
   {
     icon: ShieldCheck,
-    title: 'Portals, Auth & Access Control',
+    title: 'Custom Portals, Role Security & Scalable APIs',
     summary:
-      'Role-separated customer portals and internal administrative workspaces built around server-verified sessions and least-privilege rules.',
+      'Need more than a storefront? We engineer role-protected client portals, SaaS dashboards, booking systems, and hardened Node.js / MongoDB backends.',
     points: [
-      'Isolated public, client, and admin route boundaries',
-      'Password hashing & server-side JWT verification',
-      'Ready for future Firebase Auth or SSO migration',
-    ],
-  },
-  {
-    icon: Layers,
-    title: 'Modular CMS & Multi-Division Scaling',
-    summary:
-      'Content structures built so business teams can manage services, products, pricing, articles, and SEO settings without code rewrites.',
-    points: [
-      'Structured draft vs published content workflows',
-      'Centralized site settings & JSON-LD schema control',
-      'Extensible data contracts across all divisions',
+      'Separate public site, client workspace & admin access controls',
+      'Server-validated APIs, rate limiting & encrypted credentials',
+      'Modular codebase you own and can expand anytime',
     ],
   },
 ];
@@ -82,37 +92,75 @@ export default async function SoftwareEngineeringPage() {
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-sky-200 light:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Divisions & Services</span>
+              <span>All Services</span>
             </Link>
 
-            <div className="max-w-3xl space-y-4">
-              <p className="text-xs font-medium text-[#38bdf8] light:text-sky-300 tracking-wide">
-                Division 02 · Software & Web Engineering
-              </p>
-              <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
-                Full-stack software and web platforms engineered for long-term
-                reliability.
-              </h1>
-              <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
-                UWebBox builds custom Next.js web ecosystems, typed API
-                backends, client portals, and internal management systems with a
-                focus on maintainable architecture, security, and clear
-                documentation.
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
+                  Next.js Websites · E-Commerce · Custom Web Platforms
+                </p>
+                <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
+                  Modern Next.js websites built to convert ad traffic into confirmed orders.
+                </h1>
+                <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
+                  Get a high-speed Next.js storefront or corporate platform engineered with technical SEO, custom admin controls, automated courier APIs, and complimentary Meta Pixel + Server-Side CAPI setup included for every website client.
+                </p>
+                <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <a
+                    href="#inquiry"
+                    className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold"
+                  >
+                    <CalendarCheck className="w-4 h-4" />
+                    <span>Start 7-Day Free Trial</span>
+                  </a>
+                  <Link
+                    href="/software"
+                    className="inline-flex items-center gap-2 h-12 px-5 rounded-xl light:rounded-lg border border-slate-400/25 light:border-white/30 text-sm font-semibold text-[#f8fafc] light:text-white hover:bg-white/10"
+                  >
+                    <Layers className="w-4 h-4" />
+                    <span>Explore Software Demos</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 uwb-surface rounded-2xl light:!bg-[#071F3A]/90 light:!border-white/15 light:!shadow-none p-6 space-y-3.5">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8] light:text-sky-300">
+                  <Globe className="w-4 h-4" />
+                  <span>Exclusive Website Client Package</span>
+                </div>
+                <ul className="space-y-2.5 text-sm text-slate-200">
+                  {[
+                    'Next.js 15 & React 19 SSR/ISR ultra-fast frontend',
+                    'Complimentary Meta Pixel + Server-Side CAPI setup',
+                    'Responsive mobile checkout & instant WhatsApp/Call actions',
+                    'Courier Delivery API & Order-Risk panel ready',
+                    'Full domain, SSL, SEO sitemap & admin training',
+                  ].map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#38bdf8] light:text-sky-300 shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
         <section className="py-16 lg:py-20">
           <div className="max-w-[1200px] mx-auto px-6 space-y-12">
-            <DraftNotice
-              label="Draft Service Scope"
-              title="Custom technical scoping active — standardized packages TBD"
-              description="Final commercial packages and fixed rate cards are intentionally deferred. Share your technical requirements below for an honest architecture and delivery scope."
-            />
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
+                Modern Next.js Engineering
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f8fafc] light:text-[#07192D] tracking-tight">
+                What you get with a UWebBox Next.js website.
+              </h2>
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {CAPABILITY_TRACKS.map((track) => {
+              {MODERN_NEXTJS_SERVICES.map((track) => {
                 const Icon = track.icon;
                 return (
                   <article
@@ -120,9 +168,9 @@ export default async function SoftwareEngineeringPage() {
                     className="uwb-surface rounded-2xl p-7 space-y-4"
                   >
                     <Icon className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]" />
-                    <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
+                    <h3 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
                       {track.title}
-                    </h2>
+                    </h3>
                     <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
                       {track.summary}
                     </p>
@@ -144,23 +192,20 @@ export default async function SoftwareEngineeringPage() {
               })}
             </div>
 
-            {/* Cross-Division Link Strip */}
             <div className="uwb-surface rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="font-display text-base font-semibold text-[#f8fafc] light:text-[#07192D]">
-                  Need commerce telemetry or courier risk tooling alongside your
-                  storefront?
+                  Want Fraud Tracking or AI Voice Calling alongside your website?
                 </p>
                 <p className="text-sm text-[#94a3b8] light:text-slate-600">
-                  Explore Division 03 (Commerce Intelligence) and our
-                  interactive fictional Fraud Checker demo.
+                  Every UWebBox website connects seamlessly with our Fraud Tracking, Courier API, and AI Automation modules.
                 </p>
               </div>
               <Link
-                href="/services/commerce-intelligence"
+                href="/services/fraud-tracking"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] whitespace-nowrap shrink-0 transition-colors"
               >
-                <span>Open Commerce Intelligence</span>
+                <span>View Fraud &amp; Courier Protection</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -175,8 +220,8 @@ export default async function SoftwareEngineeringPage() {
             <ContactBriefForm
               services={services}
               settings={settings}
-              defaultService="Software & Web Engineering"
-              heading="Scope your custom web application or backend architecture."
+              defaultService="UWebBox Website & Software Ecosystem"
+              heading="Start your 7-day free trial or request a Next.js website quote."
             />
           </div>
         </section>

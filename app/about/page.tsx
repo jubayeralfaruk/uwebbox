@@ -9,7 +9,6 @@ import {
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import DraftNotice from '@/components/DraftNotice';
 
 export const revalidate = 300;
 
@@ -78,17 +77,6 @@ export default async function AboutPage() {
                 </div>
               </dl>
             </div>
-          </div>
-        </section>
-
-        {/* Honest Stage Transparency */}
-        <section className="pt-12">
-          <div className="max-w-[1200px] mx-auto px-6">
-            <DraftNotice
-              label="Transparent Company Information"
-              title="No inflated metrics, unverified partnerships, or synthetic testimonials"
-              description="UWebBox publishes verified capabilities, live browser tools, and clearly marked draft structures while commercial packages, client case studies, and future subscription products are being finalized."
-            />
           </div>
         </section>
 

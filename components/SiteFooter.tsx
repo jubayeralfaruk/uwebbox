@@ -61,10 +61,10 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
             </div>
           </div>
 
-          {/* Business Divisions */}
+          {/* Services */}
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-xs font-semibold text-white tracking-wide">
-              Divisions
+              Services
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
@@ -72,15 +72,7 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                   href="/services"
                   className="hover:text-white transition-colors"
                 >
-                  Services Overview
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ai-automation"
-                  className="hover:text-white transition-colors"
-                >
-                  AI & Business Automation
+                  All Services
                 </Link>
               </li>
               <li>
@@ -88,45 +80,61 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                   href="/services/software-engineering"
                   className="hover:text-white transition-colors"
                 >
-                  Software & Web Engineering
+                  Next.js Websites (Pixel &amp; CAPI)
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services/commerce-intelligence"
+                  href="/services/ai-automation"
                   className="hover:text-white transition-colors"
                 >
-                  Commerce Intelligence
+                  Meta &amp; WhatsApp Automation
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/developers"
+                  href="/services/ai-calling"
                   className="hover:text-white transition-colors"
                 >
-                  Developer Resources
+                  AI Voice Calling
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/fraud-tracking"
+                  className="hover:text-white transition-colors"
+                >
+                  Fraud Tracking &amp; Courier API
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Products & Platforms */}
+          {/* Software & Demos */}
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-xs font-semibold text-white tracking-wide">
-              Products & Workspace
+              Software &amp; Demos
             </h2>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  href="/software"
+                  className="hover:text-white transition-colors"
+                >
+                  Software Ecosystem Hub
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/products"
                   className="hover:text-white transition-colors"
                 >
-                  Products Overview
+                  All Products
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/products/eye-chart"
+                  href="/eye-chart"
                   className="hover:text-white transition-colors"
                 >
                   Clinical Digital Eye Chart
@@ -134,26 +142,18 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href="/products/3d-studio"
+                  href="/software/3d-animation"
                   className="hover:text-white transition-colors"
                 >
-                  Open Source 3D Studio
+                  3D Animation Studio
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/ai-lab"
+                  href="/software/ar-vr-environment"
                   className="hover:text-white transition-colors"
                 >
-                  AI Lab (Architecture Preview)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portal"
-                  className="hover:text-white transition-colors"
-                >
-                  Client Portal
+                  AR/VR Environment
                 </Link>
               </li>
               {subdomainUrl && (
@@ -188,26 +188,18 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href="/work"
+                  href="/developers"
                   className="hover:text-white transition-colors"
                 >
-                  Portfolio
+                  Developers
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/pricing"
+                  href="/portal"
                   className="hover:text-white transition-colors"
                 >
-                  Pricing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/insights"
-                  className="hover:text-white transition-colors"
-                >
-                  Insights
+                  Client Portal
                 </Link>
               </li>
               <li>
@@ -215,7 +207,7 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                   href="/contact"
                   className="hover:text-white transition-colors"
                 >
-                  Contact
+                  Start 7-Day Free Trial
                 </Link>
               </li>
             </ul>

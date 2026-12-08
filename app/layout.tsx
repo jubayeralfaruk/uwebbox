@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { getSiteSettings } from '@/lib/server/mongodb';
@@ -9,6 +10,7 @@ import {
   serializeSafeJsonLd,
 } from '@/lib/site-settings';
 import AmbientBackground from '@/components/AmbientBackground';
+import MetaPixel from '@/components/MetaPixel';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import './globals.css';
 
@@ -138,6 +140,9 @@ export default async function RootLayout({
         className="font-sans bg-[#070b14] text-[#f8fafc] antialiased selection:bg-[#38bdf8]/30 selection:text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D] light:selection:bg-[#0C335A] light:selection:text-white"
       >
         <ThemeProvider>
+          <Suspense fallback={null}>
+            <MetaPixel pixelId={settings.metaPixelId} />
+          </Suspense>
           <div className="light:hidden">
             <AmbientBackground />
           </div>

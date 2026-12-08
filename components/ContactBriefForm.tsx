@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Lock, Mail, MapPin, Phone } from 'lucide-react';
+import { CalendarCheck, CheckCircle2, Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import type { UWebBoxService } from '@/lib/catalog-seed';
 import type { SiteSettings } from '@/lib/site-settings';
+import { trackPixelEvent } from '@/components/MetaPixel';
 
 interface ContactBriefFormProps {
   services: UWebBoxService[];
@@ -17,9 +18,10 @@ export default function ContactBriefForm({
   services,
   settings,
   defaultService,
-  heading = 'Discuss your software, automation, or product requirements.',
-  subheading = 'Share your technical goals, timeline, or integration questions. Our engineering desk reviews every brief directly and responds with a structured next step.',
+  heading = 'Start your 7-day free trial or book a consultation.',
+  subheading = 'Get started right away with a 7-day free trial of our software ecosystem or automation modules—continue on a paid plan after 7 days only when you are satisfied.',
 }: ContactBriefFormProps) {
+  const [requestType, setRequestType] = useState<'Start 7-Day Free Trial' | 'Book Consultation / Serial' | 'Custom Package Quote'>('Start 7-Day Free Trial');
   const [inqName, setInqName] = useState('');
   const [inqEmail, setInqEmail] = useState('');
   const [inqPhone, setInqPhone] = useState('');
@@ -66,7 +68,7 @@ export default function ContactBriefForm({
           email: inqEmail.trim(),
           phone: inqPhone.trim(),
           company: inqCompany.trim(),
-          serviceInterest: inqService,
+          serviceInterest: `${requestType} — ${inqService}`,
           message: inqMessage.trim(),
         }),
       });
@@ -75,8 +77,21 @@ export default function ContactBriefForm({
         setInqError(data.error || 'Could not submit inquiry.');
         return;
       }
+      trackPixelEvent('Lead', {
+        content_name: inqService,
+        content_category: requestType,
+      });
+      if (requestType === 'Start 7-Day Free Trial') {
+        trackPixelEvent('StartTrial', {
+          content_name: inqService,
+        });
+      } else if (requestType === 'Book Consultation / Serial') {
+        trackPixelEvent('Schedule', {
+          content_name: inqService,
+        });
+      }
       setInqSuccess(
-        `Thank you, ${inqName.trim()}. Your project brief for "${inqService}" has been recorded securely.`
+        `Thank you, ${inqName.trim()}. Your "${requestType}" request for "${inqService}" is confirmed—our team will reach out shortly.`
       );
       setInqName('');
       setInqEmail('');
@@ -95,7 +110,7 @@ export default function ContactBriefForm({
       <div className="lg:col-span-5 space-y-6">
         <div className="space-y-3">
           <p className="text-xs font-semibold tracking-wide text-[#38bdf8] light:text-[#0C335A]">
-            Engineering Inquiry Desk
+            7-Day Free Trial · Consultation · Package Desk
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-[#f8fafc] light:text-[#07192D] [text-wrap:balance]">
             {heading}
@@ -131,8 +146,8 @@ export default function ContactBriefForm({
             <span>{settings.locationLine}</span>
           </div>
           <div className="flex items-center gap-3">
-            <Lock className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
-            <span>Server-validated intake with rate-limiting protection</span>
+            <CalendarCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
+            <span>7-day free trial activation — switch to a paid package after 7 days</span>
           </div>
         </div>
       </div>
@@ -142,6 +157,37 @@ export default function ContactBriefForm({
         noValidate
         className="lg:col-span-7 uwb-surface rounded-[20px] light:rounded-2xl p-6 sm:p-8 space-y-5"
       >
+        <div className="space-y-2">
+          <span className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700">
+            Select Request Type
+          </span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {(
+              [
+                'Start 7-Day Free Trial',
+                'Book Consultation / Serial',
+                'Custom Package Quote',
+              ] as const
+            ).map((mode) => {
+              const active = requestType === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setRequestType(mode)}
+                  className={`px-3 py-2.5 rounded-xl light:rounded-lg text-xs font-semibold border transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+                    active
+                      ? 'bg-[#38bdf8]/15 border-[#38bdf8]/50 text-[#f8fafc] light:bg-[#0C335A] light:border-[#0C335A] light:text-white'
+                      : 'border-slate-400/20 text-[#94a3b8] hover:text-[#f8fafc] light:border-slate-200 light:bg-slate-50 light:text-slate-700 light:hover:bg-slate-100'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>{mode}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
@@ -220,7 +266,7 @@ export default function ContactBriefForm({
             htmlFor="contact-service"
             className="block text-xs font-medium text-[#cbd5e1] light:text-slate-700 mb-1.5"
           >
-            Division, Service, or Product Area
+            Software or Service You Need
           </label>
           <select
             id="contact-service"
@@ -228,20 +274,23 @@ export default function ContactBriefForm({
             onChange={(e) => setInqService(e.target.value)}
             className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
           >
-            <option value="AI & Business Automation" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              AI & Business Automation
+            <option value="UWebBox Website & Software Ecosystem" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
+              UWebBox Website &amp; Software Ecosystem (Includes Pixel &amp; CAPI)
             </option>
-            <option value="Software & Web Engineering" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Software & Web Engineering
+            <option value="Meta Comment, Messenger & WhatsApp Automation" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
+              Meta Comment, Messenger &amp; WhatsApp Automation
             </option>
-            <option value="Commerce Intelligence" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Commerce Intelligence
+            <option value="AI Voice Calling & Order Confirmation" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
+              AI Voice Calling &amp; Order Confirmation
             </option>
-            <option value="Digital Products" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Digital Products
+            <option value="Fraud Tracking & Courier Delivery API" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
+              Fraud Tracking &amp; Courier Delivery API
             </option>
-            <option value="Developer Resources & Open Source" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
-              Developer Resources & Open Source
+            <option value="Clinical Digital Eye Chart" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
+              Clinical Digital Eye Chart Software
+            </option>
+            <option value="3D Animation & AR/VR Showcase" className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
+              3D Animation &amp; AR/VR Showcase
             </option>
             {services.map((srv) => (
               <option key={srv.id} value={srv.title} className="bg-[#0f172a] text-[#f8fafc] light:bg-white light:text-[#07192D]">
@@ -290,7 +339,7 @@ export default function ContactBriefForm({
           disabled={inqLoading}
           className="inline-flex items-center justify-center gap-2 h-12 light:h-11 px-6 rounded-xl light:rounded-lg uwb-btn-primary text-sm whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
         >
-          {inqLoading ? 'Submitting...' : 'Submit Technical Brief'}
+          {inqLoading ? 'Submitting...' : requestType}
         </button>
       </form>
     </div>

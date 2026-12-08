@@ -34,6 +34,7 @@ export interface SiteSettings {
   locationLine: string;
   openSource3dUrl: string;
   openSource3dLabel: string;
+  metaPixelId?: string;
   socials: {
     facebook: string;
     instagram: string;
@@ -55,18 +56,19 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandName: 'UWebBox',
   legalBrandName: 'UWebBoxx',
   tagline: 'Software Engineering, AI Business Automation & Digital Products',
-  heroEyebrow: 'UWebBox · Software, AI Systems & Technology Ecosystem',
-  heroHeadline: 'Engineering modular software, automation systems, and digital products.',
+  heroEyebrow: 'UWebBox · Modern Software, Websites & Business Automation',
+  heroHeadline: 'High-speed Next.js websites, AI automation, and business software.',
   heroSubheadline:
-    'UWebBox develops full-stack web platforms, structured business automation workflows, commerce intelligence tools, standalone software products, and open-source developer resources.',
-  heroPrimaryCta: 'Start a Technical Brief',
-  heroSecondaryCta: 'Explore Divisions',
+    'We build conversion-ready websites with built-in tracking & courier integration, automate Facebook comments, Messenger, WhatsApp & voice calls, and deliver specialized digital software.',
+  heroPrimaryCta: 'Start 7-Day Free Trial',
+  heroSecondaryCta: 'Explore Software',
   supportEmail: PRIMARY_SUPPORT_EMAIL,
   secondaryEmail: ALTERNATE_CONTACT_EMAIL,
-  phoneDisplay: 'Direct Engineering Desk · Remote & International',
+  phoneDisplay: 'Direct Engineering & Sales Desk · Remote & International',
   locationLine: 'Dhaka, Bangladesh · Serving Worldwide',
   openSource3dUrl: '',
-  openSource3dLabel: 'Open Source 3D Studio',
+  openSource3dLabel: '3D Animation & Showcase Studio',
+  metaPixelId: '',
   socials: {
     facebook: '',
     instagram: '',
@@ -320,6 +322,7 @@ export const SiteSettingsUpdateSchema = z.object({
   locationLine: z.string().trim().min(3).max(120).optional(),
   openSource3dUrl: optionalHttpUrlSchema.optional(),
   openSource3dLabel: z.string().trim().min(3).max(80).optional(),
+  metaPixelId: z.string().trim().regex(/^(\d{6,25})?$/).optional(),
   socials: z
     .object({
       facebook: optionalHttpUrlSchema,
