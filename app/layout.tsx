@@ -15,6 +15,7 @@ import AmbientBackground from '@/components/AmbientBackground';
 import FloatingContactWidget from '@/components/FloatingContactWidget';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import MetaPixel from '@/components/MetaPixel';
+import RouteProgressBar from '@/components/RouteProgressBar';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import './globals.css';
 
@@ -151,6 +152,7 @@ export default async function RootLayout({
       >
         <ThemeProvider>
           <Suspense fallback={null}>
+            <RouteProgressBar />
             <MetaPixel pixelId={settings.metaPixelId} />
             <GoogleAnalytics measurementId={settings.gaMeasurementId} />
           </Suspense>
