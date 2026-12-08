@@ -1,5 +1,12 @@
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 import type MongooseType from 'mongoose';
+import {
+  cloneDefaultCmsContent,
+  type CmsContent,
+  type CmsContentUpdateInput,
+} from '../cms-content';
 import {
   CATEGORY_LABELS,
   INITIAL_UWEBBOX_SERVICES,
@@ -46,6 +53,7 @@ interface MongoModelsBundle {
   ServiceModel: MongooseType.Model<any>;
   InquiryModel: MongooseType.Model<any>;
   SiteSettingsModel: MongooseType.Model<any>;
+  CmsContentModel: MongooseType.Model<any>;
 }
 
 interface MemoryStore {
@@ -53,6 +61,7 @@ interface MemoryStore {
   services: UWebBoxService[];
   inquiries: StoredInquiry[];
   siteSettings: SiteSettings;
+  cmsContent: CmsContent;
 }
 
 const globalForUWebBox = globalThis as unknown as {
@@ -73,12 +82,53 @@ function cloneDefaultSettings(): SiteSettings {
   };
 }
 
+function isNodeTestRun(): boolean {
+  return (
+    process.env.NODE_ENV === 'test' ||
+    process.execArgv.some((arg) => arg === '--test' || arg.startsWith('--test'))
+  );
+}
+
+const LOCAL_DATA_DIR = path.join(process.cwd(), '.data');
+const LOCAL_CMS_FILE = path.join(LOCAL_DATA_DIR, 'cms-store.json');
+const LOCAL_SETTINGS_FILE = path.join(LOCAL_DATA_DIR, 'site-settings.json');
+
+function readLocalJson<T>(filePath: string): T | null {
+  if (isNodeTestRun()) return null;
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalJson(filePath: string, data: unknown): void {
+  if (isNodeTestRun()) return;
+  try {
+    if (!fs.existsSync(LOCAL_DATA_DIR)) {
+      fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf8');
+  } catch {
+    // Ignore read-only filesystem environments (e.g. serverless without MongoDB)
+  }
+}
+
 function getMemoryStore(): MemoryStore {
   if (!globalForUWebBox.__uwebboxMemoryStore) {
+    const diskSettings = readLocalJson<SiteSettings>(LOCAL_SETTINGS_FILE);
+    const diskCms = readLocalJson<CmsContent>(LOCAL_CMS_FILE);
     globalForUWebBox.__uwebboxMemoryStore = {
       users: [],
       services: INITIAL_UWEBBOX_SERVICES.map((s) => ({ ...s })),
-      siteSettings: cloneDefaultSettings(),
+      siteSettings: diskSettings
+        ? { ...cloneDefaultSettings(), ...diskSettings }
+        : cloneDefaultSettings(),
+      cmsContent: diskCms
+        ? { ...cloneDefaultCmsContent(), ...diskCms }
+        : cloneDefaultCmsContent(),
       inquiries: [
         {
           id: 'inq-seed-1',
@@ -198,6 +248,7 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
             locationLine: { type: String, required: true },
             openSource3dUrl: { type: String, default: '' },
             openSource3dLabel: { type: String, required: true },
+            metaPixelId: { type: String, default: '' },
             socials: {
               facebook: { type: String, default: '' },
               instagram: { type: String, default: '' },
@@ -223,6 +274,14 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
           { timestamps: true }
         );
 
+        const CmsContentSchema = new Schema(
+          {
+            key: { type: String, required: true, unique: true, default: 'primary' },
+            payload: { type: Schema.Types.Mixed, required: true },
+          },
+          { timestamps: true }
+        );
+
         const UserModel =
           mongoose.models.UWebBoxUser ||
           mongoose.model('UWebBoxUser', UserSchema);
@@ -235,6 +294,9 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
         const SiteSettingsModel =
           mongoose.models.UWebBoxSiteSettings ||
           mongoose.model('UWebBoxSiteSettings', SiteSettingsSchema);
+        const CmsContentModel =
+          mongoose.models.UWebBoxCmsContent ||
+          mongoose.model('UWebBoxCmsContent', CmsContentSchema);
 
         return {
           mongoose,
@@ -242,6 +304,7 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
           ServiceModel,
           InquiryModel,
           SiteSettingsModel,
+          CmsContentModel,
         };
       })().catch(() => {
         globalForUWebBox.__uwebboxMongoBundlePromise = undefined;
@@ -665,6 +728,9 @@ function mergeSiteSettings(
     ...(patch.openSource3dLabel !== undefined
       ? { openSource3dLabel: patch.openSource3dLabel }
       : {}),
+    ...(patch.metaPixelId !== undefined
+      ? { metaPixelId: patch.metaPixelId }
+      : {}),
     socials: patch.socials
       ? {
           facebook: normalizeOptionalExternalUrl(patch.socials.facebook),
@@ -715,6 +781,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       locationLine: doc.locationLine || defaults.locationLine,
       openSource3dUrl: normalizeOptionalExternalUrl(doc.openSource3dUrl),
       openSource3dLabel: doc.openSource3dLabel || defaults.openSource3dLabel,
+      metaPixelId: typeof doc.metaPixelId === 'string' ? doc.metaPixelId : defaults.metaPixelId || '',
       socials: {
         facebook: normalizeOptionalExternalUrl(doc.socials?.facebook),
         instagram: normalizeOptionalExternalUrl(doc.socials?.instagram),
@@ -769,6 +836,102 @@ export async function updateSiteSettings(
   }
 
   getMemoryStore().siteSettings = next;
+  writeLocalJson(LOCAL_SETTINGS_FILE, next);
+  return next;
+}
+
+// ---------- Dynamic Page & Section CMS Repository ----------
+
+function mergeCmsContent(
+  base: CmsContent,
+  patch: CmsContentUpdateInput
+): CmsContent {
+  return {
+    ...base,
+    ...(patch.home !== undefined ? { home: patch.home } : {}),
+    ...(patch.softwareHub !== undefined ? { softwareHub: patch.softwareHub } : {}),
+    ...(patch.productsPage !== undefined
+      ? { productsPage: patch.productsPage }
+      : {}),
+    ...(patch.products !== undefined ? { products: patch.products } : {}),
+    ...(patch.servicesPage !== undefined
+      ? { servicesPage: patch.servicesPage }
+      : {}),
+    ...(patch.servicePackages !== undefined
+      ? { servicePackages: patch.servicePackages }
+      : {}),
+    ...(patch.coreServices !== undefined
+      ? { coreServices: patch.coreServices }
+      : {}),
+    ...(patch.aboutPage !== undefined ? { aboutPage: patch.aboutPage } : {}),
+    ...(patch.contactPage !== undefined
+      ? { contactPage: patch.contactPage }
+      : {}),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export async function getCmsContent(): Promise<CmsContent> {
+  const defaults = cloneDefaultCmsContent();
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { CmsContentModel } = bundle;
+    const doc: any = await CmsContentModel.findOne({ key: 'primary' }).lean();
+    if (!doc || !doc.payload) {
+      await CmsContentModel.create({ key: 'primary', payload: defaults });
+      return defaults;
+    }
+    const p = doc.payload as Partial<CmsContent>;
+    return {
+      home: p.home ? { ...defaults.home, ...p.home } : defaults.home,
+      softwareHub: p.softwareHub
+        ? { ...defaults.softwareHub, ...p.softwareHub }
+        : defaults.softwareHub,
+      productsPage: p.productsPage
+        ? { ...defaults.productsPage, ...p.productsPage }
+        : defaults.productsPage,
+      products: Array.isArray(p.products) ? p.products : defaults.products,
+      servicesPage: p.servicesPage
+        ? { ...defaults.servicesPage, ...p.servicesPage }
+        : defaults.servicesPage,
+      servicePackages: Array.isArray(p.servicePackages)
+        ? p.servicePackages
+        : defaults.servicePackages,
+      coreServices: Array.isArray(p.coreServices)
+        ? p.coreServices
+        : defaults.coreServices,
+      aboutPage: p.aboutPage
+        ? { ...defaults.aboutPage, ...p.aboutPage }
+        : defaults.aboutPage,
+      contactPage: p.contactPage
+        ? { ...defaults.contactPage, ...p.contactPage }
+        : defaults.contactPage,
+      updatedAt: p.updatedAt || defaults.updatedAt,
+    };
+  }
+
+  return getMemoryStore().cmsContent;
+}
+
+export async function updateCmsContent(
+  patch: CmsContentUpdateInput
+): Promise<CmsContent> {
+  const current = await getCmsContent();
+  const next = mergeCmsContent(current, patch);
+
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { CmsContentModel } = bundle;
+    await CmsContentModel.findOneAndUpdate(
+      { key: 'primary' },
+      { $set: { key: 'primary', payload: next } },
+      { upsert: true, new: true }
+    );
+    return next;
+  }
+
+  getMemoryStore().cmsContent = next;
+  writeLocalJson(LOCAL_CMS_FILE, next);
   return next;
 }
 

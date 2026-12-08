@@ -17,6 +17,8 @@ interface ContactBriefFormProps {
   defaultService?: string;
   heading?: string;
   subheading?: string;
+  additionalPhones?: string[];
+  dynamicOptions?: string[];
 }
 
 export default function ContactBriefForm({
@@ -25,6 +27,8 @@ export default function ContactBriefForm({
   defaultService,
   heading = 'Start your 7-day free trial or book a consultation.',
   subheading = 'Get started right away with a 7-day free trial of our software ecosystem or automation modules—continue on a paid plan after 7 days only when you are satisfied.',
+  additionalPhones = [],
+  dynamicOptions = [],
 }: ContactBriefFormProps) {
   const [requestType, setRequestType] = useState<'Start 7-Day Free Trial' | 'Book Consultation / Serial' | 'Custom Package Quote'>('Start 7-Day Free Trial');
   const [inqName, setInqName] = useState('');
@@ -148,6 +152,12 @@ export default function ContactBriefForm({
             <Phone className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
             <span>{settings.phoneDisplay}</span>
           </div>
+          {additionalPhones.map((ph) => (
+            <div key={ph} className="flex items-center gap-3">
+              <Phone className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
+              <span>{ph}</span>
+            </div>
+          ))}
           <div className="flex items-center gap-3">
             <MapPin className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
             <span>{settings.locationLine}</span>
@@ -294,6 +304,7 @@ export default function ContactBriefForm({
             {Array.from(
               new Set([
                 ...UWEBBOX_TRIAL_SERVICE_OPTIONS,
+                ...dynamicOptions,
                 ...services.map((srv) => srv.title),
               ])
             ).map((optTitle) => (

@@ -66,8 +66,31 @@ export default function FreeTrialBanner({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
+  const [dynamicOptions, setDynamicOptions] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (!open || dynamicOptions.length > 0) return;
+    let active = true;
+    fetch('/api/cms')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data?.cms) return;
+        const titles: string[] = [
+          ...(data.cms.products || []).map((p: { name: string }) => p.name),
+          ...(data.cms.coreServices || []).map((s: { title: string }) => s.title),
+        ];
+        setDynamicOptions(titles);
+      })
+      .catch(() => {
+        // fallback to default options
+      });
+    return () => {
+      active = false;
+    };
+  }, [open, dynamicOptions.length]);
+
   const serviceOptions = Array.from(
-    new Set([matchedDefault, ...UWEBBOX_TRIAL_SERVICE_OPTIONS])
+    new Set([matchedDefault, ...UWEBBOX_TRIAL_SERVICE_OPTIONS, ...dynamicOptions])
   );
 
   async function handleTrialSubmit(e: FormEvent) {

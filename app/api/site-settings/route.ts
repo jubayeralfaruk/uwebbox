@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { hasNoSqlOperators } from '@/lib/security';
 import { SiteSettingsUpdateSchema } from '@/lib/site-settings';
 import {
@@ -53,5 +54,6 @@ export async function PATCH(req: NextRequest) {
   }
 
   const settings = await updateSiteSettings(parsed.data);
+  revalidatePath('/', 'layout');
   return NextResponse.json({ settings });
 }

@@ -1,24 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Box,
-  CalendarCheck,
-  Eye,
-  Globe,
-  Sparkles,
-} from 'lucide-react';
-import { getSiteSettings } from '@/lib/server/mongodb';
-import { FUTURE_PRODUCT_RECORDS } from '@/lib/ecosystem-catalog';
+import { ArrowRight, ArrowUpRight, CalendarCheck } from 'lucide-react';
+import { getCmsContent, getSiteSettings } from '@/lib/server/mongodb';
 import {
   buildPageMetadata,
   normalizeOptionalExternalUrl,
 } from '@/lib/site-settings';
+import CmsIcon from '@/components/CmsIcon';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
+import FreeTrialBanner from '@/components/FreeTrialBanner';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/products',
@@ -27,19 +20,13 @@ export const metadata: Metadata = buildPageMetadata({
     'Explore UWebBox software platforms and live demos: Business & E-Commerce Website Ecosystem, Clinical Digital Eye Chart, 3D Animation Studio, and AR/VR Showrooms.',
 });
 
-function ProductIcon({ slug }: { slug: string }) {
-  if (slug === 'software')
-    return <Globe className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]" />;
-  if (slug === 'eye-chart')
-    return <Eye className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]" />;
-  if (slug === '3d-animation')
-    return <Box className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]" />;
-  return <Sparkles className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]" />;
-}
-
 export default async function ProductsOverviewPage() {
-  const settings = await getSiteSettings();
+  const [settings, cms] = await Promise.all([
+    getSiteSettings(),
+    getCmsContent(),
+  ]);
   const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
+  const visibleProducts = cms.products.filter((p) => p.visible);
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
@@ -50,45 +37,57 @@ export default async function ProductsOverviewPage() {
           <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-4 max-w-3xl">
               <p className="text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
-                Ready-to-Use Software Products · 7-Day Free Trial Available
+                {cms.productsPage.eyebrow}
               </p>
               <h1 className="font-display text-[clamp(2.1rem,3.6vw,3.2rem)] font-bold tracking-tight text-[#f8fafc] light:text-[#07192D] leading-[1.08] [text-wrap:balance]">
-                Standalone software platforms and browser tools built by UWebBox.
+                {cms.productsPage.headline}
               </h1>
               <p className="text-base text-[#94a3b8] light:text-slate-600 leading-relaxed max-w-2xl">
-                Unlike custom consulting services, these are ready-built UWebBox software products you can start on a 7-day free trial or test directly in your browser.
+                {cms.productsPage.subheadline}
               </p>
             </div>
 
-            <Link
-              href="/contact"
+            <a
+              href="#book-demo"
               className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg text-sm font-semibold whitespace-nowrap w-fit shrink-0"
             >
               <CalendarCheck className="w-4 h-4" />
               <span>Start 7-Day Free Trial</span>
-            </Link>
+            </a>
           </div>
         </section>
 
         <section className="py-14 lg:py-18">
           <div className="max-w-[1200px] mx-auto px-6 space-y-8">
-            {FUTURE_PRODUCT_RECORDS.map((product, index) => {
-              const isPrimarySoftware = index === 0;
+            {visibleProducts.map((product, index) => {
+              const highlight = product.isPrimaryHighlight || index === 0;
               return (
                 <article
                   key={product.id}
                   className={`uwb-surface rounded-2xl p-7 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start ${
-                    isPrimarySoftware
+                    highlight
                       ? 'ring-1 ring-[#38bdf8]/40 light:ring-[#0C335A]/25'
                       : ''
                   }`}
                 >
                   <div className="lg:col-span-7 space-y-4">
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#94a3b8] light:text-slate-500">
-                      <ProductIcon slug={product.slug} />
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#94a3b8] light:text-slate-500">
+                      <CmsIcon
+                        name={product.icon}
+                        className="w-5 h-5 text-[#38bdf8] light:text-[#0C335A]"
+                      />
+                      <span className="font-mono font-semibold text-[#38bdf8] light:text-[#0C335A]">
+                        #{String(index + 1).padStart(2, '0')}
+                      </span>
                       <span className="font-semibold text-[#f8fafc] light:text-[#07192D]">
                         {product.category}
                       </span>
+                      {product.subcategory && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{product.subcategory}</span>
+                        </>
+                      )}
                       <span aria-hidden="true">·</span>
                       <span className="font-semibold text-[#38bdf8] light:text-[#0C335A]">
                         {product.availability}
@@ -135,7 +134,7 @@ export default async function ProductsOverviewPage() {
                       <div className="py-2.5 last:pb-0 flex items-baseline justify-between gap-4">
                         <dt className="text-[#94a3b8] light:text-slate-500">Platform</dt>
                         <dd className="font-medium text-[#f8fafc] light:text-[#07192D] text-right">
-                          {product.platformCompatibility[0]}
+                          {product.platform}
                         </dd>
                       </div>
                     </dl>
@@ -145,13 +144,7 @@ export default async function ProductsOverviewPage() {
                         href={product.productHref}
                         className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl light:rounded-lg text-sm font-semibold whitespace-nowrap"
                       >
-                        <span>
-                          {isPrimarySoftware
-                            ? 'Open Software & Demos'
-                            : product.status === 'planned'
-                              ? 'Preview & Book Access'
-                              : 'Open Live Product'}
-                        </span>
+                        <span>{product.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
 
@@ -173,6 +166,12 @@ export default async function ProductsOverviewPage() {
             })}
           </div>
         </section>
+
+        <FreeTrialBanner
+          id="book-demo"
+          defaultService="UWebBox Website & Software Ecosystem"
+          title="Start a 7-day free trial on any UWebBox software product."
+        />
       </main>
 
       <SiteFooter settings={settings} />
