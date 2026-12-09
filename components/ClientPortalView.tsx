@@ -565,9 +565,6 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                             onChange={setPhone}
                             required
                           />
-                          <p className="mt-1 text-[11px] text-[#94a3b8] light:text-slate-500">
-                            Bangladesh (+880) selected by default — enter 01XXXXXXXXX directly or choose your country.
-                          </p>
                         </div>
                       </>
                     )}
@@ -821,9 +818,6 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                     onChange={setPhonePromptInput}
                     required
                   />
-                  <p className="mt-1 text-[11px] text-[#94a3b8] light:text-slate-500">
-                    Bangladesh (+880) selected by default — enter 01XXXXXXXXX directly or choose your country.
-                  </p>
                 </div>
 
                 {error && (
