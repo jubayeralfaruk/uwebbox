@@ -26,6 +26,7 @@ import {
   isFirebaseAuthConfigured,
 } from '@/lib/firebase-client';
 import BrandLogo from './BrandLogo';
+import SmartPhoneInput from './SmartPhoneInput';
 
 interface ClientPortalViewProps {
   settings: SiteSettings;
@@ -58,6 +59,10 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
   const [email, setEmail] = useState(() => readPortalQueryDefaults().email);
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+
+  // Email verification OTP state during registration
+  const [regCodeSent, setRegCodeSent] = useState(false);
+  const [regCode, setRegCode] = useState('');
 
   // Forgot password / SMTP reset state
   const [resetSent, setResetSent] = useState(false);
@@ -110,19 +115,83 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
 
     setLoading(true);
     try {
-      // When Firebase Web Auth is configured, authenticate via Firebase first & sync to MongoDB
+      if (mode === 'register') {
+        if (!regCodeSent) {
+          const sendRes = await fetch('/api/auth/send-verification-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name.trim(),
+              email: email.trim(),
+            }),
+          });
+          const sendData = await sendRes.json();
+          if (!sendRes.ok) {
+            setError(sendData.error || 'Could not send verification code.');
+            return;
+          }
+          if (sendData.codeRequired) {
+            setRegCodeSent(true);
+            setInfoMsg(
+              sendData.message ||
+                `A 6-digit verification code has been sent to ${email.trim()}.`
+            );
+            return;
+          }
+        }
+
+        if (regCodeSent && regCode.trim().length < 4) {
+          setError('Please enter the 6-digit verification code sent to your email.');
+          return;
+        }
+
+        const regRes = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            password,
+            ...(regCodeSent ? { verificationCode: regCode.trim() } : {}),
+          }),
+        });
+        const regData = await regRes.json();
+        if (!regRes.ok) {
+          setError(regData.error || 'Registration failed.');
+          return;
+        }
+
+        // Sync account to Firebase Auth in the background when configured
+        if (firebaseReady) {
+          try {
+            await firebaseRegisterWithPassword(name, email, password);
+          } catch {
+            // MongoDB verified account is already created
+          }
+        }
+
+        setToken(regData.token);
+        setUser(regData.user);
+        setClientSession({ token: regData.token, user: regData.user });
+        setNeedsPhone(
+          !regData.user?.phone || regData.user.phone.trim().length < 7
+        );
+        setPassword('');
+        setRegCode('');
+        setRegCodeSent(false);
+        return;
+      }
+
+      // Login flow: When Firebase Web Auth is configured, authenticate via Firebase first & sync to MongoDB
       if (firebaseReady) {
-        const idToken =
-          mode === 'register'
-            ? await firebaseRegisterWithPassword(name, email, password)
-            : await firebaseSignInWithPassword(email, password);
+        const idToken = await firebaseSignInWithPassword(email, password);
 
         const res = await fetch('/api/auth/firebase', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             idToken,
-            phone: mode === 'register' ? phone.trim() : '',
           }),
         });
         const data = await res.json();
@@ -138,23 +207,11 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
         return;
       }
 
-      // Standard MongoDB + bcrypt endpoint when Firebase keys are not yet configured
-      const endpoint =
-        mode === 'register' ? '/api/auth/register' : '/api/auth/login';
-      const payload =
-        mode === 'register'
-          ? {
-              name: name.trim(),
-              email: email.trim(),
-              phone: phone.trim(),
-              password,
-            }
-          : { email: email.trim(), password };
-
-      const res = await fetch(endpoint, {
+      // Standard MongoDB + bcrypt login when Firebase keys are not configured
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -502,15 +559,15 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                           >
                             Phone / WhatsApp Number *
                           </label>
-                          <input
+                          <SmartPhoneInput
                             id="client-phone"
-                            type="tel"
-                            required
                             value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            placeholder="+880 17XX-XXXXXX"
-                            className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm font-mono"
+                            onChange={setPhone}
+                            required
                           />
+                          <p className="mt-1 text-[11px] text-[#94a3b8] light:text-slate-500">
+                            Bangladesh (+880) selected by default — enter 01XXXXXXXXX directly or choose your country.
+                          </p>
                         </div>
                       </>
                     )}
@@ -555,6 +612,41 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                       />
                     </div>
 
+                    {mode === 'register' && regCodeSent && (
+                      <div className="rounded-xl p-4 bg-[#38bdf8]/10 border border-[#38bdf8]/25 light:bg-sky-50 light:border-sky-200 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <label
+                            htmlFor="client-reg-code"
+                            className="block text-xs font-semibold text-[#f8fafc] light:text-[#07192D]"
+                          >
+                            6-Digit Email Verification Code *
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setRegCodeSent(false);
+                              setRegCode('');
+                              setInfoMsg(null);
+                            }}
+                            className="text-[11px] text-[#38bdf8] light:text-[#0C335A] underline cursor-pointer"
+                          >
+                            Change / Resend
+                          </button>
+                        </div>
+                        <input
+                          id="client-reg-code"
+                          type="text"
+                          inputMode="numeric"
+                          required
+                          maxLength={12}
+                          value={regCode}
+                          onChange={(e) => setRegCode(e.target.value)}
+                          placeholder="Enter 6-digit code from your inbox"
+                          className="w-full h-11 px-3.5 rounded-lg uwb-input text-sm font-mono tracking-widest"
+                        />
+                      </div>
+                    )}
+
                     {infoMsg && (
                       <p className="text-sm text-[#34d399] light:text-emerald-700 font-medium">
                         {infoMsg}
@@ -577,7 +669,9 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                       {loading
                         ? 'Verifying...'
                         : mode === 'register'
-                          ? 'Create Client Account'
+                          ? regCodeSent
+                            ? 'Verify Code & Create Account'
+                            : 'Send Verification Code & Continue'
                           : 'Sign In to Client Portal'}
                     </button>
                   </form>
@@ -721,15 +815,15 @@ export default function ClientPortalView({ settings }: ClientPortalViewProps) {
                   >
                     Phone / WhatsApp Number *
                   </label>
-                  <input
+                  <SmartPhoneInput
                     id="complete-phone"
-                    type="tel"
-                    required
                     value={phonePromptInput}
-                    onChange={(e) => setPhonePromptInput(e.target.value)}
-                    placeholder="+880 17XX-XXXXXX"
-                    className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm font-mono"
+                    onChange={setPhonePromptInput}
+                    required
                   />
+                  <p className="mt-1 text-[11px] text-[#94a3b8] light:text-slate-500">
+                    Bangladesh (+880) selected by default — enter 01XXXXXXXXX directly or choose your country.
+                  </p>
                 </div>
 
                 {error && (

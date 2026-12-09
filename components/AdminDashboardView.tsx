@@ -133,7 +133,6 @@ export default function AdminDashboardView() {
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
 
   // Auth form state
-  const [authName, setAuthName] = useState('UWebBox Admin');
   const [authEmail, setAuthEmail] = useState(PRIMARY_SUPPORT_EMAIL);
   const [authPassword, setAuthPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
@@ -167,7 +166,7 @@ export default function AdminDashboardView() {
         if (active) setStatusInfo(data);
       })
       .catch(() => {
-        if (active) setStatusInfo({ needsAdminSetup: true });
+        if (active) setStatusInfo({ needsAdminSetup: false });
       });
     return () => {
       active = false;
@@ -225,41 +224,25 @@ export default function AdminDashboardView() {
   async function handleAdminAuth(e: FormEvent) {
     e.preventDefault();
     setAuthError(null);
-    if (!statusInfo) return;
 
-    const isClaim = statusInfo.needsAdminSetup;
-    if (isClaim && authName.trim().length < 2) {
-      setAuthError('Please enter an administrator name.');
-      return;
-    }
     if (!authEmail.includes('@')) {
       setAuthError('Please enter a valid admin email.');
       return;
     }
-    if (isClaim && authPassword.length < 10) {
-      setAuthError('First-time setup password must be at least 10 characters.');
-      return;
-    }
-    if (!isClaim && authPassword.length < 1) {
+    if (authPassword.length < 1) {
       setAuthError('Please enter your admin password.');
       return;
     }
 
     setAuthLoading(true);
     try {
-      const endpoint = isClaim ? '/api/auth/admin-setup' : '/api/auth/login';
-      const body = isClaim
-        ? {
-            name: authName.trim(),
-            email: authEmail.trim(),
-            password: authPassword,
-          }
-        : { email: authEmail.trim(), password: authPassword };
-
-      const res = await fetch(endpoint, {
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          email: authEmail.trim(),
+          password: authPassword,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -391,7 +374,6 @@ export default function AdminDashboardView() {
   // LOCKED PRIVATE GATE — NO BACKEND DATA VISIBLE TO UNAUTHENTICATED VISITORS
   // =========================================================================
   if (!token || !adminUser || adminUser.role !== 'admin') {
-    const isClaim = Boolean(statusInfo?.needsAdminSetup);
     return (
       <div className="min-h-screen bg-[#07192D] text-white flex items-center justify-center p-6">
         <div className="w-full max-w-md rounded-2xl bg-[#0b2340] border border-white/15 p-7 sm:p-8 shadow-2xl space-y-6">
@@ -401,31 +383,14 @@ export default function AdminDashboardView() {
               <span>Restricted UWebBox Backend</span>
             </div>
             <h1 className="font-display text-2xl font-bold text-white">
-              {isClaim ? 'Initialize Admin Access' : 'Administrator Sign In'}
+              Administrator Sign In
             </h1>
             <p className="text-xs text-slate-300 leading-relaxed">
-              {isClaim
-                ? 'No administrator account is registered yet. Set up your private UWebBox admin credentials below.'
-                : 'Authorized administrators only. Enter your admin email and password to unlock the UWebBox CMS.'}
+              Authorized administrators only. Enter your configured admin email and password to unlock the UWebBox CMS.
             </p>
           </div>
 
           <form onSubmit={handleAdminAuth} className="space-y-4">
-            {isClaim && (
-              <div>
-                <label className="block text-xs font-medium text-slate-200 mb-1">
-                  Admin Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={authName}
-                  onChange={(e) => setAuthName(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-lg bg-[#07192D] border border-white/20 text-sm text-white focus:outline-none focus:border-sky-400"
-                />
-              </div>
-            )}
-
             <div>
               <label className="block text-xs font-medium text-slate-200 mb-1">
                 Admin Email
@@ -465,14 +430,10 @@ export default function AdminDashboardView() {
 
             <button
               type="submit"
-              disabled={authLoading || !statusInfo}
+              disabled={authLoading}
               className="w-full h-11 rounded-lg bg-white hover:bg-sky-50 text-[#0C335A] text-sm font-bold transition-colors cursor-pointer disabled:opacity-60"
             >
-              {authLoading
-                ? 'Verifying...'
-                : isClaim
-                  ? 'Create Admin & Unlock Console'
-                  : 'Unlock Admin Console'}
+              {authLoading ? 'Verifying...' : 'Unlock Admin Console'}
             </button>
           </form>
         </div>

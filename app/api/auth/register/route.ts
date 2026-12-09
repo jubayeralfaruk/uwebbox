@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { RegisterSchema, hasNoSqlOperators } from '@/lib/security';
 import {
@@ -6,9 +7,14 @@ import {
   hashPassword,
   signSessionToken,
 } from '@/lib/server/auth';
-import { createUserRecord, findUserByEmail } from '@/lib/server/mongodb';
+import {
+  createUserRecord,
+  findUserByEmail,
+  verifyAndConsumeEmailCode,
+} from '@/lib/server/mongodb';
 import {
   getSupportNotificationRecipient,
+  isSmtpConfigured,
   sendTransactionalEmail,
 } from '@/lib/server/mailer';
 
@@ -51,6 +57,37 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  let emailVerified = false;
+  const smtpActive = isSmtpConfigured();
+  const submittedCode = parsed.data.verificationCode?.trim() || '';
+
+  if (smtpActive || submittedCode) {
+    if (!submittedCode) {
+      return NextResponse.json(
+        {
+          error:
+            'Please verify your email with the 6-digit code sent to your inbox.',
+        },
+        { status: 400 }
+      );
+    }
+    const codeHash = crypto
+      .createHash('sha256')
+      .update(submittedCode)
+      .digest('hex');
+    const validCode = await verifyAndConsumeEmailCode(
+      parsed.data.email,
+      codeHash
+    );
+    if (!validCode) {
+      return NextResponse.json(
+        { error: 'Invalid or expired verification code. Please request a new one.' },
+        { status: 400 }
+      );
+    }
+    emailVerified = true;
+  }
+
   const passwordHash = await hashPassword(parsed.data.password);
   const user = await createUserRecord({
     name: parsed.data.name,
@@ -59,7 +96,7 @@ export async function POST(req: NextRequest) {
     passwordHash,
     role: 'client',
     provider: 'password',
-    emailVerified: false,
+    emailVerified,
   });
 
   // Send welcome email if SMTP is configured (note: email verification flow is deferred to Phase 2)

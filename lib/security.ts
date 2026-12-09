@@ -145,6 +145,11 @@ export const InquiryCreateSchema = z.object({
     .max(2000),
 });
 
+export const SendVerificationCodeSchema = z.object({
+  name: z.string().trim().min(2, 'Please enter your full name.').max(80),
+  email: z.string().trim().email('Please enter a valid email address.').max(140),
+});
+
 export const RegisterSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(140),
@@ -157,6 +162,7 @@ export const RegisterSchema = z.object({
     .string()
     .min(8, 'Password must be at least 8 characters long.')
     .max(128),
+  verificationCode: z.string().trim().min(4).max(12).optional(),
 });
 
 export const PhoneUpdateSchema = z.object({

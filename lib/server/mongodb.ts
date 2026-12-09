@@ -58,6 +58,13 @@ interface MongoModelsBundle {
   InquiryModel: MongooseType.Model<any>;
   SiteSettingsModel: MongooseType.Model<any>;
   CmsContentModel: MongooseType.Model<any>;
+  EmailVerificationModel: MongooseType.Model<any>;
+}
+
+interface EmailVerificationEntry {
+  email: string;
+  codeHash: string;
+  expiresAt: string;
 }
 
 interface MemoryStore {
@@ -66,6 +73,7 @@ interface MemoryStore {
   inquiries: StoredInquiry[];
   siteSettings: SiteSettings;
   cmsContent: CmsContent;
+  emailVerifications: EmailVerificationEntry[];
 }
 
 const globalForUWebBox = globalThis as unknown as {
@@ -133,6 +141,7 @@ function getMemoryStore(): MemoryStore {
       cmsContent: diskCms
         ? { ...cloneDefaultCmsContent(), ...diskCms }
         : cloneDefaultCmsContent(),
+      emailVerifications: [],
       inquiries: [
         {
           id: 'inq-seed-1',
@@ -291,6 +300,21 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
           { timestamps: true }
         );
 
+        const EmailVerificationSchema = new Schema(
+          {
+            email: {
+              type: String,
+              required: true,
+              unique: true,
+              lowercase: true,
+              trim: true,
+            },
+            codeHash: { type: String, required: true },
+            expiresAt: { type: String, required: true },
+          },
+          { timestamps: true }
+        );
+
         const UserModel =
           mongoose.models.UWebBoxUser ||
           mongoose.model('UWebBoxUser', UserSchema);
@@ -306,6 +330,9 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
         const CmsContentModel =
           mongoose.models.UWebBoxCmsContent ||
           mongoose.model('UWebBoxCmsContent', CmsContentSchema);
+        const EmailVerificationModel =
+          mongoose.models.UWebBoxEmailVerification ||
+          mongoose.model('UWebBoxEmailVerification', EmailVerificationSchema);
 
         return {
           mongoose,
@@ -314,6 +341,7 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
           InquiryModel,
           SiteSettingsModel,
           CmsContentModel,
+          EmailVerificationModel,
         };
       })().catch(() => {
         globalForUWebBox.__uwebboxMongoBundlePromise = undefined;
@@ -781,6 +809,72 @@ export async function resetUserPasswordWithToken(
   user.passwordHash = newPasswordHash;
   user.resetTokenHash = undefined;
   user.resetTokenExpiresAt = undefined;
+  return true;
+}
+
+export async function saveEmailVerificationCode(
+  email: string,
+  codeHash: string,
+  expiresAt: string
+): Promise<void> {
+  const normalized = email.trim().toLowerCase();
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { EmailVerificationModel } = bundle;
+    await EmailVerificationModel.findOneAndUpdate(
+      { email: normalized },
+      { $set: { email: normalized, codeHash, expiresAt } },
+      { upsert: true }
+    );
+    return;
+  }
+
+  const store = getMemoryStore();
+  if (!Array.isArray(store.emailVerifications)) {
+    store.emailVerifications = [];
+  }
+  const idx = store.emailVerifications.findIndex((e) => e.email === normalized);
+  const entry = { email: normalized, codeHash, expiresAt };
+  if (idx >= 0) store.emailVerifications[idx] = entry;
+  else store.emailVerifications.push(entry);
+}
+
+export async function verifyAndConsumeEmailCode(
+  email: string,
+  codeHash: string
+): Promise<boolean> {
+  const normalized = email.trim().toLowerCase();
+  const now = Date.now();
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const { EmailVerificationModel } = bundle;
+    const doc: any = await EmailVerificationModel.findOne({
+      email: normalized,
+    }).lean();
+    if (
+      !doc ||
+      doc.codeHash !== codeHash ||
+      !doc.expiresAt ||
+      new Date(doc.expiresAt).getTime() < now
+    ) {
+      return false;
+    }
+    await EmailVerificationModel.deleteOne({ _id: doc._id });
+    return true;
+  }
+
+  const store = getMemoryStore();
+  if (!Array.isArray(store.emailVerifications)) return false;
+  const idx = store.emailVerifications.findIndex((e) => e.email === normalized);
+  if (idx < 0) return false;
+  const entry = store.emailVerifications[idx];
+  if (
+    entry.codeHash !== codeHash ||
+    new Date(entry.expiresAt).getTime() < now
+  ) {
+    return false;
+  }
+  store.emailVerifications.splice(idx, 1);
   return true;
 }
 

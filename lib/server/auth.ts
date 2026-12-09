@@ -359,36 +359,61 @@ function timingSafeStringEqual(aStr: string, bStr: string): boolean {
   return crypto.timingSafeEqual(aHash, bHash);
 }
 
+export function getConfiguredAdminEmails(
+  env: NodeJS.ProcessEnv = process.env
+): string[] {
+  const raw = env.ADMIN_EMAIL?.trim();
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter((item) => item.includes('@') && item.length <= 140);
+}
+
 export function getConfiguredAdminEmail(
   env: NodeJS.ProcessEnv = process.env
 ): string | null {
-  const raw = env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (!raw || !raw.includes('@') || raw.length > 140) {
-    return null;
-  }
-  return raw;
+  return getConfiguredAdminEmails(env)[0] || null;
+}
+
+function getConfiguredAdminPasscodes(
+  env: NodeJS.ProcessEnv = process.env
+): string[] {
+  const raw = env.ADMIN_PASSCODE?.trim();
+  if (!raw) return [];
+  return raw
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
 
 export function isEnvAdminPasscodeConfigured(
   env: NodeJS.ProcessEnv = process.env
 ): boolean {
-  return Boolean(env.ADMIN_PASSCODE?.trim());
+  return getConfiguredAdminPasscodes(env).length > 0;
 }
 
 /**
  * Env-based admin login is active ONLY when BOTH ADMIN_PASSCODE and ADMIN_EMAIL
- * are configured. Setting ADMIN_PASSCODE without ADMIN_EMAIL fails closed.
+ * are configured. Supports 1 or more comma-separated admin emails and passcodes.
+ * Setting ADMIN_PASSCODE without ADMIN_EMAIL fails closed.
  */
 export function isEnvAdminAuthConfigured(
   env: NodeJS.ProcessEnv = process.env
 ): boolean {
-  return Boolean(env.ADMIN_PASSCODE?.trim() && getConfiguredAdminEmail(env));
+  return Boolean(
+    getConfiguredAdminPasscodes(env).length > 0 &&
+      getConfiguredAdminEmails(env).length > 0
+  );
 }
 
 export function isEnvAdminAuthMisconfigured(
   env: NodeJS.ProcessEnv = process.env
 ): boolean {
-  return Boolean(env.ADMIN_PASSCODE?.trim() && !getConfiguredAdminEmail(env));
+  return Boolean(
+    getConfiguredAdminPasscodes(env).length > 0 &&
+      getConfiguredAdminEmails(env).length === 0
+  );
 }
 
 export function verifyEnvAdminCredentials(
@@ -399,25 +424,39 @@ export function verifyEnvAdminCredentials(
   ok: boolean;
   reason?: 'not-configured' | 'missing-admin-email' | 'invalid';
 } {
-  const expectedPasscode = env.ADMIN_PASSCODE?.trim();
-  if (!expectedPasscode) {
+  const passcodes = getConfiguredAdminPasscodes(env);
+  if (passcodes.length === 0) {
     return { ok: false, reason: 'not-configured' };
   }
 
-  const expectedEmail = getConfiguredAdminEmail(env);
-  if (!expectedEmail) {
+  const emails = getConfiguredAdminEmails(env);
+  if (emails.length === 0) {
     // Fail closed: never allow ADMIN_PASSCODE without an explicitly bound ADMIN_EMAIL
     return { ok: false, reason: 'missing-admin-email' };
   }
 
   const normalizedEmail = email.trim().toLowerCase();
-  const emailMatches = timingSafeStringEqual(normalizedEmail, expectedEmail);
-  const passcodeMatches = timingSafeStringEqual(
-    candidatePasscode,
-    expectedPasscode
-  );
+  let anyMatch = false;
 
-  if (emailMatches && passcodeMatches) {
+  for (let i = 0; i < emails.length; i += 1) {
+    const expectedEmail = emails[i];
+    const expectedPasscode =
+      passcodes.length === 1
+        ? passcodes[0]
+        : passcodes[i] ?? '';
+    if (!expectedPasscode) continue;
+
+    const emailMatches = timingSafeStringEqual(normalizedEmail, expectedEmail);
+    const passcodeMatches = timingSafeStringEqual(
+      candidatePasscode,
+      expectedPasscode
+    );
+    if (emailMatches && passcodeMatches) {
+      anyMatch = true;
+    }
+  }
+
+  if (anyMatch) {
     return { ok: true };
   }
   return { ok: false, reason: 'invalid' };
