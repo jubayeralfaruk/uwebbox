@@ -958,7 +958,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       },
       outcomes:
         Array.isArray(doc.outcomes) && doc.outcomes.length > 0
-          ? doc.outcomes
+          ? doc.outcomes.map((o: any) => ({
+              metric: String(o?.metric || ''),
+              timeframe: String(o?.timeframe || ''),
+              title: String(o?.title || ''),
+              summary: String(o?.summary || ''),
+            }))
           : defaults.outcomes,
       updatedAt: doc.updatedAt
         ? new Date(doc.updatedAt).toISOString()
@@ -1032,7 +1037,7 @@ export async function getCmsContent(): Promise<CmsContent> {
       await CmsContentModel.create({ key: 'primary', payload: defaults });
       return defaults;
     }
-    const p = doc.payload as Partial<CmsContent>;
+    const p = JSON.parse(JSON.stringify(doc.payload)) as Partial<CmsContent>;
     return {
       home: p.home ? { ...defaults.home, ...p.home } : defaults.home,
       softwareHub: p.softwareHub
