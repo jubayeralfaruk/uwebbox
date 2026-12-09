@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Plus_Jakarta_Sans, DM_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import {
@@ -165,6 +166,7 @@ export default async function RootLayout({
             supportEmail={settings.supportEmail}
           />
           <Analytics />
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
