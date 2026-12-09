@@ -41,6 +41,7 @@ export interface SiteSettings {
   socials: {
     facebook: string;
     instagram: string;
+    linkedin?: string;
     youtube: string;
     telegram: string;
   };
@@ -74,9 +75,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   metaPixelId: '',
   gaMeasurementId: '',
   socials: {
-    facebook: '',
-    instagram: '',
-    youtube: '',
+    facebook: 'https://www.facebook.com/uwebbox',
+    instagram: 'https://www.instagram.com/uwebbox',
+    linkedin: 'https://www.linkedin.com/company/uwebbox',
+    youtube: 'https://www.youtube.com/@UWebBox',
     telegram: '',
   },
   seo: {
@@ -331,6 +333,7 @@ export const SiteSettingsUpdateSchema = z.object({
     .object({
       facebook: optionalHttpUrlSchema,
       instagram: optionalHttpUrlSchema,
+      linkedin: optionalHttpUrlSchema.optional().default(''),
       youtube: optionalHttpUrlSchema,
       telegram: optionalHttpUrlSchema,
     })
@@ -362,6 +365,7 @@ export function buildSiteJsonLd(settings: SiteSettings) {
   const sameAs = [
     settings.socials.facebook,
     settings.socials.instagram,
+    settings.socials.linkedin || '',
     settings.socials.youtube,
     settings.socials.telegram,
   ]

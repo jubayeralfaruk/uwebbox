@@ -60,7 +60,9 @@ test('buildSiteJsonLd includes Organization & WebSite on primary domain without 
   assert.equal(org.legalName, 'UWebBox');
   assert.equal(org.url, 'https://uwebbox.com');
   assert.equal(org.email, 'support@uwebbox.com');
-  assert.equal(org.sameAs, undefined);
+  assert.ok(Array.isArray(org.sameAs));
+  assert.ok((org.sameAs as string[]).includes('https://www.facebook.com/uwebbox'));
+  assert.ok((org.sameAs as string[]).includes('https://www.linkedin.com/company/uwebbox'));
   assert.ok(Array.isArray(org.alternateName));
   assert.ok((org.alternateName as string[]).includes('Web Box'));
   assert.ok((org.alternateName as string[]).includes('ওয়েব বক্স'));

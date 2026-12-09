@@ -270,6 +270,7 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
             socials: {
               facebook: { type: String, default: '' },
               instagram: { type: String, default: '' },
+              linkedin: { type: String, default: '' },
               youtube: { type: String, default: '' },
               telegram: { type: String, default: '' },
             },
@@ -969,6 +970,7 @@ function mergeSiteSettings(
       ? {
           facebook: normalizeOptionalExternalUrl(patch.socials.facebook),
           instagram: normalizeOptionalExternalUrl(patch.socials.instagram),
+          linkedin: normalizeOptionalExternalUrl(patch.socials.linkedin || ''),
           youtube: normalizeOptionalExternalUrl(patch.socials.youtube),
           telegram: normalizeOptionalExternalUrl(patch.socials.telegram),
         }
@@ -1035,9 +1037,19 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       metaPixelId: typeof doc.metaPixelId === 'string' ? doc.metaPixelId : defaults.metaPixelId || '',
       gaMeasurementId: typeof doc.gaMeasurementId === 'string' ? doc.gaMeasurementId : defaults.gaMeasurementId || '',
       socials: {
-        facebook: normalizeOptionalExternalUrl(doc.socials?.facebook),
-        instagram: normalizeOptionalExternalUrl(doc.socials?.instagram),
-        youtube: normalizeOptionalExternalUrl(doc.socials?.youtube),
+        facebook:
+          normalizeOptionalExternalUrl(doc.socials?.facebook) ||
+          defaults.socials.facebook,
+        instagram:
+          normalizeOptionalExternalUrl(doc.socials?.instagram) ||
+          defaults.socials.instagram,
+        linkedin:
+          normalizeOptionalExternalUrl(doc.socials?.linkedin || '') ||
+          defaults.socials.linkedin ||
+          '',
+        youtube:
+          normalizeOptionalExternalUrl(doc.socials?.youtube) ||
+          defaults.socials.youtube,
         telegram: normalizeOptionalExternalUrl(doc.socials?.telegram),
       },
       seo: {

@@ -3077,6 +3077,26 @@ export default function AdminDashboardView() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
+                      LinkedIn Company URL
+                    </label>
+                    <input
+                      type="url"
+                      value={settings.socials.linkedin || ''}
+                      onChange={(e) =>
+                        setSettings({
+                          ...settings,
+                          socials: {
+                            ...settings.socials,
+                            linkedin: e.target.value,
+                          },
+                        })
+                      }
+                      placeholder="https://www.linkedin.com/company/..."
+                      className="w-full h-10 px-3 rounded-lg border border-slate-300 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1">
                       Telegram / WhatsApp Direct URL
                     </label>
                     <input
