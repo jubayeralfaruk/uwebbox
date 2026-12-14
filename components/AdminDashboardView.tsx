@@ -374,7 +374,7 @@ export default function AdminDashboardView() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://portal.uwebbox.com"
+              href="https://app.uwebbox.com"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl uwb-btn-primary text-xs font-semibold"

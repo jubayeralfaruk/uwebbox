@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-export const PORTAL_URL = 'https://portal.uwebbox.com';
+export const PORTAL_URL = (
+  process.env.NEXT_PUBLIC_SAAS_PORTAL_URL || 'https://app.uwebbox.com'
+).replace(/\/+$/, '');
 
 export interface SessionUser {
   id: string;
@@ -43,7 +45,7 @@ export function subscribeClientSession(listener: () => void): () => void {
 }
 
 /**
- * Checks the cross-subdomain cookie `uwebbox_session=1` set by portal.uwebbox.com.
+ * Checks the cross-subdomain cookie `uwebbox_session=1` set by app.uwebbox.com.
  */
 export function hasPortalSessionCookie(): boolean {
   if (typeof document === 'undefined') return false;

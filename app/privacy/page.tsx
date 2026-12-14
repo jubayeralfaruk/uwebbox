@@ -53,7 +53,7 @@ export default async function PrivacyPolicyPage() {
                 2. Meta Messenger, Instagram &amp; WhatsApp Business API Processing
               </h2>
               <p>
-                UWebBox Commerce AI (operated via portal.uwebbox.com) connects to authorized merchant Facebook Pages, Instagram Business accounts, and WhatsApp Business API numbers solely to automate customer replies, order capture, and support workflows configured by the merchant. We do not sell or share Meta platform user data with third-party data brokers.
+                UWebBox Commerce AI (operated via app.uwebbox.com) connects to authorized merchant Facebook Pages, Instagram Business accounts, and WhatsApp Business API numbers solely to automate customer replies, order capture, and support workflows configured by the merchant. We do not sell or share Meta platform user data with third-party data brokers.
               </p>
             </section>
 

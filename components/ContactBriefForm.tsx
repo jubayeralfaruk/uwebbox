@@ -395,10 +395,10 @@ export default function ContactBriefForm({
                 <span>Account Invitation</span>
               </div>
               <p className="text-xs text-[#cbd5e1] light:text-slate-600 leading-relaxed">
-                You can also create your UWebBox SaaS workspace on portal.uwebbox.com to explore Commerce AI tools right away.
+                You can also create your UWebBox SaaS workspace on app.uwebbox.com to explore Commerce AI tools right away.
               </p>
               <a
-                href={`https://portal.uwebbox.com/register?name=${encodeURIComponent(
+                href={`https://app.uwebbox.com/register?name=${encodeURIComponent(
                   inviteModal.name
                 )}&email=${encodeURIComponent(inviteModal.email)}`}
                 className="w-full h-11 rounded-xl light:rounded-lg uwb-btn-primary inline-flex items-center justify-center gap-2 text-sm font-semibold"

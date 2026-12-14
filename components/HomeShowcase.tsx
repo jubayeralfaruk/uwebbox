@@ -178,7 +178,7 @@ export default function HomeShowcase({
                       <span>{t('Flagship SaaS', 'ফ্ল্যাগশিপ SaaS')}</span>
                     </span>
                     <span className="text-xs font-mono text-[#94a3b8] light:text-slate-500">
-                      portal.uwebbox.com
+                      app.uwebbox.com
                     </span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#f8fafc] light:text-[#07192D] tracking-tight">

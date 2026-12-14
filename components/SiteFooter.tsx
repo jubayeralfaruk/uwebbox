@@ -216,7 +216,7 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
               </li>
               <li>
                 <a
-                  href="https://portal.uwebbox.com"
+                  href="https://app.uwebbox.com"
                   className="inline-flex items-center gap-1 hover:text-white transition-colors"
                 >
                   <span>SaaS Portal</span>
