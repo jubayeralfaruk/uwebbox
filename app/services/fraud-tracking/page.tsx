@@ -14,7 +14,6 @@ import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -191,13 +190,6 @@ export default async function FraudTrackingServicePage() {
             </div>
           </div>
         </section>
-
-        <FreeTrialBanner
-          id="inquiry"
-          defaultService="Fraud Tracking & Courier Delivery API"
-          title="Start a 7-day free trial of Fraud Tracking & Courier Automation."
-          subtitle="Screen COD return risk and dispatch parcels to Steadfast, Pathao, RedX & Paperfly in one click."
-        />
       </main>
 
       <SiteFooter settings={settings} />

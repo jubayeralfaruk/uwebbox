@@ -14,7 +14,6 @@ import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import MetaAutomationSimulator from '@/components/MetaAutomationSimulator';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -149,13 +148,6 @@ export default async function AiAutomationPage() {
             </div>
           </div>
         </section>
-
-        <FreeTrialBanner
-          id="inquiry"
-          defaultService="Meta Comment, Messenger & WhatsApp Automation"
-          title="Start a 7-day free trial for Facebook, Messenger & WhatsApp automation."
-          subtitle="Auto-hide unwanted comments, convert post comments to inbox orders, and continue on a paid plan after 7 days."
-        />
       </main>
 
       <SiteFooter settings={settings} />

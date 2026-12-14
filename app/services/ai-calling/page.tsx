@@ -14,7 +14,6 @@ import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -153,13 +152,6 @@ export default async function AiCallingServicePage() {
             </div>
           </div>
         </section>
-
-        <FreeTrialBanner
-          id="inquiry"
-          defaultService="AI Voice Calling & Order Confirmation"
-          title="Start a 7-day free trial of AI Voice Calling."
-          subtitle="Confirm COD orders and follow up incoming ad leads automatically—switch to a paid plan after 7 days."
-        />
       </main>
 
       <SiteFooter settings={settings} />

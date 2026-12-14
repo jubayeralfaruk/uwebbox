@@ -1,15 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CalendarCheck } from 'lucide-react';
+import { ArrowRight, CalendarCheck } from 'lucide-react';
 import { getCmsContent, getSiteSettings } from '@/lib/server/mongodb';
-import {
-  buildPageMetadata,
-  normalizeOptionalExternalUrl,
-} from '@/lib/site-settings';
+import { buildPageMetadata } from '@/lib/site-settings';
 import CmsIcon from '@/components/CmsIcon';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,8 +21,12 @@ export default async function ProductsOverviewPage() {
     getSiteSettings(),
     getCmsContent(),
   ]);
-  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
-  const visibleProducts = cms.products.filter((p) => p.visible);
+  const visibleProducts = cms.products.filter(
+    (p) =>
+      p.visible &&
+      p.slug !== '3d-animation' &&
+      p.slug !== 'ar-vr-environment'
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D]">
@@ -147,18 +147,6 @@ export default async function ProductsOverviewPage() {
                         <span>{product.ctaLabel}</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
-
-                      {product.slug === '3d-animation' && subdomainUrl && (
-                        <a
-                          href={subdomainUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] transition-colors"
-                        >
-                          <span>Dedicated Studio</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      )}
                     </div>
                   </div>
                 </article>
@@ -166,12 +154,6 @@ export default async function ProductsOverviewPage() {
             })}
           </div>
         </section>
-
-        <FreeTrialBanner
-          id="book-demo"
-          defaultService="UWebBox Website & Software Ecosystem"
-          title="Start a 7-day free trial on any UWebBox software product."
-        />
       </main>
 
       <SiteFooter settings={settings} />

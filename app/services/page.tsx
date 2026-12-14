@@ -6,7 +6,6 @@ import { buildPageMetadata } from '@/lib/site-settings';
 import CmsIcon from '@/components/CmsIcon';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -187,13 +186,6 @@ export default async function ServicesOverviewPage() {
             </div>
           </section>
         )}
-
-        <FreeTrialBanner
-          id="book"
-          defaultService="UWebBox Website & Software Ecosystem"
-          title="Start your 7-day free trial or discuss custom service charges."
-          subtitle="Click Start 7-Day Free Trial to open our instant trial popup, or contact our desk directly for package details."
-        />
       </main>
 
       <SiteFooter settings={settings} />

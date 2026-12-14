@@ -50,10 +50,14 @@ export default async function TermsOfServicePage() {
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                2. Clinical &amp; Operational Software Notice
+                2. Commerce AI, Meta APIs, Courier Fraud Lookup &amp; iChart Notice
               </h2>
               <p>
-                The browser Clinical Digital Eye Chart is provided as a visual-acuity chart interface and does not replace professional medical diagnosis by a qualified optometrist or ophthalmologist. Merchant courier and order-risk tools operate exclusively on each client&apos;s authorized merchant credentials.
+                UWebBox Commerce AI integrates with Messenger, Instagram, WhatsApp Business APIs, and courier fraud lookup services exclusively under each merchant&apos;s authorized credentials and Meta Platform Terms. Data deletion requests are processed via{' '}
+                <code className="text-xs font-mono text-[#38bdf8] light:text-[#0C335A]">
+                  https://api.uwebbox.com/api/webhooks/meta/data-deletion
+                </code>
+                . The Smart Digital Eye Chart (iChart) is a visual-acuity chart interface and does not replace professional medical diagnosis by a qualified optometrist or ophthalmologist.
               </p>
             </section>
 

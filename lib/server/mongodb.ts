@@ -51,11 +51,43 @@ export interface StoredInquiry {
   createdAt: string;
 }
 
+export type IchartLeadStatus = 'New' | 'Sent APK/Code' | 'Active' | 'Expired';
+export type IchartTrialDuration = '7 Days' | '1 Month';
+
+export interface StoredIchartLead {
+  id: string;
+  clinicName: string;
+  contactName: string;
+  phone: string;
+  email: string;
+  cityCountry: string;
+  trialDuration: IchartTrialDuration;
+  status: IchartLeadStatus;
+  createdAt: string;
+}
+
+export type WebBuildLeadStatus = 'New' | 'Contacted' | 'In Progress' | 'Completed';
+export type WebBuildType = 'Landing Page' | 'Full E-Commerce Store' | 'Custom Web App';
+
+export interface StoredWebBuildLead {
+  id: string;
+  name: string;
+  businessName: string;
+  websiteType: WebBuildType;
+  phone: string;
+  email: string;
+  brief: string;
+  status: WebBuildLeadStatus;
+  createdAt: string;
+}
+
 interface MongoModelsBundle {
   mongoose: typeof MongooseType;
   UserModel: MongooseType.Model<any>;
   ServiceModel: MongooseType.Model<any>;
   InquiryModel: MongooseType.Model<any>;
+  IchartLeadModel: MongooseType.Model<any>;
+  WebBuildLeadModel: MongooseType.Model<any>;
   SiteSettingsModel: MongooseType.Model<any>;
   CmsContentModel: MongooseType.Model<any>;
   EmailVerificationModel: MongooseType.Model<any>;
@@ -71,6 +103,8 @@ interface MemoryStore {
   users: StoredUser[];
   services: UWebBoxService[];
   inquiries: StoredInquiry[];
+  ichartLeads: StoredIchartLead[];
+  webBuildLeads: StoredWebBuildLead[];
   siteSettings: SiteSettings;
   cmsContent: CmsContent;
   emailVerifications: EmailVerificationEntry[];
@@ -142,6 +176,8 @@ function getMemoryStore(): MemoryStore {
         ? { ...cloneDefaultCmsContent(), ...diskCms }
         : cloneDefaultCmsContent(),
       emailVerifications: [],
+      ichartLeads: [],
+      webBuildLeads: [],
       inquiries: [
         {
           id: 'inq-seed-1',
@@ -335,11 +371,62 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
           mongoose.models.UWebBoxEmailVerification ||
           mongoose.model('UWebBoxEmailVerification', EmailVerificationSchema);
 
+        const IchartLeadSchema = new Schema(
+          {
+            clinicName: { type: String, required: true },
+            contactName: { type: String, required: true },
+            phone: { type: String, required: true },
+            email: { type: String, required: true },
+            cityCountry: { type: String, required: true },
+            trialDuration: {
+              type: String,
+              enum: ['7 Days', '1 Month'],
+              required: true,
+            },
+            status: {
+              type: String,
+              enum: ['New', 'Sent APK/Code', 'Active', 'Expired'],
+              default: 'New',
+            },
+          },
+          { timestamps: true, collection: 'ichart_leads' }
+        );
+
+        const WebBuildLeadSchema = new Schema(
+          {
+            name: { type: String, required: true },
+            businessName: { type: String, required: true },
+            websiteType: {
+              type: String,
+              enum: ['Landing Page', 'Full E-Commerce Store', 'Custom Web App'],
+              required: true,
+            },
+            phone: { type: String, required: true },
+            email: { type: String, required: true },
+            brief: { type: String, required: true },
+            status: {
+              type: String,
+              enum: ['New', 'Contacted', 'In Progress', 'Completed'],
+              default: 'New',
+            },
+          },
+          { timestamps: true, collection: 'web_build_leads' }
+        );
+
+        const IchartLeadModel =
+          mongoose.models.IchartLead ||
+          mongoose.model('IchartLead', IchartLeadSchema);
+        const WebBuildLeadModel =
+          mongoose.models.WebBuildLead ||
+          mongoose.model('WebBuildLead', WebBuildLeadSchema);
+
         return {
           mongoose,
           UserModel,
           ServiceModel,
           InquiryModel,
+          IchartLeadModel,
+          WebBuildLeadModel,
           SiteSettingsModel,
           CmsContentModel,
           EmailVerificationModel,
@@ -1197,3 +1284,167 @@ export async function updateCmsContent(
   return next;
 }
 
+
+// ---------- iChart Trial Leads Repository ----------
+
+function mapIchartLead(d: any): StoredIchartLead {
+  return {
+    id: String(d._id || d.id),
+    clinicName: String(d.clinicName || ''),
+    contactName: String(d.contactName || ''),
+    phone: String(d.phone || ''),
+    email: String(d.email || ''),
+    cityCountry: String(d.cityCountry || ''),
+    trialDuration: d.trialDuration === '1 Month' ? '1 Month' : '7 Days',
+    status: (['New', 'Sent APK/Code', 'Active', 'Expired'].includes(d.status)
+      ? d.status
+      : 'New') as IchartLeadStatus,
+    createdAt: d.createdAt
+      ? new Date(d.createdAt).toISOString()
+      : new Date().toISOString(),
+  };
+}
+
+export async function listIchartLeads(): Promise<StoredIchartLead[]> {
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const docs = await bundle.IchartLeadModel.find()
+      .sort({ createdAt: -1 })
+      .lean();
+    return docs.map(mapIchartLead);
+  }
+  return [...getMemoryStore().ichartLeads].sort((a, b) =>
+    b.createdAt.localeCompare(a.createdAt)
+  );
+}
+
+export async function createIchartLead(input: {
+  clinicName: string;
+  contactName: string;
+  phone: string;
+  email: string;
+  cityCountry: string;
+  trialDuration: IchartTrialDuration;
+}): Promise<StoredIchartLead> {
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const doc = await bundle.IchartLeadModel.create({
+      ...input,
+      status: 'New',
+    });
+    return mapIchartLead(doc);
+  }
+  const entry: StoredIchartLead = {
+    id: `ichart-${crypto.randomUUID().slice(0, 8)}`,
+    ...input,
+    status: 'New',
+    createdAt: new Date().toISOString(),
+  };
+  getMemoryStore().ichartLeads.unshift(entry);
+  return entry;
+}
+
+export async function updateIchartLeadStatus(
+  id: string,
+  status: IchartLeadStatus
+): Promise<StoredIchartLead | null> {
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    if (!bundle.mongoose.isValidObjectId(id)) return null;
+    const doc = await bundle.IchartLeadModel.findByIdAndUpdate(
+      id,
+      { $set: { status } },
+      { new: true }
+    ).lean();
+    return doc ? mapIchartLead(doc) : null;
+  }
+  const store = getMemoryStore();
+  const target = store.ichartLeads.find((item) => item.id === id);
+  if (!target) return null;
+  target.status = status;
+  return target;
+}
+
+// ---------- Website Build Leads Repository ----------
+
+function mapWebBuildLead(d: any): StoredWebBuildLead {
+  return {
+    id: String(d._id || d.id),
+    name: String(d.name || ''),
+    businessName: String(d.businessName || ''),
+    websiteType: (['Landing Page', 'Full E-Commerce Store', 'Custom Web App'].includes(
+      d.websiteType
+    )
+      ? d.websiteType
+      : 'Landing Page') as WebBuildType,
+    phone: String(d.phone || ''),
+    email: String(d.email || ''),
+    brief: String(d.brief || ''),
+    status: (['New', 'Contacted', 'In Progress', 'Completed'].includes(d.status)
+      ? d.status
+      : 'New') as WebBuildLeadStatus,
+    createdAt: d.createdAt
+      ? new Date(d.createdAt).toISOString()
+      : new Date().toISOString(),
+  };
+}
+
+export async function listWebBuildLeads(): Promise<StoredWebBuildLead[]> {
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const docs = await bundle.WebBuildLeadModel.find()
+      .sort({ createdAt: -1 })
+      .lean();
+    return docs.map(mapWebBuildLead);
+  }
+  return [...getMemoryStore().webBuildLeads].sort((a, b) =>
+    b.createdAt.localeCompare(a.createdAt)
+  );
+}
+
+export async function createWebBuildLead(input: {
+  name: string;
+  businessName: string;
+  websiteType: WebBuildType;
+  phone: string;
+  email: string;
+  brief: string;
+}): Promise<StoredWebBuildLead> {
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    const doc = await bundle.WebBuildLeadModel.create({
+      ...input,
+      status: 'New',
+    });
+    return mapWebBuildLead(doc);
+  }
+  const entry: StoredWebBuildLead = {
+    id: `web-${crypto.randomUUID().slice(0, 8)}`,
+    ...input,
+    status: 'New',
+    createdAt: new Date().toISOString(),
+  };
+  getMemoryStore().webBuildLeads.unshift(entry);
+  return entry;
+}
+
+export async function updateWebBuildLeadStatus(
+  id: string,
+  status: WebBuildLeadStatus
+): Promise<StoredWebBuildLead | null> {
+  const bundle = await getMongoBundle();
+  if (bundle) {
+    if (!bundle.mongoose.isValidObjectId(id)) return null;
+    const doc = await bundle.WebBuildLeadModel.findByIdAndUpdate(
+      id,
+      { $set: { status } },
+      { new: true }
+    ).lean();
+    return doc ? mapWebBuildLead(doc) : null;
+  }
+  const store = getMemoryStore();
+  const target = store.webBuildLeads.find((item) => item.id === id);
+  if (!target) return null;
+  target.status = status;
+  return target;
+}

@@ -40,22 +40,22 @@ const nextConfig: NextConfig = {
         },
         {
           source: '/products/3d-studio',
-          destination: '/software/3d-animation',
+          destination: '/software',
           permanent: true,
         },
         {
           source: '/3d-animation',
-          destination: '/software/3d-animation',
+          destination: '/software',
           permanent: true,
         },
         {
           source: '/ar-vr-environment',
-          destination: '/software/ar-vr-environment',
+          destination: '/software',
           permanent: true,
         },
         {
           source: '/services/web-commerce',
-          destination: '/services/software-engineering',
+          destination: '/web-development',
           permanent: true,
         },
       ];

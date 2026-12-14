@@ -10,7 +10,6 @@ import {
 import CmsIcon from '@/components/CmsIcon';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -207,13 +206,6 @@ export default async function SoftwareHubPage() {
             </div>
           </section>
         )}
-
-        <FreeTrialBanner
-          id="book-demo"
-          defaultService="UWebBox Website & Software Ecosystem"
-          title="Start your 7-day free trial of the UWebBox Software Ecosystem."
-          subtitle="Use our Next.js e-commerce cart, payment gateways, courier automation, and fraud protection for 7 days—activate a paid plan afterwards to continue."
-        />
       </main>
 
       <SiteFooter settings={settings} />

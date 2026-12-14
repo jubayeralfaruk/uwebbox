@@ -51,7 +51,6 @@ function SocialBrandIcon({ kind }: { kind: SocialKey }) {
 
 export default function SiteFooter({ settings }: SiteFooterProps) {
   const year = new Date().getFullYear();
-  const subdomainUrl = normalizeOptionalExternalUrl(settings.openSource3dUrl);
   const socialItems: Array<{ key: SocialKey; label: string; href: string }> = (
     [
       { key: 'facebook', label: 'Facebook', href: normalizeOptionalExternalUrl(settings.socials.facebook) },
@@ -160,26 +159,26 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
             </ul>
           </div>
 
-          {/* Software & Demos */}
+          {/* Offerings */}
           <div className="md:col-span-3 space-y-3">
             <h2 className="font-display text-xs font-semibold text-white tracking-wide">
-              Software &amp; Demos
+              Core Offerings
             </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/software"
+                  href="/services/ai-automation"
                   className="hover:text-white transition-colors"
                 >
-                  Software Ecosystem Hub
+                  UWebBox Commerce AI
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/products"
+                  href="/web-development"
                   className="hover:text-white transition-colors"
                 >
-                  All Products
+                  Custom Websites &amp; Stores
                 </Link>
               </li>
               <li>
@@ -187,38 +186,17 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                   href="/eye-chart"
                   className="hover:text-white transition-colors"
                 >
-                  Clinical Digital Eye Chart
+                  Smart Digital Eye Chart (iChart)
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/software/3d-animation"
+                  href="/pricing"
                   className="hover:text-white transition-colors"
                 >
-                  3D Animation Studio
+                  Pricing &amp; Packages
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/software/ar-vr-environment"
-                  className="hover:text-white transition-colors"
-                >
-                  AR/VR Environment
-                </Link>
-              </li>
-              {subdomainUrl && (
-                <li>
-                  <a
-                    href={subdomainUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
-                  >
-                    <span>3D Subdomain</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
-                  </a>
-                </li>
-              )}
             </ul>
           </div>
 
@@ -237,27 +215,20 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/developers"
-                  className="hover:text-white transition-colors"
+                <a
+                  href="https://portal.uwebbox.com"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
                 >
-                  Developers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portal"
-                  className="hover:text-white transition-colors"
-                >
-                  Client Portal
-                </Link>
+                  <span>SaaS Portal</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+                </a>
               </li>
               <li>
                 <Link
                   href="/contact"
                   className="hover:text-white transition-colors"
                 >
-                  Start 7-Day Free Trial
+                  Contact Us
                 </Link>
               </li>
             </ul>

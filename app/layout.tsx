@@ -17,6 +17,8 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import MetaPixel from '@/components/MetaPixel';
 import RouteProgressBar from '@/components/RouteProgressBar';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { LanguageProvider } from '@/lib/i18n';
+import MobilePortalQuickBar from '@/components/MobilePortalQuickBar';
 import './globals.css';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -151,20 +153,23 @@ export default async function RootLayout({
         className="font-sans bg-[#070b14] text-[#f8fafc] antialiased selection:bg-[#38bdf8]/30 selection:text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D] light:selection:bg-[#0C335A] light:selection:text-white"
       >
         <ThemeProvider>
-          <Suspense fallback={null}>
-            <RouteProgressBar />
-            <MetaPixel pixelId={settings.metaPixelId} />
-            <GoogleAnalytics measurementId={settings.gaMeasurementId} />
-          </Suspense>
-          <div className="light:hidden">
-            <AmbientBackground />
-          </div>
-          <div className="relative z-10">{children}</div>
-          <FloatingContactWidget
-            phoneDisplay={settings.phoneDisplay}
-            supportEmail={settings.supportEmail}
-          />
-          <Analytics />
+          <LanguageProvider>
+            <Suspense fallback={null}>
+              <RouteProgressBar />
+              <MetaPixel pixelId={settings.metaPixelId} />
+              <GoogleAnalytics measurementId={settings.gaMeasurementId} />
+            </Suspense>
+            <div className="light:hidden">
+              <AmbientBackground />
+            </div>
+            <div className="relative z-10">{children}</div>
+            <MobilePortalQuickBar />
+            <FloatingContactWidget
+              phoneDisplay={settings.phoneDisplay}
+              supportEmail={settings.supportEmail}
+            />
+            <Analytics />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

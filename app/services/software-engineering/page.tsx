@@ -16,7 +16,6 @@ import { getSiteSettings } from '@/lib/server/mongodb';
 import { buildPageMetadata } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
 
 export const revalidate = 300;
 
@@ -208,13 +207,6 @@ export default async function SoftwareEngineeringPage() {
             </div>
           </div>
         </section>
-
-        <FreeTrialBanner
-          id="inquiry"
-          defaultService="UWebBox Website & Software Ecosystem"
-          title="Start your 7-day free trial of a UWebBox Next.js Website."
-          subtitle="Includes e-commerce cart, payment gateways, courier APIs, and complimentary Meta Pixel + Server-Side CAPI."
-        />
       </main>
 
       <SiteFooter settings={settings} />

@@ -91,10 +91,10 @@ export default async function DeveloperResourcesPage() {
               </div>
               <div className="lg:col-span-4 flex flex-wrap lg:flex-col items-start lg:items-end gap-3">
                 <Link
-                  href="/software/3d-animation"
+                  href="/services/ai-automation"
                   className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl light:rounded-lg text-sm font-semibold whitespace-nowrap"
                 >
-                  <span>Open 3D Studio</span>
+                  <span>Explore Commerce AI</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 {subdomainUrl && (

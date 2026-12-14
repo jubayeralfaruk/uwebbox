@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, CalendarCheck } from 'lucide-react';
+import { ArrowLeft, MonitorPlay } from 'lucide-react';
 import { getSiteSettings } from '@/lib/server/mongodb';
 import {
   PRIMARY_SITE_URL,
@@ -10,15 +10,15 @@ import {
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import EyeChartTool from '@/components/EyeChartTool';
-import FreeTrialBanner from '@/components/FreeTrialBanner';
+import IchartTrialForm from '@/components/IchartTrialForm';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/eye-chart',
-  title: 'Clinical Digital Eye Chart — Optometry & Clinic Vision Software',
+  title: 'Smart Digital Eye Chart (iChart) — Clinical Android TV Software',
   description:
-    'Calibrated digital eye chart software by UWebBox for optometrists and eye clinics. Supports Snellen, Tumbling E, and Landolt C acuity testing from 20/200 to 20/15.',
+    'Calibrated digital eye chart software by UWebBox for optometrists and eye clinics. Supports Snellen, Tumbling E, and Landolt C acuity testing on Android TV & web.',
 });
 
 export default async function EyeChartStandalonePage() {
@@ -27,9 +27,9 @@ export default async function EyeChartStandalonePage() {
   const softwareJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'UWebBox Clinical Digital Eye Chart',
+    name: 'UWebBox Smart Digital Eye Chart (iChart)',
     applicationCategory: 'MedicalApplication',
-    operatingSystem: 'Web Browser',
+    operatingSystem: 'Android TV, Web Browser',
     url: `${PRIMARY_SITE_URL}/eye-chart`,
     description:
       'Calibrated visual acuity testing software supporting Snellen, Tumbling E, and Landolt C optotypes from 20/200 to 20/15.',
@@ -48,51 +48,53 @@ export default async function EyeChartStandalonePage() {
 
       <main className="flex-1">
         <section className="bg-[#070b14]/55 border-b border-slate-400/15 light:bg-[#0C335A] light:text-white light:border-[#195996]/35">
-          <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-6">
+          <div className="max-w-[1200px] mx-auto px-6 py-14 lg:py-18 space-y-6">
             <Link
-              href="/products"
+              href="/"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38bdf8] hover:text-sky-200 light:text-sky-200 light:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Software &amp; Products</span>
+              <span>UWebBox Home</span>
             </Link>
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-              <div className="max-w-2xl space-y-4">
+              <div className="max-w-2xl space-y-3">
                 <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
-                  UWebBox Healthcare Software · Optometry &amp; Clinics
+                  UWebBox Clinical Software · Android TV &amp; Optometry
                 </p>
-                <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
-                  UWebBox Clinical Digital Eye Chart
+                <h1 className="font-display text-[clamp(2rem,3.4vw,3rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
+                  Smart Digital Eye Chart (iChart)
                 </h1>
                 <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed">
-                  Precision visual acuity software built for eye clinics, optometrists, and consultation screens. Try the calibrated Snellen, Tumbling E, and Landolt C chart live below or book a custom clinic setup.
+                  Clean, calibrated visual acuity software for eye clinics and consultation rooms. Test Snellen, Tumbling E, and Landolt C charts below or request an Android TV clinic trial.
                 </p>
               </div>
 
               <a
-                href="#inquiry"
-                className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold shrink-0 w-fit"
+                href="#ichart-trial"
+                className="uwb-btn-primary inline-flex items-center gap-2 h-11 px-5 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold shrink-0 w-fit"
               >
-                <CalendarCheck className="w-4 h-4" />
-                <span>Start 7-Day Clinic Trial</span>
+                <MonitorPlay className="w-4 h-4" />
+                <span>Request Clinic Trial</span>
               </a>
             </div>
           </div>
         </section>
 
-        <section className="py-16 lg:py-20">
+        <section className="py-14 lg:py-16">
           <div className="max-w-[1200px] mx-auto px-6">
             <EyeChartTool />
           </div>
         </section>
 
-        <FreeTrialBanner
-          id="inquiry"
-          defaultService="Clinical Digital Eye Chart"
-          title="Start a 7-day free clinic trial of the Digital Eye Chart."
-          subtitle="Deploy calibrated Snellen, Tumbling E & Landolt C charts with custom clinic branding—continue on a clinic license after 7 days."
-        />
+        <section
+          id="ichart-trial"
+          className="py-14 lg:py-18 border-t border-slate-400/15 light:border-slate-200"
+        >
+          <div className="max-w-[820px] mx-auto px-6">
+            <IchartTrialForm />
+          </div>
+        </section>
       </main>
 
       <SiteFooter settings={settings} />

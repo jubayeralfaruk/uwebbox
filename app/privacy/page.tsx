@@ -50,19 +50,19 @@ export default async function PrivacyPolicyPage() {
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                2. Client Portal Accounts
+                2. Meta Messenger, Instagram &amp; WhatsApp Business API Processing
               </h2>
               <p>
-                If you create a client account in the Client Portal, passwords are encrypted on the server using bcrypt prior to storage, and session tokens are verified server-side.
+                UWebBox Commerce AI (operated via portal.uwebbox.com) connects to authorized merchant Facebook Pages, Instagram Business accounts, and WhatsApp Business API numbers solely to automate customer replies, order capture, and support workflows configured by the merchant. We do not sell or share Meta platform user data with third-party data brokers.
               </p>
             </section>
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                3. Interactive Browser Software
+                3. Courier Fraud Lookup &amp; Interactive Software
               </h2>
               <p>
-                Interactive browser software such as the Clinical Digital Eye Chart and 3D Animation Studio run directly in your browser without storing personal patient or scene files on external servers.
+                Merchant courier fraud lookup tools (such as Steadfast, Pathao, and RedX delivery risk checks) process recipient phone numbers exclusively on behalf of authorized merchants to prevent fraudulent Cash-on-Delivery (COD) returns. Interactive browser software such as the Smart Digital Eye Chart (iChart) runs directly in your browser or Android TV device without storing personal patient files on external servers.
               </p>
             </section>
 
@@ -77,10 +77,14 @@ export default async function PrivacyPolicyPage() {
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                5. Privacy Inquiries &amp; Data Removal Requests
+                5. Privacy Inquiries &amp; Meta Data Deletion Instructions
               </h2>
               <p>
-                To request correction or deletion of an inquiry or client account, contact{' '}
+                Automated Meta App Data Deletion callbacks are handled at{' '}
+                <code className="text-xs font-mono text-[#38bdf8] light:text-[#0C335A]">
+                  https://api.uwebbox.com/api/webhooks/meta/data-deletion
+                </code>
+                . Users can also remove UWebBox app permissions directly from their Facebook Settings &rarr; Apps and Websites, or request manual deletion of any account or inquiry data by contacting{' '}
                 <a
                   href={`mailto:${settings.supportEmail}`}
                   className="text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] font-medium underline underline-offset-4 transition-colors"

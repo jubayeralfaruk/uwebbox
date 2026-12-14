@@ -1,15 +1,18 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import Link from 'next/link';
-import { ArrowRight, CalendarCheck, CheckCircle2, Mail, MailCheck, MapPin, Phone, Sparkles, UserPlus, X } from 'lucide-react';
+import { ArrowRight, CalendarCheck, CheckCircle2, Mail, MapPin, Phone, Sparkles, UserPlus, X } from 'lucide-react';
 import type { UWebBoxService } from '@/lib/catalog-seed';
 import type { SiteSettings } from '@/lib/site-settings';
 import { trackPixelEvent } from '@/components/MetaPixel';
-import {
-  FREE_TRIAL_DELIVERY_NOTICE,
-  UWEBBOX_TRIAL_SERVICE_OPTIONS,
-} from '@/lib/trial-options';
+
+const DEFAULT_SERVICE_OPTIONS = [
+  'UWebBox Commerce AI (Meta & WhatsApp Automation)',
+  'Custom Website / E-Commerce Store',
+  'Smart Digital Eye Chart (iChart)',
+  'Fraud Shield & Courier API',
+  'AI Voice Calling',
+] as const;
 
 interface ContactBriefFormProps {
   services: UWebBoxService[];
@@ -25,18 +28,18 @@ export default function ContactBriefForm({
   services,
   settings,
   defaultService,
-  heading = 'Start your 7-day free trial or book a consultation.',
-  subheading = 'Get started right away with a 7-day free trial of our software ecosystem or automation modules—continue on a paid plan after 7 days only when you are satisfied.',
+  heading = 'Book a consultation or request a custom quote.',
+  subheading = 'Tell us about your business goals—our engineering team will respond via Email or WhatsApp.',
   additionalPhones = [],
   dynamicOptions = [],
 }: ContactBriefFormProps) {
-  const [requestType, setRequestType] = useState<'Start 7-Day Free Trial' | 'Book Consultation / Serial' | 'Custom Package Quote'>('Start 7-Day Free Trial');
+  const [requestType, setRequestType] = useState<'Book Consultation' | 'Custom Package Quote' | 'Technical Support'>('Book Consultation');
   const [inqName, setInqName] = useState('');
   const [inqEmail, setInqEmail] = useState('');
   const [inqPhone, setInqPhone] = useState('');
   const [inqCompany, setInqCompany] = useState('');
   const [inqService, setInqService] = useState(
-    defaultService || UWEBBOX_TRIAL_SERVICE_OPTIONS[0]
+    defaultService || DEFAULT_SERVICE_OPTIONS[0]
   );
   const [inqMessage, setInqMessage] = useState('');
   const [inqLoading, setInqLoading] = useState(false);
@@ -89,11 +92,7 @@ export default function ContactBriefForm({
         content_name: inqService,
         content_category: requestType,
       });
-      if (requestType === 'Start 7-Day Free Trial') {
-        trackPixelEvent('StartTrial', {
-          content_name: inqService,
-        });
-      } else if (requestType === 'Book Consultation / Serial') {
+      if (requestType === 'Book Consultation') {
         trackPixelEvent('Schedule', {
           content_name: inqService,
         });
@@ -101,7 +100,7 @@ export default function ContactBriefForm({
       const submittedName = inqName.trim();
       const submittedEmail = inqEmail.trim();
       setInqSuccess(
-        `Thank you, ${submittedName}! Your "${requestType}" request for "${inqService}" has been received. Our team will send your 7-day free trial or consultation details directly to ${submittedEmail} and your Phone / WhatsApp (${inqPhone.trim()}).`
+        `Thank you, ${submittedName}! Your request for "${inqService}" has been received. We will contact you shortly via Email (${submittedEmail}) or WhatsApp (${inqPhone.trim()}).`
       );
       setInviteModal({ name: submittedName, email: submittedEmail });
       setInqName('');
@@ -181,9 +180,9 @@ export default function ContactBriefForm({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {(
               [
-                'Start 7-Day Free Trial',
-                'Book Consultation / Serial',
+                'Book Consultation',
                 'Custom Package Quote',
+                'Technical Support',
               ] as const
             ).map((mode) => {
               const active = requestType === mode;
@@ -205,11 +204,6 @@ export default function ContactBriefForm({
             })}
           </div>
         </div>
-        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/25 text-xs text-[#cbd5e1] light:bg-sky-50 light:border-sky-200 light:text-[#07192D]">
-          <MailCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
-          <span>{FREE_TRIAL_DELIVERY_NOTICE}</span>
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label
@@ -245,11 +239,6 @@ export default function ContactBriefForm({
               className="w-full h-12 light:h-11 px-4 light:px-3.5 rounded-xl light:rounded-lg uwb-input text-sm"
             />
           </div>
-        </div>
-
-        <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#38bdf8]/10 border border-[#38bdf8]/25 text-xs text-[#cbd5e1] light:bg-sky-50 light:border-sky-200 light:text-[#07192D]">
-          <MailCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0 mt-0.5" />
-          <span>{FREE_TRIAL_DELIVERY_NOTICE}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -303,7 +292,7 @@ export default function ContactBriefForm({
           >
             {Array.from(
               new Set([
-                ...UWEBBOX_TRIAL_SERVICE_OPTIONS,
+                ...DEFAULT_SERVICE_OPTIONS,
                 ...dynamicOptions,
                 ...services.map((srv) => srv.title),
               ])
@@ -406,17 +395,17 @@ export default function ContactBriefForm({
                 <span>Account Invitation</span>
               </div>
               <p className="text-xs text-[#cbd5e1] light:text-slate-600 leading-relaxed">
-                You are invited to set up your client portal account right now so your workspace is ready when your 7-day trial access arrives.
+                You can also create your UWebBox SaaS workspace on portal.uwebbox.com to explore Commerce AI tools right away.
               </p>
-              <Link
-                href={`/portal?mode=register&name=${encodeURIComponent(
+              <a
+                href={`https://portal.uwebbox.com/register?name=${encodeURIComponent(
                   inviteModal.name
                 )}&email=${encodeURIComponent(inviteModal.email)}`}
                 className="w-full h-11 rounded-xl light:rounded-lg uwb-btn-primary inline-flex items-center justify-center gap-2 text-sm font-semibold"
               >
-                <span>Create Client Account Now</span>
+                <span>Open UWebBox Portal</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
             </div>
 
             <button

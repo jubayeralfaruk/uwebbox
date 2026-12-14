@@ -1,5 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
+export const PORTAL_URL = 'https://portal.uwebbox.com';
+
 export interface SessionUser {
   id: string;
   name: string;
@@ -36,4 +40,43 @@ export function subscribeClientSession(listener: () => void): () => void {
   return () => {
     listeners.delete(listener);
   };
+}
+
+/**
+ * Checks the cross-subdomain cookie `uwebbox_session=1` set by portal.uwebbox.com.
+ */
+export function hasPortalSessionCookie(): boolean {
+  if (typeof document === 'undefined') return false;
+  return document.cookie
+    .split(';')
+    .some((part) => part.trim() === 'uwebbox_session=1');
+}
+
+export function usePortalSession(): boolean {
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setLoggedIn(hasPortalSessionCookie());
+    sync();
+    window.addEventListener('focus', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      window.removeEventListener('focus', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
+  return loggedIn;
+}
+
+export function getCommerceCtaHref(loggedIn: boolean): string {
+  return loggedIn
+    ? PORTAL_URL
+    : `${PORTAL_URL}/register?service=commerce`;
+}
+
+export function getWebCtaHref(loggedIn: boolean): string {
+  return loggedIn
+    ? PORTAL_URL
+    : `${PORTAL_URL}/register?service=web`;
 }
