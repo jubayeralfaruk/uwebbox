@@ -211,6 +211,7 @@ export default function AdminDashboardView() {
           body: JSON.stringify({
             heroHeadline: settings.heroHeadline,
             heroSubheadline: settings.heroSubheadline,
+            defaultTheme: settings.defaultTheme,
             supportEmail: settings.supportEmail,
             phoneDisplay: settings.phoneDisplay,
             locationLine: settings.locationLine,
@@ -570,6 +571,26 @@ export default function AdminDashboardView() {
                   className="w-full h-11 px-3.5 rounded-xl uwb-input text-sm"
                 />
               </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium mb-1.5">
+                Default Theme (New Visitors Across uwebbox.com &amp; app.uwebbox.com)
+              </label>
+              <select
+                value={settings.defaultTheme || 'light'}
+                onChange={(e) =>
+                  setSettings({
+                    ...settings,
+                    defaultTheme: e.target.value as 'light' | 'dark' | 'system',
+                  })
+                }
+                className="w-full md:w-72 h-11 px-3.5 rounded-xl uwb-input text-sm"
+              >
+                <option value="light">Light (Default)</option>
+                <option value="dark">Dark</option>
+                <option value="system">System Preference</option>
+              </select>
             </div>
 
             {cms.servicePackages.length > 0 && (

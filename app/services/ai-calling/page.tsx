@@ -71,9 +71,14 @@ export default async function AiCallingServicePage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
-                  AI Voice Automation · Order Confirmation &amp; Follow-Up
-                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-xs font-semibold text-amber-300 light:bg-amber-100 light:border-amber-300 light:text-amber-900">
+                    Coming Soon (Phase 2)
+                  </span>
+                  <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
+                    AI Voice Automation · Order Confirmation &amp; Follow-Up
+                  </p>
+                </div>
                 <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
                   Confirm orders and follow up leads automatically with AI voice calling.
                 </h1>
@@ -81,13 +86,13 @@ export default async function AiCallingServicePage() {
                   Stop losing hours on manual confirmation calls. UWebBox sets up automated voice confirmation workflows that verify customer orders, reduce fake dispatches, and sync outcomes straight to your dashboard.
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <a
-                    href="#inquiry"
+                  <Link
+                    href="/contact?service=ai-calling"
                     className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold"
                   >
                     <CalendarCheck className="w-4 h-4" />
-                    <span>Start 7-Day Free Trial</span>
-                  </a>
+                    <span>Join Phase 2 Waitlist</span>
+                  </Link>
                   <Link
                     href="/software"
                     className="inline-flex items-center gap-2 h-12 px-5 rounded-xl light:rounded-lg border border-slate-400/25 light:border-white/30 text-sm font-semibold text-[#f8fafc] light:text-white hover:bg-white/10"

@@ -28,12 +28,11 @@ export interface StoredUser {
   name: string;
   email: string;
   phone?: string;
-  firebaseUid?: string;
   passwordHash?: string;
   resetTokenHash?: string;
   resetTokenExpiresAt?: string;
   role: 'admin' | 'client';
-  provider: 'password' | 'google' | 'firebase';
+  provider: 'password' | 'google';
   emailVerified: boolean;
   createdAt: string;
 }
@@ -233,14 +232,13 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
               trim: true,
             },
             phone: { type: String, default: '', trim: true },
-            firebaseUid: { type: String, default: undefined, trim: true },
             passwordHash: { type: String, default: undefined },
             resetTokenHash: { type: String, default: undefined },
             resetTokenExpiresAt: { type: String, default: undefined },
             role: { type: String, enum: ['admin', 'client'], default: 'client' },
             provider: {
               type: String,
-              enum: ['password', 'google', 'firebase'],
+              enum: ['password', 'google'],
               default: 'password',
             },
             emailVerified: { type: Boolean, default: false },
@@ -290,6 +288,11 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
             brandName: { type: String, required: true },
             legalBrandName: { type: String, required: true },
             tagline: { type: String, required: true },
+            defaultTheme: {
+              type: String,
+              enum: ['light', 'dark', 'system'],
+              default: 'light',
+            },
             heroEyebrow: { type: String, required: true },
             heroHeadline: { type: String, required: true },
             heroSubheadline: { type: String, required: true },
@@ -704,7 +707,6 @@ export async function findUserByEmail(
       name: doc.name,
       email: doc.email,
       phone: doc.phone || '',
-      firebaseUid: doc.firebaseUid,
       passwordHash: doc.passwordHash,
       resetTokenHash: doc.resetTokenHash,
       resetTokenExpiresAt: doc.resetTokenExpiresAt,
@@ -733,10 +735,9 @@ export async function createUserRecord(input: {
   name: string;
   email: string;
   phone?: string;
-  firebaseUid?: string;
   passwordHash?: string;
   role: 'admin' | 'client';
-  provider: 'password' | 'google' | 'firebase';
+  provider: 'password' | 'google';
   emailVerified: boolean;
 }): Promise<StoredUser> {
   const normalized = input.email.trim().toLowerCase();
@@ -747,7 +748,6 @@ export async function createUserRecord(input: {
       name: input.name,
       email: normalized,
       phone: input.phone?.trim() || '',
-      firebaseUid: input.firebaseUid,
       passwordHash: input.passwordHash,
       role: input.role,
       provider: input.provider,
@@ -758,7 +758,6 @@ export async function createUserRecord(input: {
       name: doc.name,
       email: doc.email,
       phone: doc.phone || '',
-      firebaseUid: doc.firebaseUid,
       passwordHash: doc.passwordHash,
       role: doc.role,
       provider: doc.provider,
@@ -773,7 +772,6 @@ export async function createUserRecord(input: {
     name: input.name,
     email: normalized,
     phone: input.phone?.trim() || '',
-    firebaseUid: input.firebaseUid,
     passwordHash: input.passwordHash,
     role: input.role,
     provider: input.provider,
@@ -804,7 +802,7 @@ export async function updateUserPhoneById(
       name: doc.name,
       email: doc.email,
       phone: doc.phone || '',
-      firebaseUid: doc.firebaseUid,
+      passwordHash: doc.passwordHash,
       role: doc.role,
       provider: doc.provider,
       emailVerified: Boolean(doc.emailVerified),
@@ -1016,6 +1014,9 @@ function mergeSiteSettings(
       ? { legalBrandName: patch.legalBrandName }
       : {}),
     ...(patch.tagline !== undefined ? { tagline: patch.tagline } : {}),
+    ...(patch.defaultTheme !== undefined
+      ? { defaultTheme: patch.defaultTheme }
+      : {}),
     ...(patch.heroEyebrow !== undefined ? { heroEyebrow: patch.heroEyebrow } : {}),
     ...(patch.heroHeadline !== undefined
       ? { heroHeadline: patch.heroHeadline }
@@ -1106,6 +1107,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       brandName: doc.brandName || defaults.brandName,
       legalBrandName: cleanLegalName,
       tagline: doc.tagline || defaults.tagline,
+      defaultTheme:
+        doc.defaultTheme === 'dark' ||
+        doc.defaultTheme === 'light' ||
+        doc.defaultTheme === 'system'
+          ? doc.defaultTheme
+          : defaults.defaultTheme,
       heroEyebrow: doc.heroEyebrow || defaults.heroEyebrow,
       heroHeadline: doc.heroHeadline || defaults.heroHeadline,
       heroSubheadline: doc.heroSubheadline || defaults.heroSubheadline,

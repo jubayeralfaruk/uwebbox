@@ -21,10 +21,13 @@ export interface SiteOutcome {
   summary: string;
 }
 
+export type DefaultThemeSetting = 'light' | 'dark' | 'system';
+
 export interface SiteSettings {
   brandName: string;
   legalBrandName: string;
   tagline: string;
+  defaultTheme: DefaultThemeSetting;
   heroEyebrow: string;
   heroHeadline: string;
   heroSubheadline: string;
@@ -60,6 +63,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   brandName: 'UWebBox',
   legalBrandName: 'UWebBox',
   tagline: 'Software Engineering, AI Business Automation & Digital Products',
+  defaultTheme: 'light',
   heroEyebrow: 'UWebBox · Modern Software, Websites & Business Automation',
   heroHeadline: 'High-speed Next.js websites, AI automation, and business software.',
   heroSubheadline:
@@ -316,6 +320,7 @@ export const SiteSettingsUpdateSchema = z.object({
   brandName: z.string().trim().min(2).max(50).optional(),
   legalBrandName: z.string().trim().min(2).max(60).optional(),
   tagline: z.string().trim().min(6).max(140).optional(),
+  defaultTheme: z.enum(['light', 'dark', 'system']).optional(),
   heroEyebrow: z.string().trim().min(4).max(120).optional(),
   heroHeadline: z.string().trim().min(10).max(160).optional(),
   heroSubheadline: z.string().trim().min(20).max(420).optional(),

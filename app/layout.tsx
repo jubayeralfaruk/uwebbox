@@ -127,18 +127,27 @@ export default async function RootLayout({
 }) {
   const settings = await getSiteSettings();
   const jsonLd = buildSiteJsonLd(settings);
+  const safeDefaultTheme =
+    settings.defaultTheme === 'dark' ||
+    settings.defaultTheme === 'light' ||
+    settings.defaultTheme === 'system'
+      ? settings.defaultTheme
+      : 'light';
+  const ssrInitialTheme = safeDefaultTheme === 'dark' ? 'dark' : 'light';
 
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme={ssrInitialTheme}
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${dmSans.variable} ${ibmPlexMono.variable} scroll-smooth`}
+      className={`${plusJakartaSans.variable} ${dmSans.variable} ${ibmPlexMono.variable}${ssrInitialTheme === 'dark' ? ' dark' : ''} scroll-smooth`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('uwebbox-theme');var m=(t==='light'||t==='dark')?t:'light';document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m;}catch(e){}})();`,
+            __html: `(function(){try{var d=${JSON.stringify(
+              safeDefaultTheme
+            )};var m=document.cookie.match(/(?:^|;\\s*)uwebbox_theme=([^;]+)/);var raw=m?decodeURIComponent(m[1]):(localStorage.getItem('uwebbox_theme')||localStorage.getItem('uwebbox-theme')||d);if(raw!=='light'&&raw!=='dark'&&raw!=='system'){raw=d;}var r=raw==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):raw;document.documentElement.classList.toggle('dark',r==='dark');document.documentElement.dataset.theme=r;document.documentElement.style.colorScheme=r;var lm=document.cookie.match(/(?:^|;\\s*)uwebbox_lang=([^;]+)/);var lg=lm?decodeURIComponent(lm[1]):(localStorage.getItem('uwebbox_lang')||localStorage.getItem('uwebbox-lang')||'en');document.documentElement.lang=(lg==='bn'?'bn':'en');}catch(e){}})();`,
           }}
         />
         <script
@@ -152,7 +161,7 @@ export default async function RootLayout({
         suppressHydrationWarning
         className="font-sans bg-[#070b14] text-[#f8fafc] antialiased selection:bg-[#38bdf8]/30 selection:text-[#f8fafc] light:bg-[#F8FAFC] light:text-[#07192D] light:selection:bg-[#0C335A] light:selection:text-white"
       >
-        <ThemeProvider>
+        <ThemeProvider defaultTheme={safeDefaultTheme}>
           <LanguageProvider>
             <Suspense fallback={null}>
               <RouteProgressBar />

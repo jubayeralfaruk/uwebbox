@@ -6,6 +6,7 @@ import {
   checkAiRateLimit,
   evaluateAiAccess,
   extractClientIp,
+  getApiFirewall,
 } from '@/lib/server/auth';
 import { formatGeminiError, getGeminiClient } from '@/lib/server/gemini';
 
@@ -23,6 +24,18 @@ const DOMAIN_CONTEXT: Record<string, string> = {
 };
 
 export async function POST(req: NextRequest) {
+  const clientIp = extractClientIp(req);
+  const ipGate = getApiFirewall().check(`ai:think:raw-ip:${clientIp}`);
+  if (!ipGate.allowed) {
+    return NextResponse.json(
+      { error: `Too many requests from this IP. Retry in ${ipGate.retryAfterSec}s.` },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(ipGate.retryAfterSec) },
+      }
+    );
+  }
+
   const session = authenticateRequest(req);
   const access = evaluateAiAccess(session, 'think');
   if (!access.allowed || !session) {
@@ -33,7 +46,7 @@ export async function POST(req: NextRequest) {
   }
 
   const rl = checkAiRateLimit({
-    ip: extractClientIp(req),
+    ip: clientIp,
     userId: session.sub,
     role: session.role,
     feature: 'think',
