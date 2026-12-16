@@ -261,6 +261,12 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
+            <span aria-hidden="true" className="text-slate-600">
+              ·
+            </span>
+            <Link href="/data-deletion" className="hover:text-white transition-colors">
+              Data Deletion
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

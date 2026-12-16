@@ -72,7 +72,23 @@ export default async function TermsOfServicePage() {
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                4. Intellectual Property
+                4. Subscriptions, Cancellation &amp; Refund Policy
+              </h2>
+              <p>
+                SaaS subscriptions and wallet top-ups billed via bKash, Nagad, or authorized payment gateways may be cancelled prior to the next monthly billing cycle directly from your billing settings or by contacting support. Refunds are issued within 7 business days for duplicate charges or verified service non-provisioning reported to{' '}
+                <a
+                  href={`mailto:${settings.supportEmail}`}
+                  className="text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] font-medium underline underline-offset-4 transition-colors"
+                >
+                  {settings.supportEmail}
+                </a>{' '}
+                within 7 days of transaction. Consumed AI message credits and completed custom web builds are non-refundable once delivered.
+              </p>
+            </section>
+
+            <section className="space-y-2.5">
+              <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
+                5. Intellectual Property
               </h2>
               <p>
                 UWebBox brand assets, original software architecture, and proprietary products remain the intellectual property of {settings.brandName} unless explicitly delivered under a client ownership contract or open-source license.
@@ -81,7 +97,7 @@ export default async function TermsOfServicePage() {
 
             <section className="space-y-2.5">
               <h2 className="font-display text-xl font-bold text-[#f8fafc] light:text-[#07192D]">
-                5. Contact
+                6. Contact
               </h2>
               <p>
                 Questions regarding these terms may be sent to{' '}

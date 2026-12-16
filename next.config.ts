@@ -1,5 +1,19 @@
 import type { NextConfig } from 'next';
 
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://challenges.cloudflare.com https://connect.facebook.net https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline' https://accounts.google.com https://fonts.googleapis.com",
+  "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://www.facebook.com https://connect.facebook.net https:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' https://api.uwebbox.com wss://api.uwebbox.com https://uwebbox.com https://app.uwebbox.com http://localhost:3000 ws://localhost:3000 http://localhost:3001 https://accounts.google.com https://oauth2.googleapis.com https://challenges.cloudflare.com https://api.cloudinary.com https://res.cloudinary.com https://connect.facebook.net https://www.facebook.com https://graph.facebook.com https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com",
+  "frame-src 'self' https://accounts.google.com https://challenges.cloudflare.com",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://accounts.google.com",
+].join('; ');
+
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_BUILD_DIR ? { distDir: process.env.NEXT_BUILD_DIR } : {}),
   reactStrictMode: true,
@@ -65,8 +79,8 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
-          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self';" },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
