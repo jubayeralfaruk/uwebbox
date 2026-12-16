@@ -9,7 +9,14 @@ import { createService, listServices } from '@/lib/server/mongodb';
 
 export async function GET() {
   const services = await listServices();
-  return NextResponse.json({ services });
+  return NextResponse.json(
+    { services },
+    {
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
+    }
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -52,5 +59,8 @@ export async function POST(req: NextRequest) {
   }
 
   const created = await createService(parsed.data);
-  return NextResponse.json({ service: created }, { status: 201 });
+  return NextResponse.json(
+    { service: created },
+    { status: 201, headers: { 'Cache-Control': 'no-store' } }
+  );
 }

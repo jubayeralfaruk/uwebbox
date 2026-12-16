@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { InquiryCreateSchema, hasNoSqlOperators } from '@/lib/security';
+import { InquiryCreateSchema } from '@/lib/security';
 import {
   authenticateRequest,
   extractClientIp,
   getApiFirewall,
+  parseSafeJsonBody,
+  verifyPublicSubmissionGuard,
 } from '@/lib/server/auth';
 import {
   createInquiry,
@@ -28,7 +30,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const fw = getApiFirewall().check(extractClientIp(req));
+  const clientIp = extractClientIp(req);
+  const fw = getApiFirewall().check(clientIp);
   if (!fw.allowed) {
     return NextResponse.json(
       { error: `Too many requests. Retry in ${fw.retryAfterSec}s.` },
@@ -36,21 +39,17 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  const bodyCheck = await parseSafeJsonBody(req);
+  if (!bodyCheck.ok) {
+    return NextResponse.json({ error: bodyCheck.error }, { status: bodyCheck.status });
   }
 
-  if (hasNoSqlOperators(body)) {
-    return NextResponse.json(
-      { error: 'Invalid input payload.' },
-      { status: 400 }
-    );
+  const guardCheck = await verifyPublicSubmissionGuard(bodyCheck.data, clientIp);
+  if (!guardCheck.ok) {
+    return NextResponse.json({ error: guardCheck.error }, { status: guardCheck.status });
   }
 
-  const parsed = InquiryCreateSchema.safeParse(body);
+  const parsed = InquiryCreateSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || 'Please check your input.' },

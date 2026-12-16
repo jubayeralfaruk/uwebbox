@@ -36,9 +36,19 @@ export async function GET(req: NextRequest) {
   const session = authenticateRequest(req);
   const cms = await getCmsContent();
   if (session && session.role === 'admin') {
-    return NextResponse.json({ cms });
+    return NextResponse.json(
+      { cms },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
   }
-  return NextResponse.json({ cms: filterPublicCms(cms) });
+  return NextResponse.json(
+    { cms: filterPublicCms(cms) },
+    {
+      headers: {
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
+    }
+  );
 }
 
 export async function PATCH(req: NextRequest) {
@@ -85,5 +95,8 @@ export async function PATCH(req: NextRequest) {
 
   const cms = await updateCmsContent(parsed.data);
   revalidatePath('/', 'layout');
-  return NextResponse.json({ cms });
+  return NextResponse.json(
+    { cms },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }

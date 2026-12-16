@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import type { NextRequest } from 'next/server';
-import { SlidingWindowFirewall } from '../security';
+import { SlidingWindowFirewall, hasNoSqlOperators } from '../security';
 
 export interface AuthTokenPayload {
   sub: string;
@@ -640,4 +640,89 @@ export async function runWithAdminSetupLock<T>(
   } finally {
     globalForAuth.__uwebboxAdminSetupInFlight = false;
   }
+}
+
+export async function parseSafeJsonBody(
+  req: NextRequest,
+  maxBytes = 65_536
+): Promise<{ ok: true; data: unknown } | { ok: false; status: 400 | 413; error: string }> {
+  const contentLength = Number(req.headers.get('content-length') || '0');
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    return { ok: false, status: 413, error: 'Payload too large.' };
+  }
+
+  let raw = '';
+  try {
+    raw = await req.text();
+  } catch {
+    return { ok: false, status: 400, error: 'Invalid JSON body.' };
+  }
+
+  if (Buffer.byteLength(raw, 'utf8') > maxBytes) {
+    return { ok: false, status: 413, error: 'Payload too large.' };
+  }
+
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return { ok: false, status: 400, error: 'Invalid JSON body.' };
+  }
+
+  if (hasNoSqlOperators(data)) {
+    return { ok: false, status: 400, error: 'Invalid input payload.' };
+  }
+
+  return { ok: true, data };
+}
+
+export async function verifyPublicSubmissionGuard(
+  body: unknown,
+  clientIp: string
+): Promise<{ ok: true } | { ok: false; status: 400 | 403; error: string }> {
+  if (body && typeof body === 'object' && !Array.isArray(body)) {
+    const record = body as Record<string, unknown>;
+    const honeypot = String(record.website ?? record._hp ?? '').trim();
+    if (honeypot) {
+      return { ok: false, status: 400, error: 'Invalid submission.' };
+    }
+
+    const secret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+    const enforce = (process.env.TURNSTILE_ENFORCE || '').trim().toLowerCase() === 'true';
+    const token = String(record.cfTurnstileToken ?? record.turnstileToken ?? '').trim();
+
+    if (secret && (token || enforce)) {
+      if (!token) {
+        return { ok: false, status: 403, error: 'Bot verification token is required.' };
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      try {
+        const verifyRes = await fetch(
+          'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              secret,
+              response: token,
+              remoteip: clientIp,
+            }),
+            signal: controller.signal,
+          }
+        );
+        const verifyJson = (await verifyRes.json().catch(() => null)) as {
+          success?: boolean;
+        } | null;
+        if (!verifyJson?.success) {
+          return { ok: false, status: 403, error: 'Bot verification failed.' };
+        }
+      } catch {
+        return { ok: false, status: 403, error: 'Bot verification unavailable.' };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+  }
+  return { ok: true };
 }

@@ -41,7 +41,15 @@ export async function OPTIONS(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   const settings = await getSiteSettings();
-  return NextResponse.json({ settings }, { headers: buildCorsHeaders(req) });
+  return NextResponse.json(
+    { settings },
+    {
+      headers: {
+        ...buildCorsHeaders(req),
+        'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      },
+    }
+  );
 }
 
 export async function PATCH(req: NextRequest) {
@@ -86,5 +94,13 @@ export async function PATCH(req: NextRequest) {
 
   const settings = await updateSiteSettings(parsed.data);
   revalidatePath('/', 'layout');
-  return NextResponse.json({ settings }, { headers: corsHeaders });
+  return NextResponse.json(
+    { settings },
+    {
+      headers: {
+        ...corsHeaders,
+        'Cache-Control': 'no-store',
+      },
+    }
+  );
 }

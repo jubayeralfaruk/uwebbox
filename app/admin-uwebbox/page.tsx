@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import AdminDashboardView from '@/components/AdminDashboardView';
+import AdminDashboardViewLazy from '@/components/AdminDashboardViewLazy';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,5 +16,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivateAdminPage() {
-  return <AdminDashboardView />;
+  return <AdminDashboardViewLazy />;
 }

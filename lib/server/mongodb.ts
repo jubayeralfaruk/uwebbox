@@ -217,7 +217,9 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
         if (Number(mongoose.connection.readyState) !== 1) {
           await mongoose.connect(uri, {
             serverSelectionTimeoutMS: 5000,
+            socketTimeoutMS: 20000,
             maxPoolSize: 10,
+            minPoolSize: 1,
           });
         }
 

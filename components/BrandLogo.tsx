@@ -58,6 +58,7 @@ export default function BrandLogo({
           alt="U"
           width={dimensions.img}
           height={dimensions.img}
+          sizes="40px"
           priority={size === 'md'}
           referrerPolicy="no-referrer"
           className="w-full h-full object-contain scale-[1.08]"

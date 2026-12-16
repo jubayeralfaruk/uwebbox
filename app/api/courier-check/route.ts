@@ -5,8 +5,8 @@ import {
   isPredefinedDemoPhone,
   normalizeBdPhone,
 } from '@/lib/courier-risk';
-import { CourierCheckSchema, hasNoSqlOperators } from '@/lib/security';
-import { extractClientIp, getApiFirewall } from '@/lib/server/auth';
+import { CourierCheckSchema } from '@/lib/security';
+import { extractClientIp, getApiFirewall, parseSafeJsonBody } from '@/lib/server/auth';
 
 export async function POST(req: NextRequest) {
   const fw = getApiFirewall().check(extractClientIp(req));
@@ -17,21 +17,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  const bodyCheck = await parseSafeJsonBody(req, 8192);
+  if (!bodyCheck.ok) {
+    return NextResponse.json({ error: bodyCheck.error }, { status: bodyCheck.status });
   }
 
-  if (hasNoSqlOperators(body)) {
-    return NextResponse.json(
-      { error: 'Invalid input payload.' },
-      { status: 400 }
-    );
-  }
-
-  const parsed = CourierCheckSchema.safeParse(body);
+  const parsed = CourierCheckSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       {
