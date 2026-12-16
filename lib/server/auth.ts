@@ -72,6 +72,9 @@ function getJwtSecret(): string {
   if (envSecret && envSecret.length >= 16) {
     return envSecret;
   }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable (16+ chars) is required in production.');
+  }
   if (!globalForAuth.__uwebboxEphemeralJwtSecret) {
     globalForAuth.__uwebboxEphemeralJwtSecret = crypto
       .randomBytes(32)

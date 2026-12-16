@@ -43,6 +43,9 @@ function writeCrossSubdomainCookie(name: string, value: string) {
   const isProdDomain =
     hostname === 'uwebbox.com' || hostname.endsWith('.uwebbox.com');
   const domainPart = isProdDomain ? '; Domain=.uwebbox.com' : '';
+  if (isProdDomain) {
+    document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax`;
+  }
   document.cookie = `${name}=${encodeURIComponent(
     value
   )}${domainPart}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax`;

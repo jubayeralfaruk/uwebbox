@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { authenticateRequest } from '@/lib/server/auth';
+import { authenticateRequest, extractClientIp, getApiFirewall } from '@/lib/server/auth';
 import { updateWebBuildLeadStatus } from '@/lib/server/mongodb';
 
 const PatchSchema = z.object({
@@ -11,6 +11,14 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const fw = getApiFirewall().check(extractClientIp(req));
+  if (!fw.allowed) {
+    return NextResponse.json(
+      { error: `Rate limit exceeded. Retry in ${fw.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
+
   const session = authenticateRequest(req);
   if (!session || session.role !== 'admin') {
     return NextResponse.json(
