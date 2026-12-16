@@ -1,0 +1,21 @@
+name: Trigger Vercel Deploy Hook (uwebbox)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel Deploy Hook if configured
+        env:
+          HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$HOOK_URL" ]; then
+            curl -fsS -X POST "$HOOK_URL"
+            echo "Triggered Vercel Deploy Hook successfully."
+          else
+            echo "VERCEL_DEPLOY_HOOK_URL secret is not configured yet; skipping hook trigger."
+          fi
