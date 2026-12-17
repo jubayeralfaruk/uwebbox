@@ -22,10 +22,9 @@ const PRIMARY_NAV_LINKS = [
 ] as const;
 
 const MOBILE_SECONDARY_LINKS = [
-  { href: '/services/ai-automation', en: 'UWebBox Commerce AI (Meta & WhatsApp)', bn: 'UWebBox কমার্স এআই (মেটা ও হোয়াটসঅ্যাপ)' },
+  { href: '/services/ai-automation', en: 'UWebBox Commerce AI (Meta, WhatsApp & Voice)', bn: 'UWebBox কমার্স এআই (মেটা, হোয়াটসঅ্যাপ ও ভয়েস)' },
   { href: '/services/fraud-tracking', en: 'Fraud Shield & Courier API', bn: 'ফ্রড শিল্ড ও কুরিয়ার এপিআই' },
-  { href: '/services/ai-calling', en: 'AI Voice Calling & Order Confirmation', bn: 'এআই ভয়েস কলিং ও অর্ডার কনফার্মেশন' },
-  { href: '/web-development', en: 'Custom Websites & E-Commerce Stores', bn: 'কাস্টম ওয়েবসাইট ও ই-কমার্স স্টোর' },
+  { href: '/web-development', en: 'Custom Software & Web Engineering', bn: 'কাস্টম সফটওয়্যার ও ওয়েব ইঞ্জিনিয়ারিং' },
   { href: '/eye-chart', en: 'Smart Digital Eye Chart (iChart)', bn: 'স্মার্ট ডিজিটাল আই-চার্ট (iChart)' },
   { href: '/about', en: 'About UWebBox', bn: 'আমাদের সম্পর্কে' },
 ] as const;

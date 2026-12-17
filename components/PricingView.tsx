@@ -31,23 +31,25 @@ interface SaasPlan {
 const SAAS_PLANS: SaasPlan[] = [
   {
     id: 'free',
-    name: 'Free',
-    bnName: 'ফ্রি',
+    name: 'Free Forever • BYOK',
+    bnName: 'আজীবন ফ্রি • BYOK',
     usd: '$0',
     bdt: '৳০',
-    periodEn: '/month',
-    periodBn: '/মাস',
-    descEn: 'Explore UWebBox Commerce AI with starter automation quotas.',
-    descBn: 'প্রাথমিক অটোমেশন দিয়ে UWebBox কমার্স এআই পরীক্ষা করুন।',
+    periodEn: '/mo Forever',
+    periodBn: '/মাস আজীবন',
+    descEn:
+      'Start at ৳0/mo Forever with Your Own API Key (Gemini, Groq, or OpenRouter) within fair-usage limits.',
+    descBn:
+      'নিজস্ব API Key (Gemini, Groq বা OpenRouter) দিয়ে নির্দিষ্ট লিমিটের মধ্যে ৳০ প্ল্যাটফর্ম ফিতে আজীবন অটোমেশন চালান।',
     featuresEn: [
-      '1 Connected Social Page',
-      '50 AI Auto-Replies / month',
-      'Basic Fraud Risk Lookup',
+      'Bring Your Own API Key (Gemini, Groq, OpenRouter)',
+      '1 Connected Social Page within Fair-Usage Limits',
+      'Optional Pay-As-You-Go Backup Credits Anytime',
     ],
     featuresBn: [
-      '১টি সোশ্যাল পেজ কানেকশন',
-      'মাসে ৫০টি এআই অটো-রিপ্লাই',
-      'বেসিক ফ্রড রিস্ক চেক',
+      'নিজস্ব API Key ব্যবহার (Gemini, Groq, OpenRouter)',
+      'নির্দিষ্ট লিমিটের মধ্যে ১টি সোশ্যাল পেজ কানেকশন',
+      'প্রয়োজনে Pay-As-You-Go ব্যাকআপ ক্রেডিট টপ-আপ',
     ],
   },
   {
@@ -410,9 +412,95 @@ export default function PricingView({ settings }: { settings: SiteSettings }) {
                 </div>
               </>
             )}
+
+            {/* Forever Free (BYOK) FAQ + JSON-LD */}
+            <section className="pt-8 border-t border-slate-400/15 light:border-slate-200 space-y-6">
+              <div className="space-y-1.5 max-w-2xl">
+                <p className="text-xs font-semibold text-emerald-400 light:text-emerald-700">
+                  {t('Free Forever • BYOK', 'আজীবন ফ্রি • BYOK')}
+                </p>
+                <h2 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#07192D]">
+                  {t(
+                    'Frequently Asked Questions about Forever Free BYOK',
+                    'আজীবন ফ্রি BYOK সম্পর্কে সাধারণ জিজ্ঞাসা'
+                  )}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {[
+                  {
+                    qEn: 'How does Forever Free (BYOK) work?',
+                    qBn: 'আজীবন ফ্রি (BYOK) কীভাবে কাজ করে?',
+                    aEn: 'Connect your own Gemini, Groq, or OpenRouter API key inside app.uwebbox.com. You pay ৳0/mo platform fee within fair-usage limits—no credit card or forced 7-day trial expiration.',
+                    aBn: 'app.uwebbox.com পোর্টালে আপনার নিজস্ব Gemini, Groq বা OpenRouter API Key যুক্ত করুন। নির্দিষ্ট ফেয়ার-ইউজ লিমিটের মধ্যে ৳০ প্ল্যাটফর্ম ফিতে আজীবন অটোমেশন ব্যবহার করতে পারবেন।',
+                  },
+                  {
+                    qEn: 'Are there any hidden platform fees?',
+                    qBn: 'এতে কি কোনো লুকানো চার্জ বা হিডেন ফি আছে?',
+                    aEn: 'No. On the Free Forever BYOK tier, UWebBox charges ৳0 platform fee. Your AI token usage goes directly through your own API provider key.',
+                    aBn: 'না। ফ্রি ফরএভার BYOK প্ল্যানে UWebBox কোনো প্ল্যাটফর্ম ফি নেয় না। আপনার এআই টোকেন খরচ সরাসরি আপনার নিজের API প্রোভাইডার অ্যাকাউন্ট থেকে ব্যবহৃত হয়।',
+                  },
+                  {
+                    qEn: 'When do Pay-As-You-Go credits apply?',
+                    qBn: 'Pay-As-You-Go ক্রেডিট কখন কাজে লাগে?',
+                    aEn: 'If your own API key hits a rate limit during peak campaigns or you want UWebBox-managed failover backup, multi-channel scaling, or AI Voice Calling, you can top up Pay-As-You-Go credits or upgrade anytime.',
+                    aBn: 'ক্যাম্পেইনের সময় আপনার নিজস্ব API Key লিমিটে পৌঁছালে স্বয়ংক্রিয় ব্যাকআপ হিসেবে অথবা ব্যবসা বড় হলে আপনি Pay-As-You-Go ক্রেডিট টপ-আপ বা পেইড প্ল্যানে আপগ্রেড করতে পারবেন।',
+                  },
+                ].map((faq) => (
+                  <article
+                    key={faq.qEn}
+                    className="uwb-surface rounded-2xl p-6 space-y-2.5"
+                  >
+                    <h3 className="font-display text-base font-bold text-[#f8fafc] light:text-[#07192D]">
+                      {t(faq.qEn, faq.qBn)}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
+                      {t(faq.aEn, faq.aBn)}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         </section>
       </main>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: 'How does Forever Free (BYOK) work?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Start at ৳0/mo Forever with your own API key (Gemini, Groq, or OpenRouter) within fair-usage limits. Upgrade or top up Pay-As-You-Go failover backup credits only when your business scales.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: 'Are there any hidden platform fees?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'No. On the Free Forever BYOK tier, UWebBox charges ৳0 platform fee within fair-usage limits.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: 'When do Pay-As-You-Go failover backup credits apply?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Pay-As-You-Go credits are optional and only apply if you want managed failover backup when your own key hits a rate limit, or when you scale to multi-channel teams and AI Voice Calling.',
+                },
+              },
+            ],
+          }),
+        }}
+      />
 
       <SiteFooter settings={settings} />
     </div>

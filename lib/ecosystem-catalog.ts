@@ -136,7 +136,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     number: '02',
     name: 'Software & Web Engineering',
     shortName: 'Next.js Websites',
-    href: '/services/software-engineering',
+    href: '/web-development',
     kicker: 'Next.js Storefronts · Built-In Pixel & CAPI · Custom Portals',
     summary:
       'Fast, SEO-optimized Next.js websites and e-commerce platforms delivered with built-in Meta Pixel & CAPI tracking, courier delivery APIs, and custom admin dashboards.',
@@ -172,14 +172,14 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     number: '04',
     name: 'Digital Products',
     shortName: 'Software & Demos',
-    href: '/software',
-    kicker: 'Website Ecosystem · Clinical Eye Chart · 3D & AR/VR',
+    href: '/eye-chart',
+    kicker: 'Website Ecosystem · Clinical Eye Chart · Custom Software',
     summary:
-      'Ready-to-experience UWebBox software platforms and interactive demos, from our complete business website ecosystem to clinical vision and 3D showcase tools.',
+      'Ready-to-experience UWebBox software platforms and interactive demos, from our complete business website ecosystem to clinical vision tools.',
     focusAreas: [
-      'UWebBox Business & E-Commerce Website Ecosystem (/software)',
+      'UWebBox Business & E-Commerce Website Ecosystem (/web-development)',
       'Clinical Digital Eye Chart for clinics & optometrists (/eye-chart)',
-      '3D Animation Showcase Studio & upcoming AR/VR environments',
+      'Custom SaaS, ERP/POS & Android TV software engineering',
     ],
     status: 'active',
     statusLabel: 'Live Software & Interactive Demos',
@@ -189,7 +189,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     number: '05',
     name: 'Developer Resources & Open Source',
     shortName: 'Developers',
-    href: '/developers',
+    href: '/services/ai-automation',
     kicker: 'Open Source Tools · Clean APIs · Security Standards',
     summary:
       'Open-source browser tools, clean webhook & courier integration standards, and hardened Next.js engineering practices maintained by UWebBox.',
@@ -329,7 +329,7 @@ export const FUTURE_SERVICE_RECORDS: FutureServiceRecord[] = [
     availability: 'demo-preview',
     relatedProducts: ['fraud-checker-demo'],
     ctaLabel: 'Explore Commerce Intelligence',
-    ctaHref: '/services/commerce-intelligence',
+    ctaHref: '/services/fraud-tracking',
     seo: {
       title: 'Commerce Intelligence & Order Risk Systems',
       description:
@@ -365,8 +365,8 @@ export const FUTURE_PRODUCT_RECORDS: FutureProductRecord[] = [
     pricingModel: 'Custom package or full ecosystem deployment',
     licenseType: 'Dedicated Business Platform',
     availability: 'Available Now · Live Demos Ready',
-    documentationHref: '/software',
-    productHref: '/software',
+    documentationHref: '/web-development',
+    productHref: '/web-development',
     supportNote: 'Includes consultation, setup, and Meta Pixel integration.',
     seo: {
       title: 'UWebBox Software & Website Ecosystem',
@@ -431,8 +431,8 @@ export const FUTURE_PRODUCT_RECORDS: FutureProductRecord[] = [
     pricingModel: 'Free Studio Demo · Custom 3D Integration Available',
     licenseType: 'Open Source & Commercial Custom Builds',
     availability: 'Live Interactive Demo',
-    documentationHref: '/software/3d-animation',
-    productHref: '/software/3d-animation',
+    documentationHref: '/web-development',
+    productHref: '/web-development',
     supportNote: 'Test the live 3D studio or request custom 3D product visuals.',
     seo: {
       title: '3D Animation & Product Showcase Studio',
@@ -460,8 +460,8 @@ export const FUTURE_PRODUCT_RECORDS: FutureProductRecord[] = [
     pricingModel: 'Early access & custom brand showcases',
     licenseType: 'UWebBox Spatial Module',
     availability: 'Coming Soon · Early Access Booking',
-    documentationHref: '/software/ar-vr-environment',
-    productHref: '/software/ar-vr-environment',
+    documentationHref: '/web-development',
+    productHref: '/web-development',
     supportNote: 'Book a consultation for custom virtual showroom projects.',
     seo: {
       title: 'AR/VR Interactive Web Environments',

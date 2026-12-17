@@ -129,13 +129,13 @@ export default async function AboutPage() {
                   Core software and automation services
                 </h2>
               </div>
-              <Link
-                href="/contact"
+              <a
+                href="https://app.uwebbox.com"
                 className="uwb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl light:rounded-lg text-sm font-semibold whitespace-nowrap"
               >
-                <span>Start 7-Day Free Trial</span>
+                <span>Start Free Forever (BYOK)</span>
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
             </div>
 
             <div className="divide-y divide-slate-400/15 border-t border-b border-slate-400/15 light:divide-slate-200 light:border-slate-200">

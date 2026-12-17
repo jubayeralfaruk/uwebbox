@@ -7,9 +7,9 @@ export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/web-development',
-  title: 'Custom Websites & E-Commerce Stores — Built-in UWebBox Ecosystem Bridge',
+  title: 'Custom Software, Web Apps & E-Commerce Stores — UWebBox Engineering',
   description:
-    'Landing Pages, Full E-Commerce Stores, and Custom Web Apps by UWebBox with Built-in Fraud Shield & Meta CAPI Ready architecture.',
+    'Custom Business Software (SaaS, ERP/POS, Android TV apps), Landing Pages, and Full Next.js E-Commerce Stores with Built-in Fraud Shield & Meta CAPI.',
 });
 
 export default async function WebDevelopmentPage() {

@@ -126,10 +126,10 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href="/services/software-engineering"
+                  href="/web-development"
                   className="hover:text-white transition-colors"
                 >
-                  Next.js Websites (Pixel &amp; CAPI)
+                  Custom Software &amp; Next.js Websites
                 </Link>
               </li>
               <li>
@@ -137,15 +137,7 @@ export default function SiteFooter({ settings }: SiteFooterProps) {
                   href="/services/ai-automation"
                   className="hover:text-white transition-colors"
                 >
-                  Meta &amp; WhatsApp Automation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ai-calling"
-                  className="hover:text-white transition-colors"
-                >
-                  AI Voice Calling
+                  Meta, WhatsApp &amp; AI Voice Automation
                 </Link>
               </li>
               <li>

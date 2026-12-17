@@ -172,11 +172,16 @@ export default function HomeShowcase({
               {/* Offering 1: UWebBox Commerce AI (Flagship) */}
               <article className="lg:col-span-7 uwb-surface rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6 border-[#38bdf8]/30 light:border-[#0C335A]/20">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] light:bg-[#0C335A] light:text-white text-xs font-semibold">
-                      <Bot className="w-3.5 h-3.5" />
-                      <span>{t('Flagship SaaS', 'ফ্ল্যাগশিপ SaaS')}</span>
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38bdf8]/15 text-[#38bdf8] light:bg-[#0C335A] light:text-white text-xs font-semibold">
+                        <Bot className="w-3.5 h-3.5" />
+                        <span>{t('Flagship SaaS', 'ফ্ল্যাগশিপ SaaS')}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 light:bg-emerald-50 light:text-emerald-700 border border-emerald-500/25 light:border-emerald-200 text-xs font-semibold">
+                        <span>{t('Free Forever • BYOK', 'আজীবন ফ্রি • BYOK')}</span>
+                      </span>
+                    </div>
                     <span className="text-xs font-mono text-[#94a3b8] light:text-slate-500">
                       app.uwebbox.com
                     </span>
@@ -186,8 +191,8 @@ export default function HomeShowcase({
                   </h3>
                   <p className="text-sm sm:text-base text-[#94a3b8] light:text-slate-600 leading-relaxed">
                     {t(
-                      'End-to-end F-Commerce & E-Commerce AI automation. Auto-reply to Facebook comments, Messenger, Instagram & WhatsApp, verify customer courier risk in real time, and confirm COD orders with AI Voice Calling.',
-                      'ফেসবুক কমেন্ট, মেসেঞ্জার, ইনস্টাগ্রাম ও হোয়াটসঅ্যাপে অটো-রিপ্লাই, রিয়েল-টাইম কুরিয়ার ফ্রড চেক এবং এআই ভয়েস কলের মাধ্যমে সিওডি অর্ডার কনফার্মেশন।'
+                      'Start at ৳0/mo Forever with Your Own API Key (Gemini, Groq, or OpenRouter) within fair-usage limits. Automate Facebook comments, Messenger, Instagram & WhatsApp, verify courier fraud risk in real time, and top up Pay-As-You-Go failover backup credits only when your business scales.',
+                      'নিজস্ব API Key (Gemini, Groq বা OpenRouter) দিয়ে নির্দিষ্ট লিমিটের মধ্যে ৳০ প্ল্যাটফর্ম ফিতে আজীবন অটোমেশন চালান। ব্যবসা বড় হলে তখনই কেবল Pay-As-You-Go ব্যাকআপ ক্রেডিট বা পেইড প্ল্যানে আপগ্রেড করুন।'
                     )}
                   </p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 text-sm text-slate-300 light:text-slate-700">

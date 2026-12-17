@@ -120,7 +120,7 @@ export default function ContactBriefForm({
       <div className="lg:col-span-5 space-y-6">
         <div className="space-y-3">
           <p className="text-xs font-semibold tracking-wide text-[#38bdf8] light:text-[#0C335A]">
-            7-Day Free Trial · Consultation · Package Desk
+            Free Forever (BYOK) · Consultation · Package Desk
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-[#f8fafc] light:text-[#07192D] [text-wrap:balance]">
             {heading}
@@ -163,7 +163,7 @@ export default function ContactBriefForm({
           </div>
           <div className="flex items-center gap-3">
             <CalendarCheck className="w-4 h-4 text-[#38bdf8] light:text-[#0C335A] shrink-0" />
-            <span>7-day free trial activation — switch to a paid package after 7 days</span>
+            <span>Free Forever (BYOK) on Commerce AI — pay only when you scale</span>
           </div>
         </div>
       </div>

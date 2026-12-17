@@ -21,18 +21,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: number;
   }> = [
     { path: '/', changeFrequency: 'weekly', priority: 1.0 },
+    { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/services/ai-automation', changeFrequency: 'weekly', priority: 0.95 },
+    { path: '/services/fraud-tracking', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/eye-chart', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/web-development', changeFrequency: 'weekly', priority: 0.95 },
     { path: '/pricing', changeFrequency: 'weekly', priority: 0.95 },
-    { path: '/eye-chart', changeFrequency: 'monthly', priority: 0.9 },
-    { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/services/software-engineering', changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/services/ai-automation', changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/services/ai-calling', changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/services/fraud-tracking', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
     { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
+    { path: '/data-deletion', changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   return routes.map((route) => ({

@@ -45,6 +45,11 @@ const nextConfig: NextConfig = {
     async redirects() {
       return [
         {
+          source: '/products',
+          destination: '/services',
+          permanent: true,
+        },
+        {
           source: '/products/eye-chart',
           destination: '/eye-chart',
           permanent: true,
@@ -55,23 +60,78 @@ const nextConfig: NextConfig = {
           permanent: true,
         },
         {
-          source: '/products/3d-studio',
-          destination: '/software',
+          source: '/software',
+          destination: '/web-development',
           permanent: true,
         },
         {
-          source: '/3d-animation',
-          destination: '/software',
-          permanent: true,
-        },
-        {
-          source: '/ar-vr-environment',
-          destination: '/software',
+          source: '/services/software-engineering',
+          destination: '/web-development',
           permanent: true,
         },
         {
           source: '/services/web-commerce',
           destination: '/web-development',
+          permanent: true,
+        },
+        {
+          source: '/work',
+          destination: '/web-development',
+          permanent: true,
+        },
+        {
+          source: '/products/3d-studio',
+          destination: '/web-development',
+          permanent: true,
+        },
+        {
+          source: '/3d-animation',
+          destination: '/web-development',
+          permanent: true,
+        },
+        {
+          source: '/ar-vr-environment',
+          destination: '/web-development',
+          permanent: true,
+        },
+        {
+          source: '/services/commerce-intelligence',
+          destination: '/services/fraud-tracking',
+          permanent: true,
+        },
+        {
+          source: '/courier-check',
+          destination: '/services/fraud-tracking',
+          permanent: true,
+        },
+        {
+          source: '/services/ai-calling',
+          destination: '/services/ai-automation',
+          permanent: true,
+        },
+        {
+          source: '/ai-lab',
+          destination: '/services/ai-automation',
+          permanent: true,
+        },
+        {
+          source: '/developers',
+          destination: '/services/ai-automation',
+          permanent: true,
+        },
+        {
+          source: '/f-commerce',
+          destination: '/services/ai-automation',
+          permanent: true,
+        },
+        {
+          source: '/insights',
+          destination: '/',
+          permanent: true,
+        },
+        {
+          source: '/portal',
+          destination: 'https://app.uwebbox.com',
           permanent: true,
         },
       ];

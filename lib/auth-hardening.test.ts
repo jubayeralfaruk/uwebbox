@@ -15,11 +15,7 @@ import {
   verifyGoogleIdToken,
   verifyResearchInteractionOwnership,
 } from './server/auth';
-import { POST as postResearch } from '../app/api/research/route';
-import { GET as getResearchById } from '../app/api/research/[id]/route';
-import { POST as postThink } from '../app/api/ai/think/route';
 import { POST as postLogin } from '../app/api/auth/login/route';
-import { POST as postRegister } from '../app/api/auth/register/route';
 import { POST as postAdminSetup } from '../app/api/auth/admin-setup/route';
 import { GET as getAuthStatus } from '../app/api/auth/status/route';
 
@@ -47,121 +43,6 @@ function makeRequest(
     body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
   });
 }
-
-test('rejects unauthenticated requests to all Gemini AI endpoints with 401', async () => {
-  resetSecurityRegistriesForTest();
-
-  const resThink = await postThink(
-    makeRequest('http://localhost:3000/api/ai/think', {
-      method: 'POST',
-      body: { prompt: 'Design a secure Next.js e-commerce backend architecture.' },
-    })
-  );
-  assert.equal(resThink.status, 401);
-
-  const resResearchCreate = await postResearch(
-    makeRequest('http://localhost:3000/api/research', {
-      method: 'POST',
-      body: { query: 'Compare Steadfast and Pathao API rate limits in 2026' },
-    })
-  );
-  assert.equal(resResearchCreate.status, 401);
-
-  const resResearchPoll = await getResearchById(
-    makeRequest('http://localhost:3000/api/research/int_abc12345'),
-    { params: Promise.resolve({ id: 'int_abc12345' }) }
-  );
-  assert.equal(resResearchPoll.status, 401);
-});
-
-test('enforces least-privilege AI policy (clients blocked from Deep Research by default)', async () => {
-  resetSecurityRegistriesForTest();
-  const prevFlag = process.env.AI_LAB_ALLOW_CLIENT_RESEARCH;
-  delete process.env.AI_LAB_ALLOW_CLIENT_RESEARCH;
-
-  try {
-    const clientToken = signSessionToken({
-      sub: 'usr-client-1',
-      email: 'client@example.com',
-      name: 'Client User',
-      role: 'client',
-    });
-
-    assert.equal(
-      evaluateAiAccess(
-        { sub: 'usr-client-1', email: 'client@example.com', name: 'Client', role: 'client' },
-        'think'
-      ).allowed,
-      true
-    );
-
-    const res = await postResearch(
-      makeRequest('http://localhost:3000/api/research', {
-        method: 'POST',
-        token: clientToken,
-        body: { query: 'Compare Steadfast and Pathao API rate limits in 2026' },
-      })
-    );
-    assert.equal(res.status, 403);
-  } finally {
-    if (prevFlag !== undefined) process.env.AI_LAB_ALLOW_CLIENT_RESEARCH = prevFlag;
-  }
-});
-
-test('enforces AI research interaction ownership and blocks arbitrary ID polling', async () => {
-  resetSecurityRegistriesForTest();
-
-  const adminAToken = signSessionToken({
-    sub: 'admin-a',
-    email: 'admin-a@uwebboxx.com',
-    name: 'Admin A',
-    role: 'admin',
-  });
-  const adminBToken = signSessionToken({
-    sub: 'admin-b',
-    email: 'admin-b@uwebboxx.com',
-    name: 'Admin B',
-    role: 'admin',
-  });
-
-  registerResearchInteraction('int_owned_by_a', 'admin-a');
-
-  // Owner passes ownership verification
-  assert.equal(
-    verifyResearchInteractionOwnership('int_owned_by_a', 'admin-a').allowed,
-    true
-  );
-
-  // Different admin receives 403 Forbidden
-  const crossUserRes = await getResearchById(
-    makeRequest('http://localhost:3000/api/research/int_owned_by_a', {
-      token: adminBToken,
-      ip: '203.0.113.21',
-    }),
-    { params: Promise.resolve({ id: 'int_owned_by_a' }) }
-  );
-  assert.equal(crossUserRes.status, 403);
-
-  // Arbitrary untracked interaction ID receives 404 Not Found (never polls provider)
-  const arbitraryRes = await getResearchById(
-    makeRequest('http://localhost:3000/api/research/int_arbitrary_guess_999', {
-      token: adminAToken,
-      ip: '203.0.113.22',
-    }),
-    { params: Promise.resolve({ id: 'int_arbitrary_guess_999' }) }
-  );
-  assert.equal(arbitraryRes.status, 404);
-
-  // Malformed interaction ID receives 400 Bad Request
-  const badIdRes = await getResearchById(
-    makeRequest('http://localhost:3000/api/research/bad%20id!', {
-      token: adminAToken,
-      ip: '203.0.113.23',
-    }),
-    { params: Promise.resolve({ id: 'bad id!' }) }
-  );
-  assert.equal(badIdRes.status, 400);
-});
 
 test('enforces per-user AI rate limiting even across rotating IPs', () => {
   resetSecurityRegistriesForTest();
@@ -457,39 +338,16 @@ test('redacts sensitive status fields from unauthenticated /api/auth/status and 
     const publicStatus = await publicStatusRes.json();
     assert.deepEqual(Object.keys(publicStatus), ['needsAdminSetup']);
 
-    // 2. Existing client registration & login continue to work seamlessly
-    const regRes = await postRegister(
-      makeRequest('http://localhost:3000/api/auth/register', {
-        method: 'POST',
-        ip: '203.0.113.60',
-        body: {
-          name: 'Portal Client',
-          email: 'portal-client@example.com',
-          phone: '01711000222',
-          password: 'ClientPassword123',
-        },
-      })
-    );
-    assert.equal(regRes.status, 201);
-
-    const clientLoginRes = await postLogin(
-      makeRequest('http://localhost:3000/api/auth/login', {
-        method: 'POST',
-        ip: '203.0.113.61',
-        body: {
-          email: 'portal-client@example.com',
-          password: 'ClientPassword123',
-        },
-      })
-    );
-    assert.equal(clientLoginRes.status, 200);
-    const clientLoginJson = await clientLoginRes.json();
-    assert.equal(clientLoginJson.user.role, 'client');
-
-    // Client token still receives minimal status (no server env leakage)
+    // 2. Client token still receives minimal status (no server env leakage)
+    const clientToken = signSessionToken({
+      sub: 'usr-client-status',
+      email: 'portal-client@example.com',
+      name: 'Portal Client',
+      role: 'client',
+    });
     const clientStatusRes = await getAuthStatus(
       makeRequest('http://localhost:3000/api/auth/status', {
-        token: clientLoginJson.token,
+        token: clientToken,
       })
     );
     const clientStatus = await clientStatusRes.json();

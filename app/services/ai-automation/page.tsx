@@ -71,23 +71,29 @@ export default async function AiAutomationPage() {
 
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               <div className="max-w-3xl space-y-4">
-                <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
-                  Meta AI &amp; Messaging Automation · Facebook · Messenger · WhatsApp
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
+                    Meta AI &amp; Messaging Automation · Facebook · Messenger · WhatsApp
+                  </p>
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 light:bg-emerald-400/20 light:text-emerald-100 border border-emerald-400/30 text-[11px] font-semibold">
+                    Free Forever • BYOK
+                  </span>
+                </div>
                 <h1 className="font-display text-[clamp(2rem,3.6vw,3.2rem)] font-bold tracking-tight leading-[1.08] text-[#f8fafc] light:text-white [text-wrap:balance]">
                   Turn Facebook comments into confirmed Messenger &amp; WhatsApp orders automatically.
                 </h1>
                 <p className="text-base text-[#94a3b8] light:text-slate-200/90 leading-relaxed max-w-2xl">
-                  Hide unwanted comments instantly, bring interested buyers from your ad posts straight into Messenger, capture their WhatsApp number &amp; address, and confirm orders—without losing night-time leads.
+                  Start at ৳0/mo Forever with Your Own API Key (Gemini, Groq, or OpenRouter) within fair-usage limits. Upgrade or top up Pay-As-You-Go failover backup credits only when your business scales.
                 </p>
               </div>
 
               <a
-                href="#inquiry"
+                href="https://app.uwebbox.com"
                 className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold whitespace-nowrap shrink-0 w-fit"
               >
                 <CalendarCheck className="w-4 h-4" />
-                <span>Start 7-Day Free Trial</span>
+                <span>Start Free Forever (BYOK)</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -118,10 +124,10 @@ export default async function AiAutomationPage() {
                   </h2>
                 </div>
                 <Link
-                  href="/services/ai-calling"
+                  href="/pricing"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#38bdf8] hover:text-sky-200 light:text-[#0C335A] light:hover:text-[#124476] whitespace-nowrap shrink-0"
                 >
-                  <span>Also see AI Voice Calling</span>
+                  <span>View Forever Free (BYOK) &amp; Paid Plans</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -146,9 +152,80 @@ export default async function AiAutomationPage() {
                 })}
               </div>
             </div>
+            <div className="pt-8 border-t border-slate-400/15 light:border-slate-200 space-y-6">
+              <div className="space-y-1.5 max-w-2xl">
+                <p className="text-xs font-semibold text-emerald-400 light:text-emerald-700">
+                  Free Forever • BYOK
+                </p>
+                <h2 className="font-display text-2xl font-bold text-[#f8fafc] light:text-[#07192D]">
+                  Forever Free (BYOK) Frequently Asked Questions
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {[
+                  {
+                    q: 'How does Forever Free (BYOK) work?',
+                    a: 'Connect your own Gemini, Groq, or OpenRouter API key inside app.uwebbox.com. You pay ৳0/mo platform fee within fair-usage limits—no forced trial expiration.',
+                  },
+                  {
+                    q: 'Are there any hidden platform fees?',
+                    a: 'No. On the Free Forever BYOK tier, UWebBox charges ৳0 platform fee. Your AI token usage goes directly through your own API key.',
+                  },
+                  {
+                    q: 'When do Pay-As-You-Go credits apply?',
+                    a: 'Pay-As-You-Go credits are optional and only apply when you want managed failover backup if your key hits rate limits, or when you scale to multi-channel teams and AI Voice Calling.',
+                  },
+                ].map((faq) => (
+                  <article key={faq.q} className="uwb-surface rounded-2xl p-6 space-y-2">
+                    <h3 className="font-display text-base font-bold text-[#f8fafc] light:text-[#07192D]">
+                      {faq.q}
+                    </h3>
+                    <p className="text-sm text-[#94a3b8] light:text-slate-600 leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </main>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: [
+              {
+                '@type': 'Question',
+                name: 'How does Forever Free (BYOK) work?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Start at ৳0/mo Forever with your own API key (Gemini, Groq, or OpenRouter) within fair-usage limits. Upgrade or top up Pay-As-You-Go failover backup credits only when your business scales.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: 'Are there any hidden platform fees?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'No. On the Free Forever BYOK tier, UWebBox charges ৳0 platform fee within fair-usage limits.',
+                },
+              },
+              {
+                '@type': 'Question',
+                name: 'When do Pay-As-You-Go credits apply?',
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: 'Pay-As-You-Go credits are optional and only apply if you want managed failover backup when your own key hits a rate limit, or when you scale to multi-channel teams and AI Voice Calling.',
+                },
+              },
+            ],
+          }),
+        }}
+      />
 
       <SiteFooter settings={settings} />
     </div>

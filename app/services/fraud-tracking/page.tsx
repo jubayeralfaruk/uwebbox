@@ -103,17 +103,17 @@ export default async function FraudTrackingServicePage() {
                 </p>
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <a
-                    href="#inquiry"
+                    href="https://app.uwebbox.com"
                     className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg light:!bg-white light:hover:!bg-sky-50 light:!text-[#0C335A] text-sm font-semibold"
                   >
                     <CalendarCheck className="w-4 h-4" />
-                    <span>Start 7-Day Free Trial</span>
+                    <span>Start Free Forever (BYOK)</span>
                   </a>
                   <Link
-                    href="/software"
+                    href="/web-development"
                     className="inline-flex items-center gap-2 h-12 px-5 rounded-xl light:rounded-lg border border-slate-400/25 light:border-white/30 text-sm font-semibold text-[#f8fafc] light:text-white hover:bg-white/10"
                   >
-                    <span>Explore Full Website Ecosystem</span>
+                    <span>Explore Custom Software &amp; Websites</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>

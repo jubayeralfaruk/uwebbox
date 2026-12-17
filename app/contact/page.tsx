@@ -9,9 +9,9 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/contact',
-  title: 'Contact & Start 7-Day Free Trial',
+  title: 'Contact & Project Consultation',
   description:
-    'Start a 7-day free trial or talk directly with the UWebBox team about Next.js websites, Meta & WhatsApp automation, AI voice calling, and courier fraud protection.',
+    'Talk directly with the UWebBox team about Free Forever (BYOK) Commerce AI, Next.js websites, custom business software, iChart, and courier fraud protection.',
 });
 
 export default async function ContactPage() {

@@ -11,9 +11,9 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/services',
-  title: 'Services & Packages — Websites, AI Automation, Voice Calling & Fraud Protection',
+  title: 'Services & Packages — Websites, AI Automation & Fraud Protection',
   description:
-    'Explore UWebBox service packages, 7-day free trial onboarding, Next.js website builds (with included Meta Pixel & CAPI), AI voice calling, and courier fraud protection.',
+    'Explore UWebBox service packages, Free Forever (BYOK) Commerce AI onboarding, Next.js website & custom software builds, and courier fraud protection.',
 });
 
 export default async function ServicesOverviewPage() {
@@ -41,21 +41,21 @@ export default async function ServicesOverviewPage() {
               <p className="text-sm sm:text-base text-[#94a3b8] light:text-slate-600 leading-relaxed max-w-2xl">
                 {cms.servicesPage.subheadline}{' '}
                 <Link
-                  href="/products"
+                  href="/web-development"
                   className="font-semibold text-[#38bdf8] light:text-[#0C335A] underline underline-offset-4"
                 >
-                  View Software &amp; Products
+                  Explore Custom Software &amp; Websites
                 </Link>
                 .
               </p>
             </div>
 
             <a
-              href="#book"
+              href="https://app.uwebbox.com"
               className="uwb-btn-primary inline-flex items-center gap-2 h-12 px-6 rounded-xl light:rounded-lg text-sm font-semibold whitespace-nowrap shrink-0 w-fit"
             >
               <CalendarCheck className="w-4 h-4" />
-              <span>Start 7-Day Free Trial</span>
+              <span>Start Free Forever (BYOK)</span>
             </a>
           </div>
         </section>
@@ -66,7 +66,7 @@ export default async function ServicesOverviewPage() {
               <div className="space-y-2 max-w-2xl">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#38bdf8] light:text-[#0C335A]">
                   <Layers className="w-4 h-4" />
-                  <span>Service Packages &amp; 7-Day Trial Policy</span>
+                  <span>Service Packages &amp; Free Forever (BYOK)</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f8fafc] light:text-[#07192D] tracking-tight">
                   {cms.servicesPage.packagesHeading}

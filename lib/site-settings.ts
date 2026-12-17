@@ -68,7 +68,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   heroHeadline: 'High-speed Next.js websites, AI automation, and business software.',
   heroSubheadline:
     'We build conversion-ready websites with built-in tracking & courier integration, automate Facebook comments, Messenger, WhatsApp & voice calls, and deliver specialized digital software.',
-  heroPrimaryCta: 'Start 7-Day Free Trial',
+  heroPrimaryCta: 'Start Free Forever (BYOK)',
   heroSecondaryCta: 'Explore Software',
   supportEmail: PRIMARY_SUPPORT_EMAIL,
   secondaryEmail: ALTERNATE_CONTACT_EMAIL,
