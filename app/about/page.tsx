@@ -6,7 +6,7 @@ import { buildPageMetadata, formatDisplayBrandName } from '@/lib/site-settings';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/about',

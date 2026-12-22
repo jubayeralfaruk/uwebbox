@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { CmsContentUpdateSchema, type CmsContent } from '@/lib/cms-content';
-import { hasNoSqlOperators } from '@/lib/security';
 import {
   authenticateRequest,
   extractClientIp,
   getApiFirewall,
+  parseSafeJsonBody,
 } from '@/lib/server/auth';
 import { getCmsContent, updateCmsContent } from '@/lib/server/mongodb';
 
@@ -68,24 +68,15 @@ export async function PATCH(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
+  const bodyCheck = await parseSafeJsonBody(req, 262_144);
+  if (!bodyCheck.ok) {
     return NextResponse.json(
-      { error: 'Invalid JSON payload.' },
-      { status: 400 }
+      { error: bodyCheck.error },
+      { status: bodyCheck.status }
     );
   }
 
-  if (hasNoSqlOperators(body)) {
-    return NextResponse.json(
-      { error: 'Invalid input payload.' },
-      { status: 400 }
-    );
-  }
-
-  const parsed = CmsContentUpdateSchema.safeParse(body);
+  const parsed = CmsContentUpdateSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || 'Invalid CMS payload.' },

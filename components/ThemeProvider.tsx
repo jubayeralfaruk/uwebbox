@@ -53,9 +53,16 @@ function writeThemeCookie(value: ThemePreference) {
   const isProdDomain =
     hostname === 'uwebbox.com' || hostname.endsWith('.uwebbox.com');
   const domainPart = isProdDomain ? '; Domain=.uwebbox.com' : '';
+  const securePart =
+    typeof window !== 'undefined' && window.location.protocol === 'https:'
+      ? '; Secure'
+      : '';
+  if (isProdDomain) {
+    document.cookie = `${THEME_COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax${securePart}`;
+  }
   document.cookie = `${THEME_COOKIE_NAME}=${encodeURIComponent(
     value
-  )}${domainPart}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+  )}${domainPart}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${securePart}`;
 }
 
 function resolveThemePreference(pref: ThemePreference): ThemeMode {

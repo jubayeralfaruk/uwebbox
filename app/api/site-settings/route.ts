@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import { hasNoSqlOperators } from '@/lib/security';
 import { SiteSettingsUpdateSchema } from '@/lib/site-settings';
 import {
   authenticateRequest,
   extractClientIp,
   getApiFirewall,
+  parseSafeJsonBody,
 } from '@/lib/server/auth';
 import { getSiteSettings, updateSiteSettings } from '@/lib/server/mongodb';
 
@@ -70,21 +70,15 @@ export async function PATCH(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400, headers: corsHeaders });
-  }
-
-  if (hasNoSqlOperators(body)) {
+  const bodyCheck = await parseSafeJsonBody(req, 32_768);
+  if (!bodyCheck.ok) {
     return NextResponse.json(
-      { error: 'Invalid input payload.' },
-      { status: 400, headers: corsHeaders }
+      { error: bodyCheck.error },
+      { status: bodyCheck.status, headers: corsHeaders }
     );
   }
 
-  const parsed = SiteSettingsUpdateSchema.safeParse(body);
+  const parsed = SiteSettingsUpdateSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || 'Invalid settings payload.' },

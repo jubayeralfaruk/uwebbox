@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { DEFAULT_CMS_CONTENT, type CmsHeroTab } from '@/lib/cms-content';
 import CmsIcon from './CmsIcon';
@@ -76,12 +75,9 @@ export default function HeroArchitectureCanvas({
         </div>
       </div>
 
-      <motion.div
+      <div
         key={current.id}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
-        className="space-y-4"
+        className="space-y-4 transition-opacity duration-200"
       >
         <div className="space-y-1.5">
           <h2 className="font-display text-lg font-bold text-[#f8fafc] light:text-white tracking-tight">
@@ -107,7 +103,7 @@ export default function HeroArchitectureCanvas({
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
 
       <div className="flex items-center justify-between gap-3 pt-1 text-xs">
         <span className="text-[#94a3b8] light:text-slate-300 truncate">

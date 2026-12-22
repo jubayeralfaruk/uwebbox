@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ServiceCreateSchema, hasNoSqlOperators } from '@/lib/security';
+import { ServiceCreateSchema } from '@/lib/security';
 import {
   authenticateRequest,
   extractClientIp,
   getApiFirewall,
+  parseSafeJsonBody,
 } from '@/lib/server/auth';
 import { createService, listServices } from '@/lib/server/mongodb';
 
@@ -36,21 +37,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  const bodyCheck = await parseSafeJsonBody(req, 16_384);
+  if (!bodyCheck.ok) {
+    return NextResponse.json({ error: bodyCheck.error }, { status: bodyCheck.status });
   }
 
-  if (hasNoSqlOperators(body)) {
-    return NextResponse.json(
-      { error: 'Invalid input payload.' },
-      { status: 400 }
-    );
-  }
-
-  const parsed = ServiceCreateSchema.safeParse(body);
+  const parsed = ServiceCreateSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || 'Invalid service details.' },

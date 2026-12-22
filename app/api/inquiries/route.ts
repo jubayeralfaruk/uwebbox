@@ -3,7 +3,7 @@ import { InquiryCreateSchema } from '@/lib/security';
 import {
   authenticateRequest,
   extractClientIp,
-  getApiFirewall,
+  getLeadFirewall,
   parseSafeJsonBody,
   verifyPublicSubmissionGuard,
 } from '@/lib/server/auth';
@@ -31,11 +31,11 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const clientIp = extractClientIp(req);
-  const fw = getApiFirewall().check(clientIp);
+  const fw = getLeadFirewall().check(`inquiry:${clientIp}`);
   if (!fw.allowed) {
     return NextResponse.json(
       { error: `Too many requests. Retry in ${fw.retryAfterSec}s.` },
-      { status: 429 }
+      { status: 429, headers: { 'Retry-After': String(fw.retryAfterSec) } }
     );
   }
 

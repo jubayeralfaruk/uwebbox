@@ -214,12 +214,15 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
         const mongoose = mod.default;
         const { Schema } = mongoose;
 
-        if (Number(mongoose.connection.readyState) !== 1) {
+        if (Number(mongoose.connection.readyState) === 2) {
+          await mongoose.connection.asPromise();
+        } else if (Number(mongoose.connection.readyState) !== 1) {
           await mongoose.connect(uri, {
             serverSelectionTimeoutMS: 5000,
             socketTimeoutMS: 20000,
-            maxPoolSize: 10,
-            minPoolSize: 1,
+            maxPoolSize: 5,
+            minPoolSize: 0,
+            maxIdleTimeMS: 30000,
           });
         }
 
@@ -442,8 +445,23 @@ async function getMongoBundle(): Promise<MongoModelsBundle | null> {
       });
     }
 
-    const bundle = await globalForUWebBox.__uwebboxMongoBundlePromise;
+    let bundle = await globalForUWebBox.__uwebboxMongoBundlePromise;
     if (!bundle || Number(bundle.mongoose.connection.readyState) !== 1) {
+      // Reset stale/disconnected cached promise so the next request can reconnect cleanly
+      globalForUWebBox.__uwebboxMongoBundlePromise = undefined;
+      if (bundle && Number(bundle.mongoose.connection.readyState) === 0) {
+        await bundle.mongoose.connect(uri, {
+          serverSelectionTimeoutMS: 5000,
+          socketTimeoutMS: 20000,
+          maxPoolSize: 5,
+          minPoolSize: 0,
+          maxIdleTimeMS: 30000,
+        }).catch(() => undefined);
+        if (Number(bundle.mongoose.connection.readyState) === 1) {
+          globalForUWebBox.__uwebboxMongoBundlePromise = Promise.resolve(bundle);
+          return bundle;
+        }
+      }
       return null;
     }
     return bundle;

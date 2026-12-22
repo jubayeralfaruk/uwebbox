@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getStorageMode, hasAnyAdminUser } from '@/lib/server/mongodb';
 import {
   authenticateRequest,
+  extractClientIp,
+  getApiFirewall,
   getConfiguredAdminEmail,
   isEnvAdminAuthMisconfigured,
   isEnvAdminPasscodeConfigured,
@@ -9,6 +11,14 @@ import {
 import { isSmtpConfigured } from '@/lib/server/mailer';
 
 export async function GET(req: NextRequest) {
+  const fw = getApiFirewall().check(`auth-status:${extractClientIp(req)}`);
+  if (!fw.allowed) {
+    return NextResponse.json(
+      { error: `Rate limit exceeded. Retry in ${fw.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
+
   const adminExists = await hasAnyAdminUser();
   const hasEnvAdminPasscode = isEnvAdminPasscodeConfigured();
   const needsAdminSetup = !hasEnvAdminPasscode && !adminExists;

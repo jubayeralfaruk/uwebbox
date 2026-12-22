@@ -58,6 +58,7 @@ const globalForAuth = globalThis as unknown as {
   __uwebboxEphemeralJwtSecret?: string;
   __uwebboxAuthFirewall?: SlidingWindowFirewall;
   __uwebboxApiFirewall?: SlidingWindowFirewall;
+  __uwebboxLeadFirewall?: SlidingWindowFirewall;
   __uwebboxAiIpFirewall?: SlidingWindowFirewall;
   __uwebboxAiUserClientFirewall?: SlidingWindowFirewall;
   __uwebboxAiUserAdminFirewall?: SlidingWindowFirewall;
@@ -95,6 +96,13 @@ export function getApiFirewall(): SlidingWindowFirewall {
     globalForAuth.__uwebboxApiFirewall = new SlidingWindowFirewall(60, 60_000);
   }
   return globalForAuth.__uwebboxApiFirewall;
+}
+
+export function getLeadFirewall(): SlidingWindowFirewall {
+  if (!globalForAuth.__uwebboxLeadFirewall) {
+    globalForAuth.__uwebboxLeadFirewall = new SlidingWindowFirewall(6, 5 * 60_000);
+  }
+  return globalForAuth.__uwebboxLeadFirewall;
 }
 
 function getAiIpFirewall(): SlidingWindowFirewall {
@@ -294,10 +302,17 @@ export function resetSecurityRegistriesForTest(): void {
   globalForAuth.__uwebboxAiUserClientFirewall = undefined;
   globalForAuth.__uwebboxAiUserAdminFirewall = undefined;
   globalForAuth.__uwebboxAiPollUserFirewall = undefined;
+  globalForAuth.__uwebboxLeadFirewall = undefined;
   globalForAuth.__uwebboxAdminSetupInFlight = false;
 }
 
 export function extractClientIp(req: NextRequest): string {
+  const cfIp = req.headers.get('cf-connecting-ip')?.trim();
+  if (cfIp) return cfIp;
+  const vercelIp = req.headers.get('x-vercel-forwarded-for');
+  if (vercelIp) {
+    return vercelIp.split(',')[0].trim();
+  }
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) {
     return forwarded.split(',')[0].trim();

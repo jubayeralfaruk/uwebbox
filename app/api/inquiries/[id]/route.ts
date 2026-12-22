@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { InquiryStatusUpdateSchema, hasNoSqlOperators } from '@/lib/security';
+import { InquiryStatusUpdateSchema } from '@/lib/security';
 import {
   authenticateRequest,
   extractClientIp,
   getApiFirewall,
+  parseSafeJsonBody,
 } from '@/lib/server/auth';
 import { updateInquiryStatusById } from '@/lib/server/mongodb';
 
@@ -32,21 +33,12 @@ export async function PATCH(
     return NextResponse.json({ error: 'Invalid inquiry ID.' }, { status: 400 });
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  const bodyCheck = await parseSafeJsonBody(req, 8192);
+  if (!bodyCheck.ok) {
+    return NextResponse.json({ error: bodyCheck.error }, { status: bodyCheck.status });
   }
 
-  if (hasNoSqlOperators(body)) {
-    return NextResponse.json(
-      { error: 'Invalid input payload.' },
-      { status: 400 }
-    );
-  }
-
-  const parsed = InquiryStatusUpdateSchema.safeParse(body);
+  const parsed = InquiryStatusUpdateSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || 'Invalid inquiry status.' },

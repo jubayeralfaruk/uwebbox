@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import {
   ArrowRight,
   Bot,
@@ -61,12 +60,7 @@ export default function HomeShowcase({
 
           <div className="relative max-w-[1200px] mx-auto px-6 py-16 lg:py-22">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-7 space-y-6"
-              >
+              <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-4">
                   <p className="text-xs font-semibold text-[#38bdf8] light:text-sky-300 tracking-wide">
                     {t(
@@ -126,20 +120,11 @@ export default function HomeShowcase({
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.34,
-                  delay: 0.05,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="lg:col-span-5 flex flex-col"
-              >
+              <div className="lg:col-span-5 flex flex-col">
                 <HeroArchitectureCanvas tabs={cms.home.heroTabs} />
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>

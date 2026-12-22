@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { authenticateRequest } from '@/lib/server/auth';
+import {
+  authenticateRequest,
+  extractClientIp,
+  getApiFirewall,
+  parseSafeJsonBody,
+} from '@/lib/server/auth';
 import { updateIchartLeadStatus } from '@/lib/server/mongodb';
 
 const PatchSchema = z.object({
@@ -11,6 +16,14 @@ export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  const fw = getApiFirewall().check(extractClientIp(req));
+  if (!fw.allowed) {
+    return NextResponse.json(
+      { error: `Rate limit exceeded. Retry in ${fw.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
+
   const session = authenticateRequest(req);
   if (!session || session.role !== 'admin') {
     return NextResponse.json(
@@ -20,14 +33,16 @@ export async function PATCH(
   }
 
   const { id } = await context.params;
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
+  if (!id || id.length > 64) {
+    return NextResponse.json({ error: 'Invalid lead ID.' }, { status: 400 });
   }
 
-  const parsed = PatchSchema.safeParse(body);
+  const bodyCheck = await parseSafeJsonBody(req, 8192);
+  if (!bodyCheck.ok) {
+    return NextResponse.json({ error: bodyCheck.error }, { status: bodyCheck.status });
+  }
+
+  const parsed = PatchSchema.safeParse(bodyCheck.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Invalid status value.' },

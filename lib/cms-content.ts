@@ -806,7 +806,7 @@ const safeLinkSchema = z
   .max(240)
   .refine(
     (v) =>
-      v.startsWith('/') ||
+      (v.startsWith('/') && !v.startsWith('//')) ||
       v.startsWith('#') ||
       v.startsWith('https://') ||
       v.startsWith('http://'),
